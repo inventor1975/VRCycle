@@ -7,3 +7,4 @@ import VR.Numbers.IntegersOp
 import VR.Numbers.IntegersOrd
 import VR.Numbers.RationalsOp
 import VR.Numbers.RealsOp
+import VR.Numbers.Division   -- 2026-11-24: Euclidean division, divisibility, factorial, binomial — no convention value

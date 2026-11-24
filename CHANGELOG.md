@@ -1,5 +1,17 @@
 # Changelog
 
+## The integer words, with no convention value: `Numbers/Division` — 2026-11-24
+
+* **Euclidean division by `succ d`.** `vdivmodS a d` = (q, r) with a = (d+1)·q + r, r ≤ d (`vdivmodS_spec`), and
+  the pair is the only one (`divmod_unique`, `vdivmodS_unique`). The divisor is a successor BY CONSTRUCTION: division by
+  zero is not a value that was chosen (Lean's `7 / 0 = 0`), it is an application that cannot be written.
+* **Divisibility, witnessed.** `vdvd a b := ∃ k, a·k = b`; for a positive divisor it is a zero remainder
+  (`vdvd_succ_iff`), `0 ∣ b ↔ b = 0` is the definition's consequence (`vdvd_base_iff`); decided (`vdvd.decidable`).
+* **Factorial and binomial.** `vfact`, `vchoose` by Pascal; `C(n, k) = 0` for k > n PROVED (`vchoose_eq_base_of_lt`),
+  `C(n, n) = 1`, `n! ≠ 0`.
+* The ZTL numeric floor's integer words (`idiv mod dvd fact choose`, ZTL `test_intwords.py`) are this module's twin:
+  the reader of Lean statements (introspect `lean2zfl`) uses them. Guard: **3548 constants on `[]`**.
+
 ## The guard checks every constant; docs and headers brought to the code — 2026-10-30
 
 * **Guard hardened.** `#assert_axiom_free_library` had skipped internal/private constants and anything
