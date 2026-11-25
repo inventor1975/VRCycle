@@ -1,5 +1,22 @@
 # Changelog
 
+## Continuum/FunExt: function extensionality on unverified points, licensed by continuity — 2026-11-25
+
+This is direction A of the line "ZTL without propext → mathematics". ZTL refutes `funext` read on unverified data
+(`ZAxiomsRead.funext_obs_fails`). On the continuum, a VERIFIED point is finite information (`cut α N`) and an
+UNVERIFIED point is a branch with an open tail.
+
+* `nbhd_funext` (`[]`): two operationally presented functionals that agree at every verified point agree
+  everywhere. Continuity licenses funext on the unverified.
+* `continuity_funext` (`[]`): the same for any functions, under `Continuity`, carried as a hypothesis.
+* `funext_finite_check` (`[]`): under `Continuity` and `FanTheorem` (carried), identity reduces to finitely many
+  verified points (one depth M), so function identity becomes earnable or refutable rather than Z.
+* `funext_needs_continuity` (`VRClassical`, classical by design): without continuity, agreement at every verified
+  point does not give identity.
+* Not new mathematics: this is density, and the equality test for total functionals on Cantor space (Berger 1990;
+  Escardó 2007). New is the reading, and the proof on `[]`.
+* Guard: **3823 constants on `[]`**.
+
 ## SetsNaive N18b: Hinnion's coarser identity rule, tried as a ladder — 2026-11-25
 
 The curator: "все равно надо попробовать — мы не знаем, на чём именно мы зависнем, а это важно".

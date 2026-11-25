@@ -2,6 +2,7 @@
 
 import VR.Continuum
 import VRClassical.Continuum.ClassicalBoundary
+import VRClassical.Continuum.FunExtBoundary
 import VRClassical.Continuum.Real
 import VRClassical.Continuum.Rational
 import VRClassical.Continuum.GaussianRational

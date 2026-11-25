@@ -13,6 +13,7 @@ import VR.Continuum.UniformContinuity
 import VR.Continuum.Registers
 import VR.Continuum.Cantor
 import VR.Continuum.Model
+import VR.Continuum.FunExt
 import VR.Continuum.Choice
 import VR.Continuum.Cardinal
 import VR.Continuum.UnitInterval
