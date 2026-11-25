@@ -1,5 +1,28 @@
 # Changelog
 
+## SetsNaive N18: intensional identity inside the naive language, after Hinnion — 2026-11-25
+
+* **The wall of N10, removed without the carrier.** Identity by extension (`a ≐ b := ∀z (z∈a ↔ z∈b)`) runs an
+  unbounded ∀ that meets the dirty probe D, so X ≐ X was quarantined for every nontrivial X and 1 ∈ 2 was lost
+  (`vn_two_breaks`).
+* **The atom `≡`.** N18 adds an identity atom with Hinnion's intensional reading (Reports on Mathematical Logic 42,
+  2007):
+  * EARNED by the same construction;
+  * REFUTED by a witnessed difference between two distinct constructions (apartness);
+  * Z otherwise.
+
+  It runs no ∀ over the universe.
+* **Proved** (`Intensional.lean`): `iconsistent`, `icomprehension`, `self_identity` (X ≡ X for every closed X),
+  `one_in_two` and `zero_in_two` (2 has both members), `two_not_in_two`, `russell_still_quarantined`.
+* **Hinnion's refutation of EXT** (ρ, φ, τ, τ*), read here: `meet_tau_quarantine` (τ(t) ∩ φ ≡ τ(t) is Z for every t)
+  and `taustar_quarantine` (τ* ∈ τ* is grounded neither way). The contradiction needs an identification this atom
+  never makes.
+* **The price, stated.** `intensional_cost`: coextensive sets written differently, {x : ¬⊤} and {x : ¬(⊤ ∧ ⊤)}, are
+  not identified.
+* Not extensionality, which naive comprehension refutes (Hinnion 1987). The coarser rule, identity by provable strong
+  equivalence, is not taken.
+* Guard: **3707 constants on `[]`**.
+
 ## The integer words, with no convention value: `Numbers/Division` — 2026-11-24
 
 * **Euclidean division by `succ d`.** `vdivmodS a d` = (q, r) with a = (d+1)·q + r, r ≤ d (`vdivmodS_spec`), and

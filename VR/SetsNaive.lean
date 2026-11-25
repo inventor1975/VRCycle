@@ -57,7 +57,14 @@
 --                 every carrier probe are the carrier's.  Unique up to bisimulation; the naive
 --                 segment realises `vn n`; {x : x ≈ Ω} realises Ω; every carrier set is realised.
 --                 The identification is meta-level: the in-language atom with a naive side stays Z.
--- ARCHITECTURE (measured, N1–N16): carrier = what a set is (SetsOp, operational arithmetic);
+--   N17 Cantor  — the diagonal on ZTL's ground: the witness works exactly at clean cells; Cantor's
+--                 paradox is Russell's cell (`Cantor.lean`).
+--   N18 Intensional — identity INSIDE the naive language, after Hinnion (RML 42, 2007): earned by the
+--                 SAME CONSTRUCTION, refuted by a WITNESSED difference, Z otherwise.  The atom runs no ∀
+--                 over the universe, so the dirty probe D never enters it: X ≡ X EARNED for every closed X
+--                 and 1 ∈ 2 EARNED (the wall of N10 gone, without the carrier); Russell still Z; Hinnion's
+--                 τ* ∈ τ* grounded neither way.  Price: coextensive sets written differently are not identified.
+-- ARCHITECTURE (measured, N1–N16; N18 adds in-language identity for the naive layer itself): carrier = what a set is (SetsOp, operational arithmetic);
 -- naive layer = how sets are named (unrestricted comprehension, paradox passport); the bridge =
 -- realisation.  Naive sets do NOT replace the carrier (N10, N12, N14, N15 + FLØ 2017 Thm 10.1).
 -- Universe: potential infinity (the CLOSED terms, an inductive type of finite records); a
@@ -79,3 +86,4 @@ import VR.SetsNaive.Curry
 import VR.SetsNaive.OmegaN
 import VR.SetsNaive.Realise
 import VR.SetsNaive.Cantor
+import VR.SetsNaive.Intensional
