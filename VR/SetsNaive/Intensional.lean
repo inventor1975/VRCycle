@@ -29,6 +29,10 @@
 --     witnesses;
 --   * `russell_still_quarantined` — the new atom does not touch Russell: R∈R stays Z;
 --   * `intensional_cost` — the price, stated: coextensive but differently written sets are not identified;
+--   * `ivn_mem`, `ivn_not_mem`, `ivn_mem_decided` — EVERY von Neumann numeral n = {x : x ≡ 0 ∨ … ∨ x ≡ n−1}:
+--     k ∈ m is EARNED for k < m and REFUTED for k ≥ m — all decided; `ivn_idt_self`, `ivn_idt_ne` — identity
+--     between numerals is earned for the same one and refuted, by a witness, for different ones.  The naive
+--     layer carries ℕ's order and identity by itself (N10: impossible for `≐`; N11: borrowed from the carrier);
 --   * `meet_tau_quarantine`, `taustar_quarantine` — Hinnion's refutation of EXT (ρ, φ, τ, τ*), read here: the
 --     identity τ(t) ∩ φ ≡ τ(t) is Z for every t (φ's cells are all Russell's), so τ* ∈ τ* is grounded neither
 --     way — the contradiction needs an identification that this atom never makes.
@@ -348,6 +352,177 @@ theorem taustar_quarantine (b : Bool) : ¬ IVal b (.mem itaustar itaustar) := by
   | true => exact (meet_tau_quarantine itaustar_closed).1 h'
   | false => exact (meet_tau_quarantine itaustar_closed).2 h'
 
+/-! ### Every von Neumann numeral, intensionally (the general case)
+
+`n = {x : x ≡ 0 ∨ … ∨ x ≡ n−1}`, built by recursion.  Membership between numerals is DECIDED for all k, m
+(`ivn_mem`, `ivn_not_mem`), and so is identity (`ivn_idt_ne`): the naive layer now carries ℕ's order and
+identity by itself — what N10 measured impossible for `≐`, and N11 had to borrow from the carrier. -/
+
+/-- Natural-number facts on `Nat.ble`/`Nat.blt` (hand-rolled: the library's carry `propext`). -/
+theorem ible_refl : ∀ k : Nat, Nat.ble k k = true
+  | 0 => rfl
+  | k + 1 => ible_refl k
+
+theorem iblt_zero_false (k : Nat) : ¬ Nat.blt k 0 = true := fun h => Bool.noConfusion h
+
+theorem iblt_irrefl : ∀ m : Nat, Nat.blt m m = false
+  | 0 => rfl
+  | m + 1 => iblt_irrefl m
+
+theorem ible_cases : ∀ k n : Nat, Nat.ble k n = true → Nat.ble (k + 1) n = true ∨ k = n
+  | 0, 0, _ => .inr rfl
+  | 0, _ + 1, _ => .inl rfl
+  | _ + 1, 0, h => absurd h (fun h => Bool.noConfusion h)
+  | k + 1, n + 1, h => match ible_cases k n h with
+    | .inl h' => .inl h'
+    | .inr e => .inr (congrArg (· + 1) e)
+
+theorem iblt_succ_cases (k n : Nat) (h : Nat.blt k (n + 1) = true) : Nat.blt k n = true ∨ k = n :=
+  ible_cases k n h
+
+theorem ible_of_succ : ∀ k n : Nat, Nat.ble (k + 1) n = true → Nat.ble k n = true
+  | _, 0, h => absurd h (fun h => Bool.noConfusion h)
+  | 0, _ + 1, _ => rfl
+  | k + 1, n + 1, h => ible_of_succ k n h
+
+theorem iflip : ∀ a b : Nat, Nat.ble a b = false → Nat.ble (b + 1) a = true
+  | 0, _, h => absurd h (fun h => Bool.noConfusion h)
+  | _ + 1, 0, _ => rfl
+  | a + 1, b + 1, h => iflip a b h
+
+theorem ible_succ_of_ne : ∀ n d : Nat, Nat.ble n d = true → n ≠ d → Nat.ble (n + 1) d = true
+  | 0, 0, _, hne => absurd rfl hne
+  | 0, _ + 1, _, _ => rfl
+  | _ + 1, 0, h, _ => absurd h (fun h => Bool.noConfusion h)
+  | n + 1, d + 1, h, hne => ible_succ_of_ne n d h (fun e => hne (congrArg (· + 1) e))
+
+/-- The body of `n`: `x ≡ 0 ∨ … ∨ x ≡ n−1` (the empty disjunction is `¬⊤`). -/
+def ibody : Nat → IFm
+  | 0 => .neg .top
+  | n + 1 => IFm.or (ibody n) (.idt (.var 0) (.abs (ibody n)))
+
+/-- The von Neumann numeral `n`. -/
+def ivn (n : Nat) : ITm := .abs (ibody n)
+
+theorem ibody_closed : ∀ (n d : Nat), IFm.closedAt (d + 1) (ibody n) = true
+  | 0, _ => rfl
+  | n + 1, d => by
+    show (IFm.closedAt (d + 1) (ibody n) && (Nat.blt 0 (d + 1) && IFm.closedAt (d + 2) (ibody n))) = true
+    rw [ibody_closed n d, ibody_closed n (d + 1)]; rfl
+
+theorem ivn_closed (n : Nat) : ICl (ivn n) := ibody_closed n 0
+
+theorem ibody_inst (m : Nat) (c : ITm) :
+    (ibody (m + 1)).inst c = IFm.or ((ibody m).inst c) (.idt c (ivn m)) := by
+  show IFm.neg (.and (.neg (IFm.subst 0 c (ibody m))) (.neg (.idt (ITm.subst 0 c (.var 0)) (ITm.subst 0 c (ivn m)))))
+    = IFm.or ((ibody m).inst c) (.idt c (ivn m))
+  rw [ICl.subst (ivn_closed m)]; rfl
+
+/-- Distinct numerals are distinct constructions. -/
+def ITm.body : ITm → IFm
+  | .abs φ => φ
+  | .var _ => .top
+
+/-- Projections with EVERY constructor listed (an overlapping wildcard match compiles to a matcher that
+carries `propext` — MEASURED 2026-11-25 on a counting function; the guard would reject it). -/
+def IFm.negArg : IFm → IFm
+  | .neg φ => φ
+  | .top => .top
+  | .mem _ _ => .top
+  | .idt _ _ => .top
+  | .and _ _ => .top
+  | .all _ => .top
+
+def IFm.andL : IFm → IFm
+  | .and φ _ => φ
+  | .top => .top
+  | .mem _ _ => .top
+  | .idt _ _ => .top
+  | .neg _ => .top
+  | .all _ => .top
+
+def IFm.isTop : IFm → Bool
+  | .top => true
+  | .mem _ _ => false
+  | .idt _ _ => false
+  | .neg _ => false
+  | .and _ _ => false
+  | .all _ => false
+
+theorem ibody_inj : ∀ k m : Nat, ibody k = ibody m → k = m
+  | 0, 0, _ => rfl
+  | 0, _ + 1, h => absurd (congrArg (fun φ => IFm.isTop (IFm.negArg φ)) h) (fun e => Bool.noConfusion e)
+  | _ + 1, 0, h => absurd (congrArg (fun φ => IFm.isTop (IFm.negArg φ)) h) (fun e => Bool.noConfusion e)
+  | k + 1, m + 1, h =>
+    congrArg (· + 1) (ibody_inj k m (congrArg (fun φ => IFm.negArg (IFm.andL (IFm.negArg φ))) h))
+
+theorem ivn_inj {k m : Nat} (h : ivn k = ivn m) : k = m := ibody_inj k m (congrArg ITm.body h)
+
+theorem or_left {φ ψ : IFm} (h : IVal true φ) : IVal true (IFm.or φ ψ) := .negT (.andFl (.negF h))
+theorem or_right {φ ψ : IFm} (h : IVal true ψ) : IVal true (IFm.or φ ψ) := .negT (.andFr (.negF h))
+theorem or_false {φ ψ : IFm} (h1 : IVal false φ) (h2 : IVal false ψ) : IVal false (IFm.or φ ψ) :=
+  .negF (.andT (.negT h1) (.negT h2))
+
+/-- **k ∈ m is EARNED whenever k < m** — every numeral, not only 2. -/
+theorem ivn_mem : ∀ (m k : Nat), Nat.blt k m = true → IVal true (.mem (ivn k) (ivn m))
+  | 0, k, h => absurd h (iblt_zero_false k)
+  | m + 1, k, h => by
+    show IVal true (.mem (ivn k) (.abs (ibody (m + 1))))
+    apply IVal.memT
+    rw [ibody_inst m (ivn k)]
+    cases iblt_succ_cases k m h with
+    | inl hl =>
+      have hm := ivn_mem m k hl
+      cases hm with | memT hb => exact or_left hb
+    | inr he =>
+      rw [he]
+      exact or_right (.idT (ivn_closed m))
+
+/-- **k ∈ m is REFUTED whenever k ≥ m** — by witnesses, all the way down. -/
+theorem ivn_not_mem : ∀ (m k : Nat), Nat.blt k m = false → IVal false (.mem (ivn k) (ivn m))
+  | 0, _, _ => .memF (.negF .top)
+  | m + 1, k, h => by
+    show IVal false (.mem (ivn k) (.abs (ibody (m + 1))))
+    apply IVal.memF
+    rw [ibody_inst m (ivn k)]
+    have h' : Nat.ble k m = false := h
+    have hkm : Nat.blt k m = false := by
+      cases hb : Nat.blt k m with
+      | false => rfl
+      | true =>
+        have := ible_of_succ k m hb
+        rw [this] at h'
+        exact absurd h' (fun e => Bool.noConfusion e)
+    have hmk : Nat.blt m k = true := iflip k m h'
+    have hne : ivn k ≠ ivn m := fun e => by
+      have ekm := ivn_inj e
+      rw [ekm, iblt_irrefl m] at hmk
+      exact Bool.noConfusion hmk
+    refine or_false ?_ ?_
+    · have hb := ivn_not_mem m k hkm
+      cases hb with | memF hb => exact hb
+    · exact .idFl (ivn m) (ivn_closed m) hne (ivn_mem k m hmk) (ivn_not_mem m m (iblt_irrefl m))
+
+/-- Every membership between numerals is DECIDED: the numerals are clean in the naive layer. -/
+theorem ivn_mem_decided (k m : Nat) :
+    IVal true (.mem (ivn k) (ivn m)) ∨ IVal false (.mem (ivn k) (ivn m)) := by
+  cases hb : Nat.blt k m with
+  | true => exact .inl (ivn_mem m k hb)
+  | false => exact .inr (ivn_not_mem m k hb)
+
+/-- Identity between numerals: earned for the same numeral … -/
+theorem ivn_idt_self (n : Nat) : IVal true (.idt (ivn n) (ivn n)) := .idT (ivn_closed n)
+
+/-- … and REFUTED, by a witness, for different ones. -/
+theorem ivn_idt_ne {k m : Nat} (hne : k ≠ m) : IVal false (.idt (ivn k) (ivn m)) := by
+  have hne' : ivn k ≠ ivn m := fun e => hne (ivn_inj e)
+  cases hb : Nat.blt m k with
+  | true => exact .idFl (ivn m) (ivn_closed m) hne' (ivn_mem k m hb) (ivn_not_mem m m (iblt_irrefl m))
+  | false =>
+    have hle : Nat.ble k m = true := iflip (m + 1) k hb
+    have hkm : Nat.blt k m = true := ible_succ_of_ne k m hle hne
+    exact .idFr (ivn k) (ivn_closed k) hne' (ivn_not_mem k k (iblt_irrefl k)) (ivn_mem m k hkm)
+
 end VRCycle.SetsNaive.Intensional
 
 #print axioms VRCycle.SetsNaive.Intensional.iconsistent
@@ -365,3 +540,8 @@ end VRCycle.SetsNaive.Intensional
 #print axioms VRCycle.SetsNaive.Intensional.intensional_cost
 #print axioms VRCycle.SetsNaive.Intensional.meet_tau_quarantine
 #print axioms VRCycle.SetsNaive.Intensional.taustar_quarantine
+#print axioms VRCycle.SetsNaive.Intensional.ivn_mem
+#print axioms VRCycle.SetsNaive.Intensional.ivn_not_mem
+#print axioms VRCycle.SetsNaive.Intensional.ivn_mem_decided
+#print axioms VRCycle.SetsNaive.Intensional.ivn_idt_self
+#print axioms VRCycle.SetsNaive.Intensional.ivn_idt_ne

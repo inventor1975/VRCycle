@@ -14,6 +14,13 @@
   It runs no ∀ over the universe.
 * **Proved** (`Intensional.lean`): `iconsistent`, `icomprehension`, `self_identity` (X ≡ X for every closed X),
   `one_in_two` and `zero_in_two` (2 has both members), `two_not_in_two`, `russell_still_quarantined`.
+* **Every numeral.** For n = {x : x ≡ 0 ∨ … ∨ x ≡ n−1}:
+  * `ivn_mem` and `ivn_not_mem`: k ∈ m is EARNED for k < m and REFUTED for k ≥ m, so every membership between
+    numerals is decided (`ivn_mem_decided`);
+  * `ivn_idt_self`, `ivn_idt_ne`: identity between numerals is earned for the same one and refuted by a witness
+    otherwise.
+
+  The naive layer carries ℕ's order and identity by itself.
 * **Hinnion's refutation of EXT** (ρ, φ, τ, τ*), read here: `meet_tau_quarantine` (τ(t) ∩ φ ≡ τ(t) is Z for every t)
   and `taustar_quarantine` (τ* ∈ τ* is grounded neither way). The contradiction needs an identification this atom
   never makes.
@@ -21,7 +28,7 @@
   not identified.
 * Not extensionality, which naive comprehension refutes (Hinnion 1987). The coarser rule, identity by provable strong
   equivalence, is not taken.
-* Guard: **3707 constants on `[]`**.
+* Guard: **3751 constants on `[]`**.
 
 ## The integer words, with no convention value: `Numbers/Division` — 2026-11-24
 
