@@ -64,6 +64,11 @@
 --                 over the universe, so the dirty probe D never enters it: X ≡ X EARNED for every closed X
 --                 and 1 ∈ 2 EARNED (the wall of N10 gone, without the carrier); Russell still Z; Hinnion's
 --                 τ* ∈ τ* grounded neither way.  Price: coextensive sets written differently are not identified.
+--   N18b IntensionalStrong — Hinnion's coarser rule, tried as a ladder.  STEP 1, strong equivalence in PURE
+--                 LOGIC: consistent, compositional, transports membership, removes N18's price ({x:¬⊤} ≡ {x:¬(⊤∧⊤)}),
+--                 τ* still Z.  STEP 2, equivalence by the MODEL's memberships: NOT monotone (V and ∅ identified on
+--                 no information, separated on more) — no least fixed point.  It stops there, before Hinnion's
+--                 contradiction (step 3, the theory).
 -- ARCHITECTURE (measured, N1–N16; N18 adds in-language identity for the naive layer itself): carrier = what a set is (SetsOp, operational arithmetic);
 -- naive layer = how sets are named (unrestricted comprehension, paradox passport); the bridge =
 -- realisation.  Naive sets do NOT replace the carrier (N10, N12, N14, N15 + FLØ 2017 Thm 10.1).
@@ -87,3 +92,4 @@ import VR.SetsNaive.OmegaN
 import VR.SetsNaive.Realise
 import VR.SetsNaive.Cantor
 import VR.SetsNaive.Intensional
+import VR.SetsNaive.IntensionalStrong

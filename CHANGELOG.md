@@ -1,5 +1,28 @@
 # Changelog
 
+## SetsNaive N18b: Hinnion's coarser identity rule, tried as a ladder — 2026-11-25
+
+The curator: "все равно надо попробовать — мы не знаем, на чём именно мы зависнем, а это важно".
+`IntensionalStrong.lean`, 11 theorems on `[]`.
+
+* **Step 1 — strong equivalence in PURE LOGIC.** Two definitions are equivalent when they have the same
+  strong-Kleene status under every valuation of their atoms (`StrEq`). The step works:
+  * `iconsistent2`, `icomprehension2`;
+  * `comp2`: the register is compositional over the atoms;
+  * `transport2`: an earned identity transports membership.
+
+  It identifies what N18 could not: `zero_strong` ({x : ¬⊤} ≡ {x : ¬(⊤ ∧ ⊤)}, which removes N18's price),
+  `and_comm_strong`, `dneg_strong`. Russell stays Z. Hinnion's τ* ∈ τ* is still grounded neither way
+  (`meet_tau_not_strEq`, `taustar2_quarantine`).
+* **Step 2 — equivalence by the MODEL's memberships. It stops here.** `model_identity_not_monotone`: with nothing
+  established, {x : ⊤} and {x : ¬⊤} agree and would be identified; establishing ⊤ alone separates them. The clause
+  is not monotone, so there is no least fixed point. This is the wall of N12 and of the 05.11 growing-graph
+  bisimulation.
+* **Step 3 — the theory** (Hinnion's Γ = PST⁺) is beyond step 2 and is his contradiction; it is not formalised here.
+* **Where it hangs:** not at a contradiction, but one step earlier, when identity may consult the model's own
+  memberships. Pure-logic intensional identity is safe and strictly stronger than N18.
+* Guard: **3815 constants on `[]`**.
+
 ## SetsNaive N18: intensional identity inside the naive language, after Hinnion — 2026-11-25
 
 * **The wall of N10, removed without the carrier.** Identity by extension (`a ≐ b := ∀z (z∈a ↔ z∈b)`) runs an
