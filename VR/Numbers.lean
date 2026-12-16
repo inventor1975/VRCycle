@@ -13,3 +13,4 @@ import VR.Numbers.ComplexOp     -- 2026-12-16: ℂ over the operational reals
 import VR.Numbers.RealsOmniscience   -- 2026-12-16: zero test = WLPO, sign test = LPO
 import VR.Numbers.RealsUncountable   -- 2026-12-16: the reals are not enumerable (rules in hand)
 import VR.Numbers.RealsIVT   -- 2026-12-16: IVT for every uniformly continuous act
+import VR.Numbers.RealsMax   -- 2026-12-16: the maximum of every uniformly continuous act
