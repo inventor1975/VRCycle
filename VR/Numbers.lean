@@ -19,3 +19,4 @@ import VR.Numbers.RealsIntegralLaws   -- 2026-12-16: the integral's laws
 import VR.Numbers.RealsIntegralUpTo   -- 2026-12-16: the integral over [0,x]
 import VR.Numbers.RealsFTC   -- 2026-12-16: the fundamental theorem of calculus
 import VR.Numbers.RealsNewtonLeibniz   -- 2026-12-16: Newton–Leibniz
+import VR.Numbers.RealsBrouwer          -- 2026-12-16: Brouwer on [0,1]
