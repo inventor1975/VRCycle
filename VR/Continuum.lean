@@ -18,3 +18,4 @@ import VR.Continuum.Choice
 import VR.Continuum.Cardinal
 import VR.Continuum.UnitInterval
 import VR.Continuum.ListCore
+import VR.Continuum.ByActs
