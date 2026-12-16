@@ -22,3 +22,4 @@ import VR.Numbers.RealsNewtonLeibniz   -- 2026-12-16: Newton–Leibniz
 import VR.Numbers.RealsBrouwer          -- 2026-12-16: Brouwer on [0,1]
 import VR.Numbers.RealsBetween           -- 2026-12-17: the integral over [a,b] as a real
 import VR.Numbers.RealsDeriv             -- 2026-12-17: derivative rules (sum, neg, linear, increment)
+import VR.Numbers.RealsNLUpTo            -- 2026-12-17: Newton–Leibniz on [0,x], [a,b]; g' = 0 ⇒ constant
