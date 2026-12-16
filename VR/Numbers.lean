@@ -10,3 +10,4 @@ import VR.Numbers.RealsOp
 import VR.Numbers.Division   -- 2026-11-24: Euclidean division, divisibility, factorial, binomial — no convention value
 import VR.Numbers.RealsComplete   -- 2026-12-16: Cauchy completeness (moduli in hand)
 import VR.Numbers.ComplexOp     -- 2026-12-16: ℂ over the operational reals
+import VR.Numbers.RealsOmniscience   -- 2026-12-16: zero test = WLPO, sign test = LPO
