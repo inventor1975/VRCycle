@@ -4,3 +4,7 @@
 /blueprint/lean_decls
 /blueprint/src/web.paux
 /blueprint/src/print.paux
+
+# prose-gate sidecars and store-query task dirs never live in this repo (curator 2026-12-16)
+*.zfl
+atomstore_query.tasks/
