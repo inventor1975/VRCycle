@@ -1,5 +1,5 @@
 -- VRCycle/Numbers/RealsIntegralLaws.lean
--- The integral's laws (the curator, 2026-12-16 20:21: «идём далее»).
+-- Four laws of the integral: sum, negation, dyadic split, monotonicity (the curator, 2026-12-16 20:21: «идём далее»).
 --
 -- Same acts (`UCFun`), same Riemann trees (`RealsIntegral`).
 --   * the sum of two acts is an act; `∫(f+g) = ∫f + ∫g`                                  (`integral_add`)

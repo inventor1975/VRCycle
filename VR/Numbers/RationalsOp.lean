@@ -235,9 +235,10 @@ theorem qzero_ne_one : ¬ qEq qzero qone := by
   exact one_ne_zero_I (intEq_trans _ _ _ (intEq_symm _ _ (imul_one oneI))
     (intEq_trans _ _ _ (intEq_symm _ _ h) (zero_imul oneI)))
 
-/-- The embedding of integer pairs is a ring homomorphism up to the identities. -/
+/-- The embedding of integer pairs preserves addition (up to `qEq`). -/
 theorem qofInt_add (e f : IntExpr) : qEq (qofInt (iadd e f)) (qadd (qofInt e) (qofInt f)) := by
   q_ring
+/-- The embedding of integer pairs preserves multiplication (up to `qEq`). -/
 theorem qofInt_mul (e f : IntExpr) : qEq (qofInt (imul e f)) (qmul (qofInt e) (qofInt f)) := by
   q_ring
 theorem qofInt_respects {e f : IntExpr} (h : e ≈ᵢ f) : qEq (qofInt e) (qofInt f) := by

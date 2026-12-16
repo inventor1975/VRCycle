@@ -7,13 +7,13 @@
 --   * D1 `0 ≤ x ≤ y ≤ 1`, `lo ≤ f(p) ≤ hi` for `p ∈ [0,1] ∩ [x − ε_n, y]` ⇒
 --        `lo·(y − x) ≤ S_n(y) − S_n(x) ≤ hi·(y − x)`                                                    (`diff_band`)
 --   * D2 `y − x ≤ ε_{ω k}`, `n ≥ ω k` ⇒ `(f x − ε_k)(y − x) ≤ S_n(y) − S_n(x) ≤ (f x + ε_k)(y − x)`      (`ftc_seq`)
---   * D3 the same for the reals `∫₀^y f − ∫₀^x f` (`rle`)                                                (`ftc`)
+--   * D3 the same for the reals `∫₀^y f − ∫₀^x f` (`rle`), endpoints `x ≤ y` rational                                                (`ftc`)
 --   * L1/L2 the same with the base point `y` (`y − x ≤ ε_{ω k + 1}`, `n ≥ ω k + 1`)                  (`ftc_seq_left`, `ftc_left`)
 --   So `(∫₀^y − ∫₀^x)/(y − x) → f(t)` as `[x,y]` shrinks to `t` from either side, with the explicit rate `ω`:
---   the derivative of `∫₀^t f` is `f(t)`. L1/L2: ZTL addendum 14 (commit e11bd4c), frozen before them.
+--   the derivative of `∫₀^t f` is `f(t)` (in this quantitative sense, `t` approached by rationals). L1/L2: ZTL addendum 14 (commit e11bd4c), frozen before them.
 -- D2/D3 are proved under `ε_{ω k}` / `n ≥ ω k`, slightly weaker hypotheses than the frozen `ε_{ω k + 1}` / `ω k + 1`.
 -- Not claimed (prediction frozen before this file: ZTL dilemmas/girard_ztl.PREDICTION.md, addendum 13, commit 9fb2fba):
--- Newton–Leibniz for a given antiderivative — OPEN here.
+-- Newton–Leibniz for a given antiderivative — OPEN here (proved afterwards in `RealsNewtonLeibniz`).
 --
 -- Axiom profile: the empty axiom list (measured at the bottom; guarded by `VR/Guard.lean`).
 import VR.Numbers.RealsIntegralUpTo
@@ -140,7 +140,8 @@ theorem ftc_seq (F : UCFun) {x y : QExpr} (hx : inUnit x) (hy : inUnit y) (hxy :
     qle (qsub ((F.upTo y).seq n) ((F.upTo x).seq n)) (qmul (qadd (F.f x) (qeps k)) (qsub y x)) :=
   F.diff_band hx hy hxy _ _ n (F.near_x hx k n hyx hn)
 
-/-- **D3, the fundamental theorem for the reals**: under D2's hypotheses
+/-- **D3, the fundamental theorem (difference-quotient form)** for the reals `∫₀^y f − ∫₀^x f`, rational `x ≤ y` in
+[0,1], under D2's hypotheses
 `(f x − ε_k)(y − x) ≤ ∫₀^y f − ∫₀^x f ≤ (f x + ε_k)(y − x)`. -/
 theorem ftc (F : UCFun) {x y : QExpr} (hx : inUnit x) (hy : inUnit y) (hxy : qle x y) (k : Nat)
     (hyx : qle (qsub y x) (qeps (F.ω k))) :
@@ -182,7 +183,7 @@ theorem ftc_seq_left (F : UCFun) {x y : QExpr} (hx : inUnit x) (hy : inUnit y) (
     qle (qsub ((F.upTo y).seq n) ((F.upTo x).seq n)) (qmul (qadd (F.f y) (qeps k)) (qsub y x)) :=
   F.diff_band hx hy hxy _ _ n (F.near_y hy k n hyx hn)
 
-/-- **L2, the fundamental theorem from the left for the reals**: under L1's hypotheses
+/-- **L2, the same from the left** (base point `y`), rational `x ≤ y` in [0,1], under L1's hypotheses
 `(f y − ε_k)(y − x) ≤ ∫₀^y f − ∫₀^x f ≤ (f y + ε_k)(y − x)`. -/
 theorem ftc_left (F : UCFun) {x y : QExpr} (hx : inUnit x) (hy : inUnit y) (hxy : qle x y) (k : Nat)
     (hyx : qle (qsub y x) (qeps (F.ω k + 1))) :

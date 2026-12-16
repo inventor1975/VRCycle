@@ -685,7 +685,7 @@ def rinvPos (x : RExpr) (k N : Nat) (hw : PosWitness x k N) : RExpr :=
       unfold qsub; rat_ring
     constructor <;> rat_linarith⟩
 
-/-- The reciprocal cancels: `x · (1/x) ≈ 1`. -/
+/-- The reciprocal cancels: `x · (1/x) ≈ 1`, given a positivity witness for `x`. -/
 theorem rinvPos_mul (x : RExpr) (k N : Nat) (hw : PosWitness x k N) :
     rEq (rmul x (rinvPos x k N hw)) rone := by
   intro k'

@@ -103,7 +103,7 @@ theorem cxmul_cxconj (z : CExpr) : cEq (cxmul z (cxconj z)) (cofR (cnormSq z)) :
 def cinv (z : CExpr) (k N : Nat) (hw : PosWitness (cnormSq z) k N) : CExpr :=
   ⟨rmul z.re (rinvPos (cnormSq z) k N hw), rneg (rmul z.im (rinvPos (cnormSq z) k N hw))⟩
 
-/-- **z · z⁻¹ ≈ 1.** -/
+/-- **z · z⁻¹ ≈ 1**, given a positivity witness for `|z|²`. -/
 theorem cxmul_cinv (z : CExpr) (k N : Nat) (hw : PosWitness (cnormSq z) k N) : cEq (cxmul z (cinv z k N hw)) cxone := by
   have hu := rinvPos_mul (cnormSq z) k N hw
   refine ⟨?_, ?_⟩

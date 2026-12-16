@@ -105,7 +105,7 @@ theorem lim_unit (m : Nat) : qle qzero (S.lim.seq m) ∧ qle (S.lim.seq m) qone 
   have e0 : qEq (qeps 0) qone := qeps_zero
   exact ⟨a1, by change qle (S.a m) qone; rat_linarith⟩
 
-/-- **It is apart from the n-th real**, by the positive rational gap `ε_{ix n + 3}`. -/
+/-- **It is apart from the n-th real** (`rapart`; the proof uses the rational gap `ε_{ix n + 3}`). -/
 theorem lim_apart (n : Nat) : rapart S.lim (S.x n) := by
   have h1 : qEq (qadd (qeps (ix n + 2)) (qeps (ix n + 2))) (qeps (ix n + 1)) := qeps_succ_add (ix n + 1)
   have h2 : qEq (qadd (qeps (ix n + 1)) (qeps (ix n + 1))) (qeps (ix n)) := qeps_succ_add (ix n)

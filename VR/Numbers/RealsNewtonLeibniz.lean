@@ -93,7 +93,8 @@ theorem chord (F : UCFun) {g : QExpr → QExpr} {δ : Nat → Nat} (hg : F.Antid
     unfold qsub at *
     exact ⟨by rat_linarith, by rat_linarith⟩
 
-/-- **N3, Newton–Leibniz**: `∫₀¹ f = g 1 − g 0`. -/
+/-- **N3, Newton–Leibniz**: `∫₀¹ f = g 1 − g 0`, for a rational-valued `g` with the quantitative antiderivative bound
+`Antideriv` (`(f x − ε_k)(y − x) ≤ g y − g x ≤ (f x + ε_k)(y − x)` for `y − x ≤ ε_{δ k}`, `δ` given). -/
 theorem newton_leibniz (F : UCFun) {g : QExpr → QExpr} {δ : Nat → Nat} (hg : F.Antideriv g δ) :
     rEq F.integral (rofQ (qsub (g qone) (g qzero))) := by
   intro k

@@ -1,5 +1,5 @@
 -- VRCycle/Numbers/RealsIntegralUpTo.lean
--- The integral over [0,x] (the curator, 2026-12-16 20:33: «да»).
+-- The integral over [0,x], x rational in [0,1] (the curator, 2026-12-16 20:33: «да»).
 --
 -- Same acts (`UCFun`), the SAME global dyadic grid on [0,1] as `RealsIntegral`; each cell `[a, a + ε_d]` is clipped
 -- at `x`: its weight is `clip(x − a, 0, ε_d)` (`wcl`).  So `∫₀^y − ∫₀^x` is a sum over the cells that meet `[x,y]` —

@@ -1,5 +1,5 @@
 -- VRCycle/Numbers/RealsMax.lean
--- The maximum of every uniformly continuous act on [0,1] (the curator, 2026-12-16 19:21: «да»).
+-- The supremum of every uniformly continuous act on [0,1] — approached, not attained (the curator, 2026-12-16 19:21: «да»).
 --
 -- Same act as `RealsIVT` (`UCFun`: `f` on rationals, modulus on [0,1] in hand).  `M_n` = the maximum of `f` over the
 -- dyadic tree of depth `n` on [0,1] — a finite maximum of rationals, decidable.  Then
@@ -221,7 +221,7 @@ theorem down (n : Nat) : ∀ (m : Nat) (a : QExpr) (d k : Nat), n ≤ m → Box 
       have m2 := qmx_ge_r (F.T a (d + 1) n) (F.T (qadd a (qeps (d + 1))) (d + 1) n)
       exact qmx_le (by rat_linarith) (by rat_linarith)
 
-/-- The maximum is one of the values, at a point of the box. -/
+/-- The FINITE tree maximum `T a d n` is one of the values, at a point of the box (not the supremum `S`). -/
 theorem attained (n : Nat) : ∀ (a : QExpr) (d : Nat), ∃ p, In p a d ∧ F.T a d n = F.f p := by
   induction n with
   | zero =>
@@ -280,12 +280,13 @@ theorem sup_approached (k : Nat) : ∃ p, inUnit p ∧ ∃ N, ∀ j, N ≤ j →
 
 end UCFun
 
-/-- **Every uniformly continuous act on [0,1] has a maximum**: a real `S` above every value and approached by values. -/
+/-- **Every uniformly continuous act on [0,1] has a supremum**: a real `S` above every value and approached within
+`ε_k` by values at rationals. Attainment (`f(c) = S` at some `c`) is NOT claimed — OPEN. -/
 theorem max_exists (F : UCFun) : ∃ S : RExpr, (∀ x hx, rle (F.onR x hx) S) ∧
     (∀ k, ∃ p, inUnit p ∧ ∃ N, ∀ j, N ≤ j → qle (S.seq j) (qadd (F.f p) (qeps k))) :=
   ⟨F.sup, F.sup_upper, F.sup_approached⟩
 
-/-- Non-vacuity: `x − 1/2` has its maximum. -/
+/-- Non-vacuity: `x − 1/2` has a supremum in the sense of `max_exists`. -/
 theorem halfShift_max : ∃ S : RExpr, (∀ x hx, rle (halfShift.onR x hx) S) ∧
     (∀ k, ∃ p, inUnit p ∧ ∃ N, ∀ j, N ≤ j → qle (S.seq j) (qadd (halfShift.f p) (qeps k))) := max_exists halfShift
 

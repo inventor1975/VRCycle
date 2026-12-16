@@ -145,7 +145,8 @@ theorem root_zero (h0 : qle (F.f qzero) qzero) (h1 : qle qzero (F.f qone)) :
 
 end UCFun
 
-/-- **The intermediate value theorem for every uniformly continuous act on [0,1].** -/
+/-- **The intermediate value theorem for every uniformly continuous act on [0,1]** (rational values at rationals),
+zero-crossing form: `f 0 ≤ 0 ≤ f 1` gives a real `c ∈ [0,1]` with `f c ≈ 0`. -/
 theorem ivt (F : UCFun) (h0 : qle (F.f qzero) qzero) (h1 : qle qzero (F.f qone)) :
     ∃ c : RExpr, ∃ hc : ∀ n, inUnit (c.seq n), rEq (F.onR c hc) rzero :=
   ⟨F.root, F.lo_unit, F.root_zero h0 h1⟩

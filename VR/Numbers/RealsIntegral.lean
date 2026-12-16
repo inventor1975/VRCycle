@@ -122,7 +122,7 @@ def integral : RExpr := ⟨fun n => F.R qzero 0 n, fun k => ⟨F.ω k, fun m n h
   · obtain ⟨a1, a2⟩ := F.refine n m qzero 0 k h box0 hn'
     exact ⟨by rat_linarith, by rat_linarith⟩⟩⟩
 
-/-- **Bounds**: `lo ≤ f ≤ hi` on [0,1] puts every Riemann sum, hence the integral, in `[lo, hi]`. -/
+/-- **Bounds**: `lo ≤ f ≤ hi` on [0,1] puts every Riemann sum (each term `n` of the integral's sequence) in `[lo, hi]`. -/
 theorem integral_bounds (lo hi : QExpr) (h : ∀ p, inUnit p → qle lo (F.f p) ∧ qle (F.f p) hi) (n : Nat) :
     qle lo (F.integral.seq n) ∧ qle (F.integral.seq n) hi := by
   obtain ⟨b1, b2⟩ := F.band n qzero 0 lo hi fun p hp => h p (in_unit box0 hp)

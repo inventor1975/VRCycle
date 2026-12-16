@@ -111,7 +111,7 @@ theorem lim_unique {L L' : RExpr} (h : S.IsLim L) (h' : S.IsLim L') : rEq L L' :
 
 end RCauchySeq
 
-/-- **VR's reals are Cauchy complete**: every Cauchy sequence of reals with its moduli in hand has exactly one limit. -/
+/-- **VR's reals are Cauchy complete**: every Cauchy sequence of reals with its moduli in hand has a limit, unique up to `rEq`. -/
 theorem reals_complete (S : RCauchySeq) :
     ∃ L : RExpr, S.IsLim L ∧ ∀ L' : RExpr, S.IsLim L' → rEq L L' :=
   ⟨S.lim, S.lim_isLim, fun _ h' => S.lim_unique S.lim_isLim h'⟩

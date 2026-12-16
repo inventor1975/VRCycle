@@ -1,17 +1,18 @@
 -- VRCycle/Numbers/RealsOmniscience.lean
--- The zero test on VR's reals is an omniscience principle (the curator, 2026-12-16: «Делай, что можешь»).
+-- A zero test on VR's reals implies an omniscience principle (the curator, 2026-12-16: «Делай, что можешь»).
 --
 -- The Spectrum table says "ℝ_op: DecidableEq ✗ (Markov)" — as a comment.  Here it becomes a theorem, in the shape the
 -- curator's square suggests: the TOP ROW of the square — a branch that may be all zeros.  A branch `α` (a Boolean row)
 -- names the real `x α` whose n-th approximation is `ε_j` for the first `j ≤ n` with `α j = true`, and `0` if there is
 -- none yet.  Then
 --   * `x α ≈ 0 ↔ α is all zeros`                                     (`xr_zero_iff`)
---   * `0 < x α → a 1 is found in α` (by bounded search, an act)         (`xr_pos_found`)
+--   * `0 < x α → a 1 exists in α` (existence; the proof uses no axiom)  (`xr_pos_found`)
 -- and so
 --   * a zero test on the reals decides, for every branch, "all zeros or not"        (WLPO, `wlpo_of_zero_test`)
 --   * a sign test (`0 < x ∨ x ≤ 0`) decides "all zeros, or here is a 1"           (LPO, `lpo_of_sign_test`).
 -- NOT claimed: that VR refutes the tests (it cannot — it is consistent with classical logic).  Claimed: what they cost —
--- exactly the decision of an infinite Boolean row, the same OPEN as ZTL's `A ∨ ¬A` at `Z`.
+-- at least the decision of an infinite Boolean row (test ⇒ WLPO/LPO; the converses are not stated here),
+-- the same OPEN as ZTL's `A ∨ ¬A` at `Z`.
 --
 -- MEASURED (prediction frozen before this file: ZTL dilemmas/girard_ztl.PREDICTION.md, addendum 6, commit cc54fda).
 -- Axiom profile: the empty axiom list (measured at the bottom; guarded by `VR/Guard.lean`).
@@ -159,7 +160,7 @@ theorem xr_zero_iff (α : Nat → Bool) : rEq (xr α) rzero ↔ ∀ n, α n = fa
     rw [xseq_none (hit_none_of_all h n)]
     exact qclose_refl _ _ (qeps_nonneg k)
 
-/-- **`0 < x α` finds a `1` in the row** (a bounded search, an act). -/
+/-- **`0 < x α` gives a `1` in the row** (existence, on the empty axiom list). -/
 theorem xr_pos_found {α : Nat → Bool} (h : rlt rzero (xr α)) : ∃ n, α n = true := by
   obtain ⟨k, N, hN⟩ := h
   have hb := hN N (Nat.le_refl N)
@@ -173,7 +174,7 @@ theorem xr_pos_found {α : Nat → Bool} (h : rlt rzero (xr α)) : ∃ n, α n =
     have hle : qle (qeps k) qzero := by rat_linarith
     exact (qlt_iff_le_not_le.mp (qeps_pos k)).2 hle
 
-/-- **A zero test on the reals decides every branch's top row: WLPO.** -/
+/-- **A zero test on the reals decides every branch's top row: zero test ⇒ WLPO** (converse not stated). -/
 theorem wlpo_of_zero_test (D : ∀ x : RExpr, rEq x rzero ∨ ¬ rEq x rzero) (α : VRCycle.Continuum.Branch) :
     (∀ n, α n = false) ∨ ¬ (∀ n, α n = false) :=
   (D (xr α)).elim (fun h => Or.inl ((xr_zero_iff α).mp h))
