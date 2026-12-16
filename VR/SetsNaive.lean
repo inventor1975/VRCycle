@@ -73,6 +73,10 @@
 --                 W ∈ W is a PARADOX (`mirimanoff_paradox`: no consistent fixed point decides it; witness S = {z : z ∈ z})
 --                 — no ladder of universes, no explosion. And ∅ ∈ W is a PARADOX too (`empty_in_W_paradox`): WF
 --                 quantifies over {x : R ∈ R}, Russell's dirt leaks in (N7) — well-foundedness lives on the carrier.
+--   N20 Generation — a principle of ACTS taken whole is clean, 2026-12-16: a free principle (start + step) over
+--                 objects made by finitely many acts decides EVERY object (`clean`), the same in every consistent
+--                 fixed point (`absolute`); the loop principle is free too, but its given object is not made by acts
+--                 and sits in a truth-teller cell (`loop_underdetermined`). Side by side with N15: `act_vs_description`.
 -- ARCHITECTURE (measured, N1–N16; N18 adds in-language identity for the naive layer itself): carrier = what a set is (SetsOp, operational arithmetic);
 -- naive layer = how sets are named (unrestricted comprehension, paradox passport); the bridge =
 -- realisation.  Naive sets do NOT replace the carrier (N10, N12, N14, N15 + FLØ 2017 Thm 10.1).
@@ -98,3 +102,4 @@ import VR.SetsNaive.Cantor
 import VR.SetsNaive.Intensional
 import VR.SetsNaive.IntensionalStrong
 import VR.SetsNaive.Mirimanoff
+import VR.SetsNaive.Generation
