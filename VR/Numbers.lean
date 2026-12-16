@@ -15,3 +15,4 @@ import VR.Numbers.RealsUncountable   -- 2026-12-16: the reals are not enumerable
 import VR.Numbers.RealsIVT   -- 2026-12-16: IVT for every uniformly continuous act
 import VR.Numbers.RealsMax   -- 2026-12-16: the maximum of every uniformly continuous act
 import VR.Numbers.RealsIntegral   -- 2026-12-16: the integral of every uniformly continuous act
+import VR.Numbers.RealsIntegralLaws   -- 2026-12-16: the integral's laws
