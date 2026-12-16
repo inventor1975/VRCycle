@@ -17,3 +17,4 @@ import VR.Numbers.RealsMax   -- 2026-12-16: the maximum of every uniformly conti
 import VR.Numbers.RealsIntegral   -- 2026-12-16: the integral of every uniformly continuous act
 import VR.Numbers.RealsIntegralLaws   -- 2026-12-16: the integral's laws
 import VR.Numbers.RealsIntegralUpTo   -- 2026-12-16: the integral over [0,x]
+import VR.Numbers.RealsFTC   -- 2026-12-16: the fundamental theorem of calculus
