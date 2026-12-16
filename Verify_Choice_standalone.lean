@@ -90,14 +90,64 @@ theorem branches_productive :
 def swapAt (k : Nat) (c : Nat → Bool) : Nat → Bool :=
   fun n => if n = k then !(c n) else c n
 
+theorem swapAt_self (k : Nat) (c : Nat → Bool) : swapAt k c k = !(c k) := by
+  unfold swapAt; rw [if_pos rfl]
+
+/-- The symmetry argument at its thinnest.  On its own it says nothing about
+indistinguishability — the statement never mentions it. -/
 theorem no_symmetric_selector :
     ¬ ∃ (c : Nat → Bool) (N : Nat), ∀ k, N ≤ k → swapAt k c = c := by
   rintro ⟨c, N, h⟩
   have h1 : swapAt N c N = c N := congrFun (h N (Nat.le_refl N)) N
-  unfold swapAt at h1; rw [if_pos rfl] at h1
+  rw [swapAt_self] at h1
   cases hc : c N with
   | false => rw [hc] at h1; exact Bool.noConfusion h1
   | true  => rw [hc] at h1; exact Bool.noConfusion h1
+
+-- ------------------------------------------------------------
+-- 4a. Socks against shoes: the premise that does the work
+--
+-- The theorem above proves that no Bool-valued function equals its own
+-- negation.  Too cheap to carry the sock claim: nothing in it separates
+-- socks from shoes, so read as "no rule exists" it would prove the same
+-- about shoes, where a rule plainly does exist.  The load-bearing premise
+-- — the swap is a SYMMETRY here and not there — is made formal below,
+-- and a shoe is exhibited that survives it.
+-- ------------------------------------------------------------
+abbrev Labelling := Nat → Bool
+abbrev Selector := Labelling → Nat → Bool
+
+/-- Renaming the two elements of pair `k` carries the pick with them: the
+operational content of "indistinguishable". -/
+def Equivariant (s : Selector) : Prop :=
+  ∀ l k, s (swapAt k l) k = !(s l k)
+
+/-- The box offers no mark, so our labelling cannot enter the choice. -/
+def Blind (s : Selector) : Prop :=
+  ∀ l l' k, s l k = s l' k
+
+/-- **Socks: no rule.**  Both premises now stand in the statement. -/
+theorem socks_no_rule : ¬ ∃ s : Selector, Blind s ∧ Equivariant s := by
+  rintro ⟨s, hblind, hequi⟩
+  have h : s (swapAt 0 (fun _ => false)) 0 = s (fun _ => false) 0 :=
+    hblind _ _ 0
+  rw [hequi] at h
+  cases hc : s (fun _ => false) 0 with
+  | false => rw [hc] at h; exact Bool.noConfusion h
+  | true  => rw [hc] at h; exact Bool.noConfusion h
+
+def leftShoe : Selector := fun l k => l k
+
+/-- **Shoes: a rule exists**, and it is equivariant.  Without this the
+impossibility above would be proved about nothing in particular. -/
+theorem shoes_rule_exists : Equivariant leftShoe := by
+  intro l k; unfold leftShoe; exact swapAt_self k l
+
+/-- And it is not blind.  That one difference is the whole separation. -/
+theorem shoes_not_blind : ¬ Blind leftShoe := by
+  intro h
+  have := h (fun _ => true) (fun _ => false) 0
+  exact Bool.noConfusion this
 
 theorem selectors_not_enumerable : ¬ ∃ e : Nat → (Nat → Bool), Surj e :=
   cantor_ladder Nat
@@ -148,6 +198,9 @@ theorem no_unique_leader {S : Type} (f : S → S → S → S) (L R : Fin m → F
 #print axioms escape_escapes
 #print axioms branches_productive
 #print axioms no_symmetric_selector
+#print axioms socks_no_rule
+#print axioms shoes_rule_exists
+#print axioms shoes_not_blind
 #print axioms selectors_not_enumerable
 #print axioms twins_never_break
 #print axioms no_unique_leader
