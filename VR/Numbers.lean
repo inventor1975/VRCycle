@@ -26,3 +26,4 @@ import VR.Numbers.RealsNLUpTo            -- 2026-12-17: Newton–Leibniz on [0,x
 import VR.Numbers.RealsArch               -- 2026-12-17: Archimedes for VR rationals; rofQ faithful; g' = 0 ⇒ g x = g 0 in ℚ
 import VR.Numbers.RealsProduct            -- 2026-12-17: product rule (g·h)' = f·h + g·f₂ as HasDeriv; antiderivatives bounded
 import VR.Numbers.RealsChain              -- 2026-12-17: chain rule (h∘g)' = Q.f∘g · P.f as HasDeriv; g Lipschitz
+import VR.Numbers.RealsMetric             -- 2026-12-17: metric spaces (Bishop) on []: |q|, |x| for reals; ℚ and ℝ_VR metrics
