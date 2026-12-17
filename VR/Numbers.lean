@@ -33,3 +33,4 @@ import VR.Numbers.RealsMetricProd         -- 2026-12-17: max of reals, product s
 import VR.Numbers.RealsBanachGen          -- 2026-12-17: Banach with a general constant (c^p + c^p ≤ 1, p as data)
 import VR.Numbers.RealsBanachLt           -- 2026-12-17: Bernoulli; p = 2^m from c ≤ 1 − ε_m; Banach for every witnessed c < 1
 import VR.Numbers.RealsMetricBalls        -- 2026-12-17: the ball formal topology of a metric space (Vickers), bridge to Topology
+import VR.Numbers.RealsMetricCont         -- 2026-12-17: a UC map is a continuous map of ball topologies (5b)
