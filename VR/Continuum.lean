@@ -9,6 +9,7 @@ import VR.Continuum.Spread
 import VR.Continuum.Branch
 import VR.Continuum.Cover
 import VR.Continuum.BarSound
+import VR.Continuum.BarFree
 import VR.Continuum.UniformContinuity
 import VR.Continuum.Registers
 import VR.Continuum.Cantor

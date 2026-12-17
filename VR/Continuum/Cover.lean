@@ -3,7 +3,10 @@
 --
 -- STAGE: B. SOURCE: PLAN_OPERATIONAL_CONTINUUM.md. Vehicle: HYPOTHESIS.
 --
--- ## Honest scope note (a halt-and-report)
+-- ## RESOLVED 2026-12-17 (Logik2): the obstruction below came from the postulated `local_`, removed from VR-Topology
+-- that day (it collapsed every topology with a strict pair). Without it full soundness IS free by induction on
+-- `CoverGen`: `BarFree.cov_sound_free`, `BarFree.bar_sound_free`. The note is kept as the record of the finding.
+-- ## Honest scope note (a halt-and-report) — HISTORICAL
 -- The FULL soundness of the formal cover for branches — `IsBar B → ∀ α, α.Meets B`
 -- (`binarySpread.cov [] B → every branch meets B`) — is NOT free by structural
 -- induction on `CoverGen`.  The `local_` and `ref_mono` constructors pull opposite

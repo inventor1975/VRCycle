@@ -3,7 +3,10 @@
 --
 -- STAGE: B. SOURCE: PLAN_OPERATIONAL_CONTINUUM.md. Vehicle: HYPOTHESIS.
 --
--- ## What this file does — the honest version of the CONT-2 gap
+-- ## SUPERSEDED 2026-12-17 (Logik2): soundness is now free — `BarFree.bar_sound_free`, no hypothesis. Under the removed
+-- postulate `local_` the hypothesis `BarInduction` below was REFUTABLE (the root was covered by a family with no member;
+-- Q := False gives False), so `cover_sound` held vacuously then. Bar induction is needed for COMPLETENESS, not here.
+-- ## What this file does — the honest version of the CONT-2 gap (HISTORICAL)
 -- Finding CONT-2 showed FULL soundness `IsBar B → ∀ α, α.Meets B` is NOT free by
 -- structural induction on `CoverGen` (local_/ref_mono pull opposite ways).  It is the
 -- genuine bar theorem, tied to BAR INDUCTION.  Here we state monotone bar induction as a
