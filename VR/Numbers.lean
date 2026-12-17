@@ -29,3 +29,4 @@ import VR.Numbers.RealsChain              -- 2026-12-17: chain rule (h∘g)' = Q
 import VR.Numbers.RealsMetric             -- 2026-12-17: metric spaces (Bishop) on []: |q|, |x| for reals; ℚ and ℝ_VR metrics
 import VR.Numbers.RealsMetricLim          -- 2026-12-17: subspaces, limits, completeness of ℝ_VR (moduli as data), uniform continuity
 import VR.Numbers.RealsBanach             -- 2026-12-17: reals with modulus as data (RMod), completeness, Banach (contraction by ½)
+import VR.Numbers.RealsMetricProd         -- 2026-12-17: max of reals, product spaces, Lipschitz maps (⇒ UC, compositions)
