@@ -28,3 +28,4 @@ import VR.Numbers.RealsProduct            -- 2026-12-17: product rule (g·h)' = 
 import VR.Numbers.RealsChain              -- 2026-12-17: chain rule (h∘g)' = Q.f∘g · P.f as HasDeriv; g Lipschitz
 import VR.Numbers.RealsMetric             -- 2026-12-17: metric spaces (Bishop) on []: |q|, |x| for reals; ℚ and ℝ_VR metrics
 import VR.Numbers.RealsMetricLim          -- 2026-12-17: subspaces, limits, completeness of ℝ_VR (moduli as data), uniform continuity
+import VR.Numbers.RealsBanach             -- 2026-12-17: reals with modulus as data (RMod), completeness, Banach (contraction by ½)
