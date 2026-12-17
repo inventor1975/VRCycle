@@ -164,10 +164,6 @@ inductive OpCoverGen {S : Type _} (op : S → Prop) (le : S → S → Prop)
   | ref_mono : ∀ {a b : S} {U : Set S}, op a → op b → le a b →
                OpCoverGen op le basicCov b U →
                OpCoverGen op le basicCov a U
-  | local_   : ∀ {a b : S} {U : Set S}, op a → op b → le a b →
-               OpCoverGen op le basicCov a U →
-               IsDescribable {c ∈ U | le c b} →
-               OpCoverGen op le basicCov a {c ∈ U | le c b}
   | meet     : ∀ {a : S} {U V : Set S},
                OpCoverGen op le basicCov a U →
                OpCoverGen op le basicCov a V →
@@ -233,7 +229,6 @@ theorem OpCoverGen.toCoverGen {S : Type _} {op : S → Prop} {le : S → S → P
   | mem _ _ _ hm => exact .mem hm
   | trans _ _ ih₁ ih₂ => exact .trans ih₁ ih₂
   | ref_mono _ _ hab _ ih => exact .ref_mono hab ih
-  | local_ _ _ hab _ _ ih => exact .local_ hab ih
   | meet _ _ ih₁ ih₂ => exact .meet ih₁ ih₂
 
 -- ============================================================
@@ -256,9 +251,6 @@ theorem OpCoverGen.toOpCov {S : Type _} {op : S → Prop} {le : S → S → Prop
               a ∈ U → opCov a U)
     (trans_op : ∀ {a U V}, opCov a U → (∀ b ∈ U, opCov b V) → opCov a V)
     (ref_mono_op : ∀ {a b U}, op a → op b → le a b → opCov b U → opCov a U)
-    (local_op : ∀ {a b U}, op a → op b → le a b → opCov a U →
-                IsDescribable {c ∈ U | le c b} →
-                opCov a {c ∈ U | le c b})
     (meet_op : ∀ {a U V}, opCov a U → opCov a V →
                opCov a (commonRefinement le U V))
     {a : S} {U : Set S} (h : OpCoverGen op le basicCov a U) : opCov a U := by
@@ -267,7 +259,6 @@ theorem OpCoverGen.toOpCov {S : Type _} {op : S → Prop} {le : S → S → Prop
   | mem ha hU dU hm => exact mem_op ha hU dU hm
   | trans _ _ ih₁ ih₂ => exact trans_op ih₁ (fun b hb => ih₂ b hb)
   | ref_mono ha hb hab _ ih => exact ref_mono_op ha hb hab ih
-  | local_ ha hb hab _ dr ih => exact local_op ha hb hab ih dr
   | meet _ _ ih₁ ih₂ => exact meet_op ih₁ ih₂
 
 -- ============================================================

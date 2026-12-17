@@ -3,8 +3,9 @@
 --
 -- Coverage-based pointfree topology (Coquand 1992; Sambin 1987).  A formal
 -- topology is a poset `S` together with a coverage relation `◁ : S → Set S → Prop`
--- satisfying four axioms (reflexivity, transitivity, refinement-monotonicity,
--- locality).  The coverage relation is the primary datum; the frame of
+-- satisfying four laws (reflexivity, transitivity, refinement-monotonicity,
+-- meet); locality is a THEOREM (`cov_localize`, from meet).  The coverage
+-- relation is the primary datum; the frame of
 -- formal opens is derived (Lindenbaum-Tarski quotient, deferred to Stage 7).
 --
 -- This file is the foundation for the entire VR-Topology tower.  Subsequent
@@ -19,8 +20,16 @@
 --   structural reason formal topology avoids the universe-inflation problem
 --   that blocked the original free-frame construction (see `_attic/`).
 --
--- * The coverage axioms are Coquand-style (refl / trans / refinement-mono /
---   locality), not classical Sambin-style (refl / trans / left).  The Coquand
+-- * LOCALITY REMOVED AS A POSTULATE (2026-12-17, the curator: «смысл VR … никаких
+--   аксиом»).  The former field/constructor `cov_local` (a ≤ b, a ◁ U ⇒
+--   a ◁ {c ∈ U | c ≤ b}) DISCARDED the members of U not below b instead of
+--   refining them, and collapsed every topology with a strict pair: a ≤ c gave
+--   a ◁ {c' = c | c' ≤ a}, an empty family when c is strictly bigger (proved on
+--   the ball topology of ℚ, VR/Numbers/RealsMetricBalls, Logik2).  Correct
+--   locality — a ◁ U↓b, the members of U refined below b — follows from meet:
+--   `cov_localize`.
+-- * The coverage laws are Coquand-style (refl / trans / refinement-mono /
+--   meet), not classical Sambin-style (refl / trans / left).  The Coquand
 --   formulation is what supports constructive Tychonoff by structural
 --   induction on cover derivations.
 --
@@ -53,9 +62,11 @@ def commonRefinement {S : Type _} (le : S → S → Prop) (U V : Set S) : Set S 
 -- ============================================================
 
 /-- A **formal topology** consists of a preordered set `(S, ≤)` together with
-a coverage relation `cov : S → Set S → Prop` satisfying the five coverage
-axioms — reflexivity, transitivity, refinement-monotonicity, locality
-(Coquand 1992) — plus **meet** (Sambin extension; Finding T7).
+a coverage relation `cov : S → Set S → Prop` satisfying the coverage laws —
+reflexivity, transitivity, refinement-monotonicity (Coquand 1992) — plus
+**meet** (Sambin extension; Finding T7).  Locality is the theorem
+`cov_localize`, not a field (see the header: the old field collapsed every
+topology with a strict pair).
 
 We use `structure` (not `class`): formal topologies are typically given as
 concrete data, not synthesised by instance inference.  A typeclass variant
@@ -78,8 +89,6 @@ structure FormalTopology where
   cov_trans    : ∀ a U V, cov a U → (∀ b ∈ U, cov b V) → cov a V
   /-- Refinement-monotonicity: if `a ≤ b` and `b ◁ U`, then `a ◁ U`. -/
   cov_ref_mono : ∀ a b U, le a b → cov b U → cov a U
-  /-- Locality: if `a ≤ b` and `a ◁ U`, then `a ◁ {c ∈ U | c ≤ b}`. -/
-  cov_local    : ∀ a b U, le a b → cov a U → cov a {c ∈ U | le c b}
   /-- Meet (Sambin extension; Finding T7).  If `a ◁ U` and `a ◁ V`, then `a`
   is covered by the common refinements of `U` and `V`.  Needed for product
   universal property: pre-image of rectangular cover under pairing relator
@@ -97,7 +106,6 @@ a relation `basicCov` of basic covers.  Six constructors:
 * `mem`   — element membership implies cover (reflexivity).
 * `trans` — composition of covers (transitivity).
 * `ref_mono` — refinement under `≤` (refinement-monotonicity).
-* `local_` — restriction to downset (locality).
 * `meet`  — common-refinement of two covers (Finding T7; Sambin extension).
 
 The relation is `Prop`-valued: for `S : Type u`, `CoverGen le basicCov` lives
@@ -114,9 +122,6 @@ inductive CoverGen {S : Type _} (le : S → S → Prop) (basicCov : S → Set S 
       CoverGen le basicCov a V
   | ref_mono {a b : S} {U : Set S} :
       le a b → CoverGen le basicCov b U → CoverGen le basicCov a U
-  | local_   {a b : S} {U : Set S} :
-      le a b → CoverGen le basicCov a U →
-      CoverGen le basicCov a {c ∈ U | le c b}
   | meet     {a : S} {U V : Set S} :
       CoverGen le basicCov a U → CoverGen le basicCov a V →
       CoverGen le basicCov a (commonRefinement le U V)
@@ -145,12 +150,6 @@ theorem cov_ref_mono (a b : S) (U : Set S)
     (hab : le a b) (hU : CoverGen le basicCov b U) :
     CoverGen le basicCov a U :=
   .ref_mono hab hU
-
-/-- `CoverGen` satisfies the locality coverage axiom. -/
-theorem cov_local (a b : S) (U : Set S)
-    (hab : le a b) (hU : CoverGen le basicCov a U) :
-    CoverGen le basicCov a {c ∈ U | le c b} :=
-  .local_ hab hU
 
 /-- `CoverGen` satisfies the meet coverage axiom (Finding T7). -/
 theorem cov_meet (a : S) (U V : Set S)
@@ -184,7 +183,6 @@ def FormalTopology.ofPresentation
   cov_refl := CoverGen.cov_refl
   cov_trans := CoverGen.cov_trans
   cov_ref_mono := CoverGen.cov_ref_mono
-  cov_local := CoverGen.cov_local
   cov_meet := CoverGen.cov_meet
 
 -- ============================================================
@@ -232,6 +230,13 @@ cover of each smaller element. -/
 theorem cov_mono (a : T.S) (U V : Set T.S) (hUV : U ⊆ V) (h : T.cov a U) :
     T.cov a V :=
   T.cov_trans a U V h (fun b hbU => T.cov_refl b V (hUV hbU))
+
+/-- **Locality, as a theorem** (from meet): if `a ≤ b` and `a ◁ U`, then `a` is
+covered by the members of `U` refined below `b` (`U ↓ b`: the common
+refinements of `U` and `{b}`) — refined, not discarded. -/
+theorem cov_localize (a b : T.S) (U : Set T.S) (hab : T.le a b) (h : T.cov a U) :
+    T.cov a (commonRefinement T.le U {b}) :=
+  T.cov_meet a U {b} h (T.cov_ref_mono a b {b} hab (T.cov_refl b {b} rfl))
 
 /-- Every element is covered by its own singleton. -/
 theorem cov_singleton (a : T.S) : T.cov a {a} :=
