@@ -25,3 +25,4 @@ import VR.Numbers.RealsDeriv             -- 2026-12-17: derivative rules (sum, n
 import VR.Numbers.RealsNLUpTo            -- 2026-12-17: Newton–Leibniz on [0,x], [a,b]; g' = 0 ⇒ constant
 import VR.Numbers.RealsArch               -- 2026-12-17: Archimedes for VR rationals; rofQ faithful; g' = 0 ⇒ g x = g 0 in ℚ
 import VR.Numbers.RealsProduct            -- 2026-12-17: product rule (g·h)' = f·h + g·f₂ as HasDeriv; antiderivatives bounded
+import VR.Numbers.RealsChain              -- 2026-12-17: chain rule (h∘g)' = Q.f∘g · P.f as HasDeriv; g Lipschitz
