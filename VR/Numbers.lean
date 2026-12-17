@@ -31,3 +31,4 @@ import VR.Numbers.RealsMetricLim          -- 2026-12-17: subspaces, limits, comp
 import VR.Numbers.RealsBanach             -- 2026-12-17: reals with modulus as data (RMod), completeness, Banach (contraction by ½)
 import VR.Numbers.RealsMetricProd         -- 2026-12-17: max of reals, product spaces, Lipschitz maps (⇒ UC, compositions)
 import VR.Numbers.RealsBanachGen          -- 2026-12-17: Banach with a general constant (c^p + c^p ≤ 1, p as data)
+import VR.Numbers.RealsBanachLt           -- 2026-12-17: Bernoulli; p = 2^m from c ≤ 1 − ε_m; Banach for every witnessed c < 1
