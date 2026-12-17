@@ -30,3 +30,4 @@ import VR.Numbers.RealsMetric             -- 2026-12-17: metric spaces (Bishop) 
 import VR.Numbers.RealsMetricLim          -- 2026-12-17: subspaces, limits, completeness of ℝ_VR (moduli as data), uniform continuity
 import VR.Numbers.RealsBanach             -- 2026-12-17: reals with modulus as data (RMod), completeness, Banach (contraction by ½)
 import VR.Numbers.RealsMetricProd         -- 2026-12-17: max of reals, product spaces, Lipschitz maps (⇒ UC, compositions)
+import VR.Numbers.RealsBanachGen          -- 2026-12-17: Banach with a general constant (c^p + c^p ≤ 1, p as data)
