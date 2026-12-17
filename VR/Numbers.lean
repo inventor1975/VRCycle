@@ -27,3 +27,4 @@ import VR.Numbers.RealsArch               -- 2026-12-17: Archimedes for VR ratio
 import VR.Numbers.RealsProduct            -- 2026-12-17: product rule (g·h)' = f·h + g·f₂ as HasDeriv; antiderivatives bounded
 import VR.Numbers.RealsChain              -- 2026-12-17: chain rule (h∘g)' = Q.f∘g · P.f as HasDeriv; g Lipschitz
 import VR.Numbers.RealsMetric             -- 2026-12-17: metric spaces (Bishop) on []: |q|, |x| for reals; ℚ and ℝ_VR metrics
+import VR.Numbers.RealsMetricLim          -- 2026-12-17: subspaces, limits, completeness of ℝ_VR (moduli as data), uniform continuity
