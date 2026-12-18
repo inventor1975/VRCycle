@@ -10,7 +10,8 @@
 --   * I5 additivity in the act: `∫₀ˣ(f+g) ≈ ∫₀ˣf + ∫₀ˣg`, `∫₀ˣ(−f) ≈ −∫₀ˣf` (`upTo_add`, `upTo_neg`), and over [a,b]
 --     (`between_fadd`, `between_neg`) — term by term of the sequences             (2026-12-18, addendum 40, 13e13cb)
 -- Not claimed (prediction frozen before this file: ZTL dilemmas/girard_ztl.PREDICTION.md, addendum 17, commit 4a169a7):
--- real endpoints. (Scalar multiples `c·f`, with `|c| ≤ 2^B` supplied: `RealsIntegralSmul`, addendum 41.)
+-- real endpoints (later: `RealsUpToR`, addendum 43). (Scalar multiples `c·f`, with `|c| ≤ 2^B` supplied: `RealsIntegralSmul`,
+-- addendum 41.)
 --
 -- Axiom profile: the empty axiom list (measured at the bottom; guarded by `VR/Guard.lean`).
 import VR.Numbers.RealsFTC

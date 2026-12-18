@@ -171,8 +171,9 @@ theorem small_W (x : QExpr) (k : Nat) : qle (qmul (qeps k) (W x qzero 0)) (qeps 
   have r2 : qEq (qmul qone (qeps k)) (qeps k) := by rat_ring
   rat_linarith
 
-/-- **`∫₀^x f`, one act**: the limit of the clipped sums. -/
-def upTo (F : UCFun) (x : QExpr) : RExpr := ⟨fun n => F.I x qzero 0 n, fun k => ⟨F.ω k, fun m n hm hn => by
+/-- The clipped sums at `x` are Cauchy with modulus `F.ω k` — the same modulus for every rational `x`. -/
+theorem upTo_cauchy (F : UCFun) (x : QExpr) (k m n : Nat) (hm : F.ω k ≤ m) (hn : F.ω k ≤ n) :
+    qclose (F.I x qzero 0 m) (F.I x qzero 0 n) (qeps k) := by
   have hm' : F.ω k ≤ 0 + m := by rw [zero_add']; exact hm
   have hn' : F.ω k ≤ 0 + n := by rw [zero_add']; exact hn
   have sm := small_W x k
@@ -182,7 +183,11 @@ def upTo (F : UCFun) (x : QExpr) : RExpr := ⟨fun n => F.I x qzero 0 n, fun k =
   · obtain ⟨a1, a2⟩ := F.refineC x m n qzero 0 k h box0 hm'
     exact ⟨by rat_linarith, by rat_linarith⟩
   · obtain ⟨a1, a2⟩ := F.refineC x n m qzero 0 k h box0 hn'
-    exact ⟨by rat_linarith, by rat_linarith⟩⟩⟩
+    exact ⟨by rat_linarith, by rat_linarith⟩
+
+/-- **`∫₀^x f`, one act**: the limit of the clipped sums. -/
+def upTo (F : UCFun) (x : QExpr) : RExpr :=
+  ⟨fun n => F.I x qzero 0 n, fun k => ⟨F.ω k, fun m n hm hn => upTo_cauchy F x k m n hm hn⟩⟩
 
 /-- Inside [0,1] a cell is whole left of 1. -/
 theorem W_one {a : QExpr} {d : Nat} (hb : Box a d) : qEq (W qone a d) (qeps d) := by
@@ -258,6 +263,7 @@ end VR.Numbers
 #print axioms VR.Numbers.wcl_add
 #print axioms VR.Numbers.UCFun.bandC
 #print axioms VR.Numbers.UCFun.refineC
+#print axioms VR.Numbers.UCFun.upTo_cauchy
 #print axioms VR.Numbers.UCFun.upTo
 #print axioms VR.Numbers.UCFun.upTo_one
 #print axioms VR.Numbers.UCFun.upTo_zero

@@ -38,3 +38,4 @@ import VR.Numbers.RealsMetricCont         -- 2026-12-17: a UC map is a continuou
 import VR.Numbers.RealsMetricPoints       -- 2026-12-17: formal points; every point is one; the ball topology is non-degenerate
 import VR.Numbers.RealsIntegralSmul         -- 2026-12-18: c·F as an act (|c| ≤ 2^B as data); ∫(c·F) ≈ c·∫F on [0,1], [0,x], [a,b]
 import VR.Numbers.RealsProductUC           -- 2026-12-18: product of bounded acts; ofDeriv; f·h + g·f₂ as an act; integration by parts
+import VR.Numbers.RealsUpToR               -- 2026-12-18: the integral up to a REAL endpoint (diagonal; respects rEq); ∫ₐᵇ for real a, b
