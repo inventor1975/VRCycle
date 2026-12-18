@@ -7,7 +7,8 @@
 --   * `f(x) ≤ S` for every real `x ∈ [0,1]`                                            (`sup_upper`)
 --   * for every `k` a rational `p ∈ [0,1]` with `S ≤ f(p) + ε_k` (least upper bound)   (`sup_approached`)
 -- Not claimed (prediction frozen before this file: ZTL dilemmas/girard_ztl.PREDICTION.md, addendum 9, commit 407095d):
--- a point `c` with `f(c) = S` exactly — OPEN here.
+-- a point `c` with `f(c) = S` exactly — OPEN here; its cost is bounded below in `RealsAttain` (2026-12-18):
+-- attainment for every act implies LLPO.
 -- `qmx` is a local maximum of two rationals (ZTL's `ZRootExp.qmax` is the same for ZTL; VR does not import ZTL).
 --
 -- Axiom profile: the empty axiom list (measured at the bottom; guarded by `VR/Guard.lean`).
@@ -281,7 +282,8 @@ theorem sup_approached (k : Nat) : ∃ p, inUnit p ∧ ∃ N, ∀ j, N ≤ j →
 end UCFun
 
 /-- **Every uniformly continuous act on [0,1] has a supremum**: a real `S` above every value and approached within
-`ε_k` by values at rationals. Attainment (`f(c) = S` at some `c`) is NOT claimed — OPEN. -/
+`ε_k` by values at rationals. Attainment (`f(c) = S` at some `c`) is NOT claimed — it implies LLPO
+(`RealsAttain.llpo_of_attain`). -/
 theorem max_exists (F : UCFun) : ∃ S : RExpr, (∀ x hx, rle (F.onR x hx) S) ∧
     (∀ k, ∃ p, inUnit p ∧ ∃ N, ∀ j, N ≤ j → qle (S.seq j) (qadd (F.f p) (qeps k))) :=
   ⟨F.sup, F.sup_upper, F.sup_approached⟩

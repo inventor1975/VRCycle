@@ -14,6 +14,7 @@ import VR.Numbers.RealsOmniscience   -- 2026-12-16: zero test = WLPO, sign test 
 import VR.Numbers.RealsUncountable   -- 2026-12-16: the reals are not enumerable (rules in hand)
 import VR.Numbers.RealsIVT   -- 2026-12-16: IVT for every uniformly continuous act
 import VR.Numbers.RealsMax   -- 2026-12-16: the maximum of every uniformly continuous act
+import VR.Numbers.RealsAttain   -- 2026-12-18: attaining the maximum (f(c) = S) costs LLPO
 import VR.Numbers.RealsIntegral   -- 2026-12-16: the integral of every uniformly continuous act
 import VR.Numbers.RealsIntegralLaws   -- 2026-12-16: the integral's laws
 import VR.Numbers.RealsIntegralUpTo   -- 2026-12-16: the integral over [0,x]
