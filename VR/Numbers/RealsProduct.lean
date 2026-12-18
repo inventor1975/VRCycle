@@ -2,7 +2,8 @@
 -- The product rule for VR's derivative (the curator, 2026-12-16 23:21: «закрываем дыры»).
 --
 -- VR's derivative `F.Antideriv g δ` uses the UCFun `F` only through its values; the product's derivative
--- `f·h + g·f₂` is not yet packaged as a UCFun, so the rule is stated for the raw predicate `HasDeriv p g δ`
+-- `f·h + g·f₂` is not packaged as a UCFun here (that is `RealsProductUC`, with bounds supplied), so the rule is stated
+-- for the raw predicate `HasDeriv p g δ`
 -- (`F.Antideriv g δ` is `HasDeriv F.f g δ` by definition: `hasDeriv_of_antideriv`).
 --   * R1 `|u| ≤ c`, `|w| ≤ C` ⇒ `|u·w| ≤ c·C` — the name for RealsOp's `qmul_abs_bound`                 (`qmul_close`)
 --   * R2 every UCFun is bounded on [0,1]                                                                (`ucf_bound`)
@@ -11,7 +12,8 @@
 --   * R4 product rule: `g' = f`, `h' = f₂` ⇒ `(g·h)' = f·h + g·f₂`, modulus `δ k = δ₁ j + (δ₂ j + j)`,
 --     `j = k + 2 + B`, `2^B` above the bounds                                                           (`product_rule`)
 -- Not claimed (prediction frozen before this file: ZTL dilemmas/girard_ztl.PREDICTION.md, addendum 21, commit 66fbefe):
--- that `f·h + g·f₂` is a UCFun (so no integration by parts yet); the chain rule.
+-- that `f·h + g·f₂` is a UCFun (later, with supplied bounds, and integration by parts: `RealsProductUC`, addendum 42);
+-- the chain rule (later: `RealsChain`).
 -- Sabotage, measured: the wrong formula `f·h + h·f₂` is refused at the last linear step (no certificate). The predicted
 -- sabotage «drop the +2 in j» was WRONG: the three error terms are bounded jointly by `2^B`, so `j = k + B` also
 -- compiles — the `+2` is slack, kept as frozen.

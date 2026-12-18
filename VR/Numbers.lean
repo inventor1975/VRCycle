@@ -37,3 +37,4 @@ import VR.Numbers.RealsMetricBalls        -- 2026-12-17: the ball formal topolog
 import VR.Numbers.RealsMetricCont         -- 2026-12-17: a UC map is a continuous map of ball topologies (5b)
 import VR.Numbers.RealsMetricPoints       -- 2026-12-17: formal points; every point is one; the ball topology is non-degenerate
 import VR.Numbers.RealsIntegralSmul         -- 2026-12-18: c·F as an act (|c| ≤ 2^B as data); ∫(c·F) ≈ c·∫F on [0,1], [0,x], [a,b]
+import VR.Numbers.RealsProductUC           -- 2026-12-18: product of bounded acts; ofDeriv; f·h + g·f₂ as an act; integration by parts
