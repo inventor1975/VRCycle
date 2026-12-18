@@ -95,11 +95,9 @@ theorem chordC (F : UCFun) {g : QExpr → QExpr} {δ : Nat → Nat} (hg : F.Anti
       unfold qsub at *
       exact ⟨by rat_linarith, by rat_linarith⟩
 
-/-- **P2. Newton–Leibniz on [0,x]**: `∫₀^x f ≈ g x − g 0` for rational `x ∈ [0,1]`. -/
-theorem nl_upTo (F : UCFun) {g : QExpr → QExpr} {δ : Nat → Nat} (hg : F.Antideriv g δ) {x : QExpr} (hx : inUnit x) :
-    rEq (F.upTo x) (rofQ (qsub (g x) (g qzero))) := by
-  intro k
-  refine ⟨δ k, fun n hn => ?_⟩
+/-- **P2 at one depth**: `n ≥ δ k` gives `|S_n(x) − (g x − g 0)| ≤ ε_k`, uniformly in the rational `x ∈ [0,1]`. -/
+theorem nl_upTo_seq (F : UCFun) {g : QExpr → QExpr} {δ : Nat → Nat} (hg : F.Antideriv g δ) {x : QExpr}
+    (hx : inUnit x) (k n : Nat) (hn : δ k ≤ n) : qclose (F.I x qzero 0 n) (qsub (g x) (g qzero)) (qeps k) := by
   have hk : δ k ≤ 0 + n := by rw [zero_add']; exact hn
   obtain ⟨s1, s2⟩ := F.chordC hg x k n qzero 0 box0 hk
   have wt := W_top hx
@@ -109,9 +107,14 @@ theorem nl_upTo (F : UCFun) {g : QExpr → QExpr} {δ : Nat → Nat} (hg : F.Ant
   have u : inUnit (qadd qzero (W x qzero 0)) := ⟨by rat_linarith, by rat_linarith⟩
   have q : qEq (qadd qzero (W x qzero 0)) x := qle_antisymm (by rat_linarith) (by rat_linarith)
   have gq := F.g_resp hg u ⟨x0, x1⟩ q
-  change qclose (F.I x qzero 0 n) (qsub (g x) (g qzero)) (qeps k)
   unfold qclose qsub at *
   exact ⟨by rat_linarith, by rat_linarith⟩
+
+/-- **P2. Newton–Leibniz on [0,x]**: `∫₀^x f ≈ g x − g 0` for rational `x ∈ [0,1]`; the depth is `δ k` whatever `x`
+(`nl_upTo_seq`). -/
+theorem nl_upTo (F : UCFun) {g : QExpr → QExpr} {δ : Nat → Nat} (hg : F.Antideriv g δ) {x : QExpr} (hx : inUnit x) :
+    rEq (F.upTo x) (rofQ (qsub (g x) (g qzero))) :=
+  fun k => ⟨δ k, fun n hn => F.nl_upTo_seq hg hx k n hn⟩
 
 /-- **P3. Newton–Leibniz on [a,b]**: `∫ₐᵇ f ≈ g b − g a` for rational `a, b ∈ [0,1]`. -/
 theorem nl_between (F : UCFun) {g : QExpr → QExpr} {δ : Nat → Nat} (hg : F.Antideriv g δ) {a b : QExpr}
@@ -151,6 +154,7 @@ theorem const_of_zero_deriv {g : QExpr → QExpr} {δ : Nat → Nat} (hg : (cons
 end VR.Numbers
 
 #print axioms VR.Numbers.UCFun.chordC
+#print axioms VR.Numbers.UCFun.nl_upTo_seq
 #print axioms VR.Numbers.UCFun.nl_upTo
 #print axioms VR.Numbers.UCFun.nl_between
 #print axioms VR.Numbers.const_of_zero_deriv

@@ -39,3 +39,4 @@ import VR.Numbers.RealsMetricPoints       -- 2026-12-17: formal points; every po
 import VR.Numbers.RealsIntegralSmul         -- 2026-12-18: c·F as an act (|c| ≤ 2^B as data); ∫(c·F) ≈ c·∫F on [0,1], [0,x], [a,b]
 import VR.Numbers.RealsProductUC           -- 2026-12-18: product of bounded acts; ofDeriv; f·h + g·f₂ as an act; integration by parts
 import VR.Numbers.RealsUpToR               -- 2026-12-18: the integral up to a REAL endpoint (diagonal; respects rEq); ∫ₐᵇ for real a, b
+import VR.Numbers.RealsNLUpToR             -- 2026-12-18: Newton–Leibniz at REAL points (g on a real; ∫₀ˣ ≈ g x − g 0; ∫ₐᵇ ≈ g b − g a)
