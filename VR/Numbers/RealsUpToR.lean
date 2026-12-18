@@ -10,9 +10,12 @@
 --   * R6 `∫ₐᵇ = ∫₀ᵇ − ∫₀ᵃ` for real `a, b`; additive in the endpoints                             (`betweenR`, `betweenR_add`)
 --   * F1/F2 the fundamental theorem at real points: `(F(x) ∓ ε_k)(y − x)` bands `∫₀ʸ − ∫₀ˣ` when, on every term,
 --     `x_n ≤ y_n` and `y_n − x_n ≤ ε_{ω k}` (base `y`: `ε_{ω k + 1}`)                                (`ftcR`, `ftcR_left`)
--- Not claimed (predictions frozen before the code: ZTL dilemmas/girard_ztl.PREDICTION.md, addenda 43 (482fe2e) and
--- 44 (912de45)): endpoints whose terms leave [0,1]; F1/F2 with hypotheses stated on the reals (`rle`) rather than on
--- the representatives; Newton–Leibniz at real points.
+--   * F3 F1 with hypotheses on the REALS: `x ≤ y` and `y − x ≤ ε_{ω k + 1}` as `rle`               (`ftcR_real`)
+--     — per target `ε_j` the bound `C ≤ 2^B` is opened inside the Prop; where `y_n < x_n` both sides are small
+-- Not claimed (predictions frozen before the code: ZTL dilemmas/girard_ztl.PREDICTION.md, addenda 43 (482fe2e),
+-- 44 (912de45), 45 (4bbe834)): endpoints whose terms leave [0,1]; the left form F2 with hypotheses on the reals;
+-- Newton–Leibniz at real points. Two linear lemmas (`gap_lo`, `gap_hi`) need `maxRecDepth 8000` (MEASURED: the
+-- default depth is exceeded by `rat_linarith` on them).
 --
 -- Axiom profile: the empty axiom list (measured at the bottom; guarded by `VR/Guard.lean`).
 import VR.Numbers.RealsProduct
@@ -168,6 +171,89 @@ theorem ftcR_left (F : UCFun) (x y : RExpr) (hx : ∀ n, inUnit (x.seq n)) (hy :
     unfold qsub at *
     rat_linarith
 
+set_option maxRecDepth 8000 in
+/-- The linear end of F3's second case: `P ≤ CE + e'`, `Ix − Iy ≤ CE`, `CE, e' ≤ e₂`, `4·e₂ = e₀` ⇒ `P − (Iy − Ix) ≤ e₀`. -/
+theorem gap_lo {P Ix Iy M CE e' e2 e1 e0 : QExpr} (hP : qle (qsub P qzero) M) (hI : qle (qsub Ix Iy) CE)
+    (hM : qEq M (qadd CE e')) (hCE : qle CE e2) (he : qle e' e2) (a1 : qEq (qadd e2 e2) e1)
+    (a0 : qEq (qadd e1 e1) e0) (h2 : qle qzero e2) : qle (qsub P (qadd Iy (qneg Ix))) e0 := by
+  unfold qsub at *; rat_linarith
+
+set_option maxRecDepth 8000 in
+/-- … and the upper one: `−(CE + e') ≤ P`, `−CE ≤ Ix − Iy` ⇒ `(Iy − Ix) − P ≤ e₀`. -/
+theorem gap_hi {P Ix Iy M CE e' e2 e1 e0 : QExpr} (hP : qle (qneg M) (qsub P qzero)) (hI : qle (qneg CE) (qsub Ix Iy))
+    (hM : qEq M (qadd CE e')) (hCE : qle CE e2) (he : qle e' e2) (a1 : qEq (qadd e2 e2) e1)
+    (a0 : qEq (qadd e1 e1) e0) (h2 : qle qzero e2) : qle (qsub (qadd Iy (qneg Ix)) P) e0 := by
+  unfold qsub at *; rat_linarith
+
+/-- One index of F3: the band at depth `n` up to `ε_j`, from `x_n − y_n ≤ ε_{j+2+B}` and `y_n − x_n ≤ ε_{ω k}` (via
+`ε_{ω k + 1}` twice), by cases on the order of the terms. -/
+theorem ftcR_real_step (F : UCFun) {C : QExpr} {B : Nat} (hC : ∀ p, inUnit p → qclose (F.f p) qzero C)
+    (hB : qle C (qofInt (pow2 B))) {xn yn : QExpr} (hx : inUnit xn) (hy : inUnit yn) (k j n : Nat) (hn : F.ω k ≤ n)
+    (h1 : qle (qsub xn yn) (qeps (j + 2 + B)))
+    (h2 : qle (qsub (qadd yn (qneg xn)) (qeps (F.ω k + 1))) (qeps (F.ω k + 1))) :
+    qle (qsub (qmul (qadd (F.f xn) (qneg (qeps k))) (qadd yn (qneg xn)))
+      (qadd (F.I yn qzero 0 n) (qneg (F.I xn qzero 0 n)))) (qeps j) ∧
+    qle (qsub (qadd (F.I yn qzero 0 n) (qneg (F.I xn qzero 0 n)))
+      (qmul (qadd (F.f xn) (qeps k)) (qadd yn (qneg xn)))) (qeps j) := by
+  have ej := qeps_nonneg j
+  rcases qle_total xn yn with hxy | hxy
+  · have es := qeps_succ_add (F.ω k)
+    have hyx : qle (qsub yn xn) (qeps (F.ω k)) := by unfold qsub at *; rat_linarith
+    obtain ⟨s1, s2⟩ := F.ftc_seq hx hy hxy k n hyx hn
+    change qle _ (qsub (F.I yn qzero 0 n) (F.I xn qzero 0 n)) at s1
+    change qle (qsub (F.I yn qzero 0 n) (F.I xn qzero 0 n)) _ at s2
+    unfold qsub at *
+    exact ⟨by rat_linarith, by rat_linarith⟩
+  · have e0 := qeps_nonneg (j + 2 + B)
+    have d0 : qclose xn yn (qeps (j + 2 + B)) := by
+      unfold qclose; unfold qsub at *; exact ⟨by rat_linarith, by rat_linarith⟩
+    obtain ⟨c1, c2⟩ := I_lip F hC hx hy d0 n
+    obtain ⟨f1, f2⟩ := hC xn hx
+    have ek0 := qeps_nonneg k
+    have ek1 : qle (qeps k) (qeps 0) := rc_qeps_anti (Nat.zero_le k)
+    have ez : qEq (qeps 0) qone := qeps_zero
+    have u1 : qclose (qadd (F.f xn) (qneg (qeps k))) qzero (qadd C qone) := by
+      unfold qclose; unfold qsub at *; exact ⟨by rat_linarith, by rat_linarith⟩
+    have u2 : qclose (qadd (F.f xn) (qeps k)) qzero (qadd C qone) := by
+      unfold qclose; unfold qsub at *; exact ⟨by rat_linarith, by rat_linarith⟩
+    have w : qclose (qadd yn (qneg xn)) qzero (qeps (j + 2 + B)) := by
+      unfold qclose; unfold qsub at *; exact ⟨by rat_linarith, by rat_linarith⟩
+    obtain ⟨p1, p2⟩ := qmul_abs_bound u1 w
+    obtain ⟨p3, p4⟩ := qmul_abs_bound u2 w
+    have r : qEq (qmul (qadd C qone) (qeps (j + 2 + B))) (qadd (qmul C (qeps (j + 2 + B))) (qeps (j + 2 + B))) := by
+      rat_ring
+    have b := bound_eps hB (j + 2)
+    have e' : qle (qeps (j + 2 + B)) (qeps (j + 2)) := qeps_le_add (j + 2) B
+    have a0 : qEq (qadd (qeps (j + 1)) (qeps (j + 1))) (qeps j) := qeps_succ_add j
+    have a1 : qEq (qadd (qeps (j + 2)) (qeps (j + 2))) (qeps (j + 1)) := qeps_succ_add (j + 1)
+    have e2 := qeps_nonneg (j + 2)
+    exact ⟨gap_lo p1 c1 r b e' a1 a0 e2, gap_hi p4 c2 r b e' a1 a0 e2⟩
+
+/-- **F3, the fundamental theorem at real points with hypotheses on the REALS**: `x ≤ y` and `y − x ≤ ε_{ω k + 1}`
+as reals give `(F(x) − ε_k)(y − x) ≤ ∫₀ʸ f − ∫₀ˣ f ≤ (F(x) + ε_k)(y − x)`. -/
+theorem ftcR_real (F : UCFun) (x y : RExpr) (hx : ∀ n, inUnit (x.seq n)) (hy : ∀ n, inUnit (y.seq n)) (k : Nat)
+    (hxy : rle x y) (hyx : rle (radd y (rneg x)) (rofQ (qeps (F.ω k + 1)))) :
+    rle (rmul (radd (F.onR x hx) (rneg (rofQ (qeps k)))) (radd y (rneg x)))
+      (radd (F.upToR y hy) (rneg (F.upToR x hx))) ∧
+    rle (radd (F.upToR y hy) (rneg (F.upToR x hx)))
+      (rmul (radd (F.onR x hx) (rofQ (qeps k))) (radd y (rneg x))) := by
+  obtain ⟨C, _, hC⟩ := ucf_bound F
+  obtain ⟨B, hB1, _⟩ := qexpr_bound C
+  have hB : qle C (qofInt (pow2 B)) := by unfold qsub at hB1; have s := qadd_zero C; rat_linarith
+  refine ⟨fun j => ?_, fun j => ?_⟩
+  · obtain ⟨N1, hN1⟩ := hxy (j + 2 + B)
+    obtain ⟨N2, hN2⟩ := hyx (F.ω k + 1)
+    refine ⟨N1 + N2 + F.ω k, fun n hn => ?_⟩
+    exact (ftcR_real_step F hC hB (hx n) (hy n) k j n (Nat.le_trans (Nat.le_add_left _ _) hn)
+      (hN1 n (Nat.le_trans (Nat.le_trans (Nat.le_add_right N1 N2) (Nat.le_add_right _ _)) hn))
+      (hN2 n (Nat.le_trans (Nat.le_trans (Nat.le_add_left N2 N1) (Nat.le_add_right _ _)) hn))).1
+  · obtain ⟨N1, hN1⟩ := hxy (j + 2 + B)
+    obtain ⟨N2, hN2⟩ := hyx (F.ω k + 1)
+    refine ⟨N1 + N2 + F.ω k, fun n hn => ?_⟩
+    exact (ftcR_real_step F hC hB (hx n) (hy n) k j n (Nat.le_trans (Nat.le_add_left _ _) hn)
+      (hN1 n (Nat.le_trans (Nat.le_trans (Nat.le_add_right N1 N2) (Nat.le_add_right _ _)) hn))
+      (hN2 n (Nat.le_trans (Nat.le_trans (Nat.le_add_left N2 N1) (Nat.le_add_right _ _)) hn))).2
+
 end UCFun
 
 end VR.Numbers
@@ -181,3 +267,7 @@ end VR.Numbers
 #print axioms VR.Numbers.UCFun.betweenR_add
 #print axioms VR.Numbers.UCFun.ftcR
 #print axioms VR.Numbers.UCFun.ftcR_left
+#print axioms VR.Numbers.UCFun.gap_lo
+#print axioms VR.Numbers.UCFun.gap_hi
+#print axioms VR.Numbers.UCFun.ftcR_real_step
+#print axioms VR.Numbers.UCFun.ftcR_real
