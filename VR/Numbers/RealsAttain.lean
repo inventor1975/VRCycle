@@ -3,19 +3,22 @@
 --
 -- `RealsMax` proves the supremum `S` of every uniformly continuous act on [0,1] and leaves "a point `c` with
 -- `f(c) = S`" OPEN.  The classical lower bound (`f(x) = a·x`, `a` a real of unknown sign) does not transfer: VR's acts
--- take RATIONAL values at rationals.  Here the bound is proved for VR's own class.  For a Boolean row `a`:
---   * the act `hump a`: tents of slope 1 on the bands `[1/4 + ε_{j+3}, 1/4 + ε_{j+2}]` for `a(2j) = true`, and their
---     mirror image `x ↦ 1 − x` for `a(2j+1) = true`; at a rational `x` only the bands `j < fuel x` (`den ≤ 2^fuel`)
---     can touch `x`, so the value is a finite maximum of rationals                       (`hump`, a `UCFun`, `ω k = k`)
---   * the peak: `a(2j) = true` → the value `ε_{j+4}` at `1/4 + 3·ε_{j+4}` (and the mirror)           (`peak_l`, `peak_r`)
---   * the side: with at most one `1`, a point far from the `1`'s cluster has a value below `ε_{j+5}`  (`side_l`, `side_r`)
+-- take RATIONAL values at rationals.  Here the bound is proved for VR's own class.  For two Boolean rows `α`, `β`:
+--   * the act `hump α β`: tents of slope 1 on the bands `[1/4 + ε_{j+3}, 1/4 + ε_{j+2}]` for `α j = true`, and their
+--     mirror image `x ↦ 1 − x` for `β j = true`; at a rational `x` only the bands `j < fuel x` (`den ≤ 2^fuel`)
+--     can touch `x`, so the value is a finite maximum of rationals                    (`hump`, a `UCFun`, `ω k = k`)
+--   * the peak: `α t = true` → the value is at least `ε_{t+4}` at `1/4 + 3·ε_{t+4}` (and the mirror) (`peak_l`, `peak_r`)
+--   * near 1/2 (at least `1/2 − 1/64`) a cluster is at most 1/64, and 0 when its band 0 is empty  (`clu_near_half`)
 -- and so
---   * if every act has a real `c ∈ [0,1]` above all its rational values, then LLPO                (`llpo_of_dominate`)
---   * in particular if every act attains its supremum, `f(c) = S`                                (`llpo_of_attain`).
+--   * if every act has a real `c ∈ [0,1]` above all its rational values, then LLPO (two rows)    (`llpo_of_dominate`)
+--   * in particular if every act attains its supremum, `f(c) = S`                                (`llpo_of_attain`)
+--   * the two-row and the one-row LLPO are the same principle (`llpo_of_llpo1`, `llpo1_of_llpo`), so the bound holds
+--     in the one-row form too                                                                    (`llpo1_of_attain`).
 -- NOT claimed: the converse (LLPO → attainment); that VR refutes attainment (it cannot: VR is consistent with classical
 -- logic, where attainment holds); WKL or anything stronger.
 --
--- MEASURED (prediction frozen before this file: ZTL dilemmas/girard_ztl.PREDICTION.md, addendum 38, commit 23edb0d).
+-- MEASURED (predictions frozen before the code: ZTL dilemmas/girard_ztl.PREDICTION.md, addendum 38, commit 23edb0d;
+-- §7: addendum 39, commit f053616).
 -- Axiom profile: the empty axiom list (measured at the bottom; guarded by `VR/Guard.lean`).
 import VR.Numbers.RealsMax
 
@@ -496,6 +499,174 @@ theorem llpo_of_attain (H : ∀ F : UCFun, ∃ c : RExpr, ∃ hc : ∀ n, inUnit
     obtain ⟨c, hc, e⟩ := H F
     exact ⟨c, hc, fun q hq => rle_trans (F.sup_upper (rofQ q) (fun _ => hq)) (rle_of_rEq (rEq_symm e))⟩
 
+-- ============================================================
+-- §7. The one-row and the two-row LLPO
+-- ============================================================
+
+/-- LLPO in its one-row form: a row with at most one 1 has all even places 0 or all odd places 0. -/
+def LLPO1 : Prop :=
+  ∀ a : Nat → Bool, (∀ m n, a m = true → a n = true → m = n) →
+    (∀ n, a (n + n) = false) ∨ (∀ n, a (n + n + 1) = false)
+
+/-- Interleave two rows: `α n` at `n + n`, `β n` at `n + n + 1`. -/
+def il (α β : Nat → Bool) : Nat → Bool
+  | 0 => α 0
+  | 1 => β 0
+  | k + 2 => il (fun n => α (n + 1)) (fun n => β (n + 1)) k
+
+theorem dbl_succ (n : Nat) : (n + 1) + (n + 1) = (n + n) + 2 := by
+  rewrite [Nat.add_succ, Nat.succ_add]; rfl
+
+theorem il_even (n : Nat) : ∀ α β : Nat → Bool, il α β (n + n) = α n := by
+  induction n with
+  | zero => intro α β; rfl
+  | succ n ih => intro α β; rewrite [dbl_succ]; exact ih (fun n => α (n + 1)) (fun n => β (n + 1))
+
+theorem il_odd (n : Nat) : ∀ α β : Nat → Bool, il α β (n + n + 1) = β n := by
+  induction n with
+  | zero => intro α β; rfl
+  | succ n ih => intro α β; rewrite [dbl_succ]; exact ih (fun n => α (n + 1)) (fun n => β (n + 1))
+
+/-- No 1 before the place `k`. -/
+def noneBefore (s : Nat → Bool) : Nat → Bool
+  | 0 => true
+  | k + 1 => noneBefore s k && !s k
+
+/-- The first 1 of a row, alone: a row with at most one 1. -/
+def first (s : Nat → Bool) (k : Nat) : Bool := s k && noneBefore s k
+
+theorem first_s {s : Nat → Bool} {k : Nat} (h : first s k = true) : s k = true := by
+  unfold first at h
+  cases hs : s k with
+  | false => rewrite [hs] at h; exact Bool.noConfusion h
+  | true => rfl
+
+theorem first_nb {s : Nat → Bool} {k : Nat} (h : first s k = true) : noneBefore s k = true := by
+  unfold first at h
+  rewrite [first_s h] at h; exact h
+
+theorem nb_false_of_lt {s : Nat → Bool} {i : Nat} (hi : s i = true) : ∀ k, i < k → noneBefore s k = false := by
+  intro k
+  induction k with
+  | zero => intro h; exact absurd h (Nat.not_lt_zero i)
+  | succ k ih =>
+    intro h
+    show (noneBefore s k && !s k) = false
+    cases Nat.lt_or_ge i k with
+    | inl hl => rewrite [ih hl]; rfl
+    | inr hg =>
+      have e : i = k := Nat.le_antisymm (Nat.le_of_lt_succ h) hg
+      rewrite [← e, hi]; cases noneBefore s i <;> rfl
+
+theorem nb_false_ex {s : Nat → Bool} : ∀ k, noneBefore s k = false → ∃ i, i < k ∧ s i = true := by
+  intro k
+  induction k with
+  | zero => intro h; exact Bool.noConfusion h
+  | succ k ih =>
+    intro h
+    change (noneBefore s k && !s k) = false at h
+    cases hn : noneBefore s k with
+    | false => obtain ⟨i, hik, hs⟩ := ih hn; exact ⟨i, Nat.lt_succ_of_lt hik, hs⟩
+    | true =>
+      rewrite [hn] at h
+      cases hs : s k with
+      | true => exact ⟨k, Nat.lt_succ_self k, hs⟩
+      | false => rewrite [hs] at h; exact Bool.noConfusion h
+
+theorem ex_first {s : Nat → Bool} : ∀ j, (∃ i, i ≤ j ∧ s i = true) → ∃ k, k ≤ j ∧ first s k = true := by
+  intro j
+  induction j with
+  | zero =>
+    intro ⟨i, hi, hs⟩
+    have e : i = 0 := Nat.le_antisymm hi (Nat.zero_le i)
+    rewrite [e] at hs
+    exact ⟨0, Nat.le_refl 0, by show (s 0 && true) = true; rewrite [hs]; rfl⟩
+  | succ j ih =>
+    intro ⟨i, hi, hs⟩
+    cases hn : noneBefore s (j + 1) with
+    | false =>
+      obtain ⟨i', hi', hs'⟩ := nb_false_ex (j + 1) hn
+      obtain ⟨k, hk, hf⟩ := ih ⟨i', Nat.le_of_lt_succ hi', hs'⟩
+      exact ⟨k, Nat.le_succ_of_le hk, hf⟩
+    | true =>
+      cases Nat.lt_or_ge i (j + 1) with
+      | inl hl => rewrite [nb_false_of_lt hs (j + 1) hl] at hn; exact Bool.noConfusion hn
+      | inr hg =>
+        have e : i = j + 1 := Nat.le_antisymm hi hg
+        rewrite [e] at hs
+        exact ⟨j + 1, Nat.le_refl _, by unfold first; rewrite [hs, hn]; rfl⟩
+
+theorem first_unique {s : Nat → Bool} {m n : Nat} (hm : first s m = true) (hn : first s n = true) : m = n := by
+  cases Nat.lt_or_ge m n with
+  | inl hl => have h := first_nb hn; rewrite [nb_false_of_lt (first_s hm) n hl] at h; exact Bool.noConfusion h
+  | inr hg =>
+    cases Nat.lt_or_ge n m with
+    | inl hl => have h := first_nb hm; rewrite [nb_false_of_lt (first_s hn) m hl] at h; exact Bool.noConfusion h
+    | inr hg' => exact Nat.le_antisymm hg' hg
+
+theorem parity : ∀ k, (∃ i, k = i + i) ∨ (∃ i, k = i + i + 1) := by
+  intro k
+  induction k with
+  | zero => exact Or.inl ⟨0, rfl⟩
+  | succ k ih =>
+    cases ih with
+    | inl h => obtain ⟨i, e⟩ := h; exact Or.inr ⟨i, by rewrite [e]; rfl⟩
+    | inr h => obtain ⟨i, e⟩ := h; exact Or.inl ⟨i + 1, by rewrite [e, dbl_succ]; rfl⟩
+
+theorem even_ne_odd : ∀ m n : Nat, m + m = n + n + 1 → False := by
+  intro m
+  induction m with
+  | zero => intro n h; exact Nat.noConfusion (show (0 : Nat) = Nat.succ (n + n) from h)
+  | succ m ih =>
+    intro n h
+    rewrite [dbl_succ] at h
+    cases n with
+    | zero => exact Nat.noConfusion (Nat.succ.inj h)
+    | succ n => rewrite [dbl_succ] at h; exact ih n (Nat.succ.inj (Nat.succ.inj h))
+
+theorem allz {r : Nat → Bool} (h : ∀ n, r n = true → False) : ∀ n, r n = false := by
+  intro n
+  cases hr : r n with
+  | false => rfl
+  | true => exact absurd hr (h n)
+
+/-- **P1. One-row ⇒ two-row**: interleave the rows and keep only the first 1. -/
+theorem llpo_of_llpo1 (H : LLPO1) : LLPO := by
+  intro α β hab
+  have hmo : ∀ m n, first (il α β) m = true → first (il α β) n = true → m = n :=
+    fun _ _ hm hn => first_unique hm hn
+  cases H (first (il α β)) hmo with
+  | inl hev =>
+    refine Or.inl (allz fun n han => ?_)
+    have hs : il α β (n + n) = true := by rewrite [il_even]; exact han
+    obtain ⟨k, _, hf⟩ := ex_first (n + n) ⟨n + n, Nat.le_refl _, hs⟩
+    cases parity k with
+    | inl h => obtain ⟨i, e⟩ := h; rewrite [e, hev i] at hf; exact Bool.noConfusion hf
+    | inr h =>
+      obtain ⟨i, e⟩ := h
+      have hb := first_s hf; rewrite [e, il_odd] at hb
+      exact hab n i han hb
+  | inr hod =>
+    refine Or.inr (allz fun n hbn => ?_)
+    have hs : il α β (n + n + 1) = true := by rewrite [il_odd]; exact hbn
+    obtain ⟨k, _, hf⟩ := ex_first (n + n + 1) ⟨n + n + 1, Nat.le_refl _, hs⟩
+    cases parity k with
+    | inl h =>
+      obtain ⟨i, e⟩ := h
+      have ha := first_s hf; rewrite [e, il_even] at ha
+      exact hab i n ha hbn
+    | inr h => obtain ⟨i, e⟩ := h; rewrite [e, hod i] at hf; exact Bool.noConfusion hf
+
+/-- **P2. Two-row ⇒ one-row**: the even and the odd places of the row. -/
+theorem llpo1_of_llpo (H : LLPO) : LLPO1 := by
+  intro a hmo
+  exact H (fun n => a (n + n)) (fun n => a (n + n + 1)) fun m n ha hb => even_ne_odd m n (hmo _ _ ha hb)
+
+/-- **Addendum 38 in its frozen one-row form**: attaining the maximum ⇒ LLPO (one row with at most one 1). -/
+theorem llpo1_of_attain (H : ∀ F : UCFun, ∃ c : RExpr, ∃ hc : ∀ n, inUnit (c.seq n), rEq (F.onR c hc) F.sup) :
+    LLPO1 :=
+  llpo1_of_llpo (llpo_of_attain H)
+
 #print axioms lip1_clu
 #print axioms past_fuel
 #print axioms hump
@@ -504,5 +675,12 @@ theorem llpo_of_attain (H : ∀ F : UCFun, ∃ c : RExpr, ∃ hc : ∀ n, inUnit
 #print axioms clu_near_half
 #print axioms llpo_of_dominate
 #print axioms llpo_of_attain
+
+#print axioms il_even
+#print axioms ex_first
+#print axioms even_ne_odd
+#print axioms llpo_of_llpo1
+#print axioms llpo1_of_llpo
+#print axioms llpo1_of_attain
 
 end VR.Numbers
