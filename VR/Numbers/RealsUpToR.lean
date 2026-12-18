@@ -8,8 +8,11 @@
 --   * R4 equal reals give equal integrals: `∫₀ˣ` is a function of the real, not of its presentation  (`upToR_respects`)
 --   * R5 at a rational `q` it is `∫₀^q`                                                         (`upToR_rat`)
 --   * R6 `∫ₐᵇ = ∫₀ᵇ − ∫₀ᵃ` for real `a, b`; additive in the endpoints                             (`betweenR`, `betweenR_add`)
--- Not claimed (prediction frozen before this file: ZTL dilemmas/girard_ztl.PREDICTION.md, addendum 43, commit 482fe2e):
--- endpoints whose terms leave [0,1]; the fundamental theorem / Newton–Leibniz at real points.
+--   * F1/F2 the fundamental theorem at real points: `(F(x) ∓ ε_k)(y − x)` bands `∫₀ʸ − ∫₀ˣ` when, on every term,
+--     `x_n ≤ y_n` and `y_n − x_n ≤ ε_{ω k}` (base `y`: `ε_{ω k + 1}`)                                (`ftcR`, `ftcR_left`)
+-- Not claimed (predictions frozen before the code: ZTL dilemmas/girard_ztl.PREDICTION.md, addenda 43 (482fe2e) and
+-- 44 (912de45)): endpoints whose terms leave [0,1]; F1/F2 with hypotheses stated on the reals (`rle`) rather than on
+-- the representatives; Newton–Leibniz at real points.
 --
 -- Axiom profile: the empty axiom list (measured at the bottom; guarded by `VR/Guard.lean`).
 import VR.Numbers.RealsProduct
@@ -115,6 +118,56 @@ theorem betweenR_add (F : UCFun) (a b c : RExpr) (ha : ∀ n, inUnit (a.seq n)) 
       (qadd ((F.upToR c hc).seq n) (qneg ((F.upToR a ha).seq n)))
     rat_ring
 
+/-! ## The fundamental theorem at real points (addendum 44) -/
+
+/-- **F1, the fundamental theorem at real points** (base point `x`): if on every term `x_n ≤ y_n` and
+`y_n − x_n ≤ ε_{ω k}` (a hypothesis on the representatives), then, as reals,
+`(F(x) − ε_k)(y − x) ≤ ∫₀ʸ f − ∫₀ˣ f ≤ (F(x) + ε_k)(y − x)`. -/
+theorem ftcR (F : UCFun) (x y : RExpr) (hx : ∀ n, inUnit (x.seq n)) (hy : ∀ n, inUnit (y.seq n)) (k : Nat)
+    (hxy : ∀ n, qle (x.seq n) (y.seq n)) (hyx : ∀ n, qle (qsub (y.seq n) (x.seq n)) (qeps (F.ω k))) :
+    rle (rmul (radd (F.onR x hx) (rneg (rofQ (qeps k)))) (radd y (rneg x)))
+      (radd (F.upToR y hy) (rneg (F.upToR x hx))) ∧
+    rle (radd (F.upToR y hy) (rneg (F.upToR x hx)))
+      (rmul (radd (F.onR x hx) (rofQ (qeps k))) (radd y (rneg x))) := by
+  refine ⟨fun j => ⟨F.ω k, fun n hn => ?_⟩, fun j => ⟨F.ω k, fun n hn => ?_⟩⟩
+  · obtain ⟨s1, _⟩ := F.ftc_seq (hx n) (hy n) (hxy n) k n (hyx n) hn
+    have ej := qeps_nonneg j
+    change qle _ (qsub (F.I (y.seq n) qzero 0 n) (F.I (x.seq n) qzero 0 n)) at s1
+    change qle (qsub (qmul (qadd (F.f (x.seq n)) (qneg (qeps k))) (qadd (y.seq n) (qneg (x.seq n))))
+      (qadd (F.I (y.seq n) qzero 0 n) (qneg (F.I (x.seq n) qzero 0 n)))) (qeps j)
+    unfold qsub at *
+    rat_linarith
+  · obtain ⟨_, s2⟩ := F.ftc_seq (hx n) (hy n) (hxy n) k n (hyx n) hn
+    have ej := qeps_nonneg j
+    change qle (qsub (F.I (y.seq n) qzero 0 n) (F.I (x.seq n) qzero 0 n)) _ at s2
+    change qle (qsub (qadd (F.I (y.seq n) qzero 0 n) (qneg (F.I (x.seq n) qzero 0 n)))
+      (qmul (qadd (F.f (x.seq n)) (qeps k)) (qadd (y.seq n) (qneg (x.seq n))))) (qeps j)
+    unfold qsub at *
+    rat_linarith
+
+/-- **F2, the same from the left** (base point `y`; `y_n − x_n ≤ ε_{ω k + 1}` on every term). -/
+theorem ftcR_left (F : UCFun) (x y : RExpr) (hx : ∀ n, inUnit (x.seq n)) (hy : ∀ n, inUnit (y.seq n)) (k : Nat)
+    (hxy : ∀ n, qle (x.seq n) (y.seq n)) (hyx : ∀ n, qle (qsub (y.seq n) (x.seq n)) (qeps (F.ω k + 1))) :
+    rle (rmul (radd (F.onR y hy) (rneg (rofQ (qeps k)))) (radd y (rneg x)))
+      (radd (F.upToR y hy) (rneg (F.upToR x hx))) ∧
+    rle (radd (F.upToR y hy) (rneg (F.upToR x hx)))
+      (rmul (radd (F.onR y hy) (rofQ (qeps k))) (radd y (rneg x))) := by
+  refine ⟨fun j => ⟨F.ω k + 1, fun n hn => ?_⟩, fun j => ⟨F.ω k + 1, fun n hn => ?_⟩⟩
+  · obtain ⟨s1, _⟩ := F.ftc_seq_left (hx n) (hy n) (hxy n) k n (hyx n) hn
+    have ej := qeps_nonneg j
+    change qle _ (qsub (F.I (y.seq n) qzero 0 n) (F.I (x.seq n) qzero 0 n)) at s1
+    change qle (qsub (qmul (qadd (F.f (y.seq n)) (qneg (qeps k))) (qadd (y.seq n) (qneg (x.seq n))))
+      (qadd (F.I (y.seq n) qzero 0 n) (qneg (F.I (x.seq n) qzero 0 n)))) (qeps j)
+    unfold qsub at *
+    rat_linarith
+  · obtain ⟨_, s2⟩ := F.ftc_seq_left (hx n) (hy n) (hxy n) k n (hyx n) hn
+    have ej := qeps_nonneg j
+    change qle (qsub (F.I (y.seq n) qzero 0 n) (F.I (x.seq n) qzero 0 n)) _ at s2
+    change qle (qsub (qadd (F.I (y.seq n) qzero 0 n) (qneg (F.I (x.seq n) qzero 0 n)))
+      (qmul (qadd (F.f (y.seq n)) (qeps k)) (qadd (y.seq n) (qneg (x.seq n))))) (qeps j)
+    unfold qsub at *
+    rat_linarith
+
 end UCFun
 
 end VR.Numbers
@@ -126,3 +179,5 @@ end VR.Numbers
 #print axioms VR.Numbers.UCFun.upToR_rat
 #print axioms VR.Numbers.UCFun.betweenR
 #print axioms VR.Numbers.UCFun.betweenR_add
+#print axioms VR.Numbers.UCFun.ftcR
+#print axioms VR.Numbers.UCFun.ftcR_left
