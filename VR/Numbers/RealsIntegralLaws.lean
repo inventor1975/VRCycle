@@ -8,7 +8,8 @@
 --     — in particular `∫₀¹ = ∫₀^{1/2} + ∫_{1/2}^1`                                        (`integral_halves`)
 --   * `f ≤ g` at every rational of [0,1] ⇒ `∫f ≤ ∫g`                                      (`integral_mono`)
 -- Not claimed (prediction frozen before this file: ZTL dilemmas/girard_ztl.PREDICTION.md, addendum 11, commit 093eea1):
--- multiples by an arbitrary rational, the fundamental theorem — OPEN.
+-- multiples by an arbitrary rational (later closed for a supplied bound |c| ≤ 2^B: `RealsIntegralSmul`, addendum 41),
+-- the fundamental theorem (later: `RealsFTC`).
 --
 -- Axiom profile: the empty axiom list (measured at the bottom; guarded by `VR/Guard.lean`).
 import VR.Numbers.RealsIntegral
