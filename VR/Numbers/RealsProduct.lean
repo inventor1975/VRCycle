@@ -47,15 +47,22 @@ theorem in_of_unit {p : QExpr} (hp : inUnit p) : In p qzero 0 := by
   have e : qEq (qeps 0) qone := qeps_zero
   exact ⟨p1, by rat_linarith⟩
 
-/-- **R2**: every uniformly continuous act is bounded on [0,1]. -/
-theorem ucf_bound (F : UCFun) : ∃ C, qle qzero C ∧ ∀ x, inUnit x → qclose (F.f x) qzero C := by
+/-- The bound of R2 as a DEFINITION (addendum 48): `max(U,0) + max(V,0)` from the two top-level covers. -/
+def ucfC (F : UCFun) : QExpr :=
+  qadd (qmx (qadd (F.T qzero 0 (F.ω 0)) (qeps 0)) qzero)
+    (qmx (qadd ((UCFun.neg F).T qzero 0 ((UCFun.neg F).ω 0)) (qeps 0)) qzero)
+
+/-- **K3**: `0 ≤ ucfC F` and `|F x| ≤ ucfC F` on [0,1]. -/
+theorem ucfC_spec (F : UCFun) : qle qzero (ucfC F) ∧ ∀ x, inUnit x → qclose (F.f x) qzero (ucfC F) := by
   let U := qadd (F.T qzero 0 (F.ω 0)) (qeps 0)
   let V := qadd ((UCFun.neg F).T qzero 0 ((UCFun.neg F).ω 0)) (qeps 0)
   have u1 := qmx_ge_l U qzero
   have u2 := qmx_ge_r U qzero
   have v1 := qmx_ge_l V qzero
   have v2 := qmx_ge_r V qzero
-  refine ⟨qadd (qmx U qzero) (qmx V qzero), by rat_linarith, fun x hx => ?_⟩
+  change qle qzero (qadd (qmx U qzero) (qmx V qzero)) ∧
+    ∀ x, inUnit x → qclose (F.f x) qzero (qadd (qmx U qzero) (qmx V qzero))
+  refine ⟨by rat_linarith, fun x hx => ?_⟩
   have hk : F.ω 0 ≤ 0 + F.ω 0 := Nat.le_of_eq (zero_add' _).symm
   have a := F.cover 0 (F.ω 0) qzero 0 UCFun.box0 x (in_of_unit hx) hk
   have b := (UCFun.neg F).cover 0 ((UCFun.neg F).ω 0) qzero 0 UCFun.box0 x (in_of_unit hx) hk
@@ -63,6 +70,10 @@ theorem ucf_bound (F : UCFun) : ∃ C, qle qzero C ∧ ∀ x, inUnit x → qclos
   change qle (F.f x) U at a
   unfold qclose qsub
   exact ⟨by rat_linarith, by rat_linarith⟩
+
+/-- **R2**: every uniformly continuous act is bounded on [0,1] (a corollary of `ucfC_spec`). -/
+theorem ucf_bound (F : UCFun) : ∃ C, qle qzero C ∧ ∀ x, inUnit x → qclose (F.f x) qzero C :=
+  ⟨ucfC F, ucfC_spec F⟩
 
 /-- **R3**: on a dyadic box `[a, a + ε_d]` an antiderivative moves by at most `ε_d·(C+1)`. -/
 theorem antideriv_box (F : UCFun) {g : QExpr → QExpr} {δ : Nat → Nat} (hg : F.Antideriv g δ) {C : QExpr}
@@ -247,6 +258,7 @@ theorem product_rule (F G : UCFun) {g h : QExpr → QExpr} {δ₁ δ₂ : Nat �
 end VR.Numbers
 
 #print axioms VR.Numbers.qmul_close
+#print axioms VR.Numbers.ucfC_spec
 #print axioms VR.Numbers.ucf_bound
 #print axioms VR.Numbers.antideriv_box
 #print axioms VR.Numbers.antideriv_bounded

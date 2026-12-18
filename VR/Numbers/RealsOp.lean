@@ -231,27 +231,28 @@ theorem vle_O_vpow2 : ∀ k : Nat, vle (O k) (vpow2 k)
         vle_congr (T1_vadd_comm _ _) (T1_vadd_comm _ _) (vle_add_right (vpow2 k) h1)
       exact vle_trans h2 h3
 
-/-- Every integer pair lies between `−2^B` and `2^B` for some `B`. -/
-theorem intExpr_bound (e : IntExpr) : ∃ B : Nat, e ≤ᵢ pow2 B ∧ ineg (pow2 B) ≤ᵢ e := by
-  rcases canonical_form e with ⟨n, hn⟩ | ⟨n, hn⟩
-  · refine ⟨O_inv n, ?_, ?_⟩
-    · refine intLe_respects (intEq_symm _ _ hn) (intEq_refl _) ?_
-      change vle (vadd n VRObj.base) (vadd VRObj.base (vpow2 (O_inv n)))
-      have := vle_O_vpow2 (O_inv n)
+/-- The number of bits COMPUTED for an integer pair `a − b`: `O_inv (a + b)` (addendum 48). -/
+def ibits : IntExpr → Nat
+  | .mk a b => O_inv (vadd a b)
+
+/-- **K1**: `−2^B ≤ e ≤ 2^B` with `B = ibits e` found, not supplied. -/
+theorem intExpr_bits : ∀ e : IntExpr, e ≤ᵢ pow2 (ibits e) ∧ ineg (pow2 (ibits e)) ≤ᵢ e
+  | .mk a b => by
+    have hv : vle (vadd a b) (vpow2 (O_inv (vadd a b))) := by
+      have := vle_O_vpow2 (O_inv (vadd a b))
       rw [O_right_inv] at this
-      exact vle_congr rfl (vadd_zero_left _).symm this
-    · refine intLe_respects (intEq_refl _) (intEq_symm _ _ hn) ?_
-      change vle (vadd VRObj.base VRObj.base) (vadd (vpow2 (O_inv n)) n)
-      exact vle_zero_left _
-  · refine ⟨O_inv n, ?_, ?_⟩
-    · refine intLe_respects (intEq_symm _ _ hn) (intEq_refl _) ?_
-      change vle (vadd VRObj.base VRObj.base) (vadd n (vpow2 (O_inv n)))
-      exact vle_zero_left _
-    · refine intLe_respects (intEq_refl _) (intEq_symm _ _ hn) ?_
-      change vle (vadd VRObj.base n) (vadd (vpow2 (O_inv n)) VRObj.base)
-      have := vle_O_vpow2 (O_inv n)
-      rw [O_right_inv] at this
-      exact vle_congr (vadd_zero_left _).symm rfl this
+      exact this
+    refine ⟨?_, ?_⟩
+    · change vle (vadd a VRObj.base) (vadd b (vpow2 (O_inv (vadd a b))))
+      exact vle_congr (vadd_zero_right a).symm rfl
+        (vle_trans ⟨b, rfl⟩ (vle_trans hv ⟨b, T1_vadd_comm _ _⟩))
+    · change vle (vadd VRObj.base b) (vadd (vpow2 (O_inv (vadd a b))) a)
+      exact vle_congr (vadd_zero_left b).symm rfl
+        (vle_trans ⟨a, T1_vadd_comm b a⟩ (vle_trans hv ⟨a, rfl⟩))
+
+/-- Every integer pair lies between `−2^B` and `2^B` for some `B` (a corollary of `intExpr_bits`). -/
+theorem intExpr_bound (e : IntExpr) : ∃ B : Nat, e ≤ᵢ pow2 B ∧ ineg (pow2 B) ≤ᵢ e :=
+  ⟨ibits e, intExpr_bits e⟩
 
 theorem qofInt_le {e f : IntExpr} (h : e ≤ᵢ f) : qle (qofInt e) (qofInt f) := by
   change intLe (imul e oneI) (imul f oneI)
@@ -263,19 +264,28 @@ theorem one_le_den (x : QExpr) : oneI ≤ᵢ x.den := by
   change vle (vadd (VRObj.succ VRObj.base) VRObj.base) (vadd VRObj.base (VRObj.succ n))
   exact vle_congr rfl (vadd_zero_left _).symm (vle_succ_succ_iff.mpr (vle_zero_left n))
 
-/-- Every pre-rational lies between `−2^B` and `2^B` for some `B`. -/
-theorem qexpr_bound (q : QExpr) : ∃ B : Nat, qclose q qzero (qofInt (pow2 B)) := by
-  obtain ⟨B, hu, hl⟩ := intExpr_bound q.num
-  refine ⟨B, ?_, ?_⟩
+/-- The number of bits COMPUTED for a pre-rational: those of its numerator (the denominator is `≥ 1`). -/
+def qbits (q : QExpr) : Nat := ibits q.num
+
+/-- **K2**: `|q| ≤ 2^B` with `B = qbits q` found, not supplied. -/
+theorem qexpr_bits (q : QExpr) : qclose q qzero (qofInt (pow2 (qbits q))) := by
+  have hb : q.num ≤ᵢ pow2 (qbits q) ∧ ineg (pow2 (qbits q)) ≤ᵢ q.num := intExpr_bits q.num
+  obtain ⟨hu, hl⟩ := hb
+  refine ⟨?_, ?_⟩
   · -- (num − 0·den)·1 ≤ 2^B·(den·1)
     change intLe (imul (iadd (imul q.num oneI) (imul (ineg zeroI) q.den)) oneI)
-                 (imul (pow2 B) (imul q.den oneI))
-    have h1 : imul oneI (pow2 B) ≤ᵢ imul q.den (pow2 B) := intLe_mul_right (pow2_pos B) (one_le_den q)
+                 (imul (pow2 (qbits q)) (imul q.den oneI))
+    have h1 : imul oneI (pow2 (qbits q)) ≤ᵢ imul q.den (pow2 (qbits q)) :=
+      intLe_mul_right (pow2_pos (qbits q)) (one_le_den q)
     int_linarith
-  · change intLe (imul (ineg (pow2 B)) (imul q.den oneI))
+  · change intLe (imul (ineg (pow2 (qbits q))) (imul q.den oneI))
                  (imul (iadd (imul q.num oneI) (imul (ineg zeroI) q.den)) oneI)
-    have h1 : imul oneI (pow2 B) ≤ᵢ imul q.den (pow2 B) := intLe_mul_right (pow2_pos B) (one_le_den q)
+    have h1 : imul oneI (pow2 (qbits q)) ≤ᵢ imul q.den (pow2 (qbits q)) :=
+      intLe_mul_right (pow2_pos (qbits q)) (one_le_den q)
     int_linarith
+
+/-- Every pre-rational lies between `−2^B` and `2^B` for some `B` (a corollary of `qexpr_bits`). -/
+theorem qexpr_bound (q : QExpr) : ∃ B : Nat, qclose q qzero (qofInt (pow2 B)) := ⟨qbits q, qexpr_bits q⟩
 
 /-- Every pre-real is eventually bounded by a power of two. -/
 theorem rbounded (x : RExpr) : ∃ B N : Nat, ∀ n, N ≤ n → qclose (x.seq n) qzero (qofInt (pow2 B)) := by
@@ -696,6 +706,8 @@ theorem rinvPos_mul (x : RExpr) (k N : Nat) (hw : PosWitness x k N) :
 
 #print axioms rEq_trans
 #print axioms radd_respects
+#print axioms intExpr_bits
+#print axioms qexpr_bits
 #print axioms rbounded
 #print axioms rmul_respects
 #print axioms rmul_assoc
