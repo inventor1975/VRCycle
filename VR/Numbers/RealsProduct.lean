@@ -4,7 +4,7 @@
 -- VR's derivative `F.Antideriv g δ` uses the UCFun `F` only through its values; the product's derivative
 -- `f·h + g·f₂` is not yet packaged as a UCFun, so the rule is stated for the raw predicate `HasDeriv p g δ`
 -- (`F.Antideriv g δ` is `HasDeriv F.f g δ` by definition: `hasDeriv_of_antideriv`).
---   * R1 `|u| ≤ c`, `|w| ≤ C` ⇒ `|u·w| ≤ c·C` — by cases on the sign of `w` (`qle_total`, no LEM)        (`qmul_close`)
+--   * R1 `|u| ≤ c`, `|w| ≤ C` ⇒ `|u·w| ≤ c·C` — the name for RealsOp's `qmul_abs_bound`                 (`qmul_close`)
 --   * R2 every UCFun is bounded on [0,1]                                                                (`ucf_bound`)
 --   * R3 an antiderivative moves by at most `(C+1)·ε_d` on a dyadic box; hence it is bounded on [0,1]
 --                                                                                  (`antideriv_box`, `antideriv_bounded`)
@@ -34,37 +34,11 @@ def HasDeriv (p g : QExpr → QExpr) (δ : Nat → Nat) : Prop :=
 theorem hasDeriv_of_antideriv (F : UCFun) {g : QExpr → QExpr} {δ : Nat → Nat} (hg : F.Antideriv g δ) :
     HasDeriv F.f g δ := hg
 
-/-- **R1**: `|u| ≤ c` and `|w| ≤ C` give `|u·w| ≤ c·C`. -/
+/-- **R1**: `|u| ≤ c` and `|w| ≤ C` give `|u·w| ≤ c·C`. The same statement as `qmul_abs_bound` (RealsOp),
+which this file once re-proved by cases on the sign of `w`; the name is kept, the proof is that lemma. -/
 theorem qmul_close {u w c C : QExpr} (hu : qclose u qzero c) (hw : qclose w qzero C) :
-    qclose (qmul u w) qzero (qmul c C) := by
-  obtain ⟨u1, u2⟩ := hu
-  obtain ⟨w1, w2⟩ := hw
-  unfold qsub at u1 u2 w1 w2
-  have hc : qle qzero c := by rat_linarith
-  have uc : qle u c := by rat_linarith
-  have cu : qle (qneg c) u := by rat_linarith
-  have wC : qle w qzero ∨ qle qzero w := qle_total w qzero
-  unfold qclose qsub
-  rcases wC with wn | wp
-  · have nw : qle qzero (qneg w) := by rat_linarith
-    have nC : qle (qneg w) C := by rat_linarith
-    have h1 := qmul_le_mul_of_nonneg uc nw
-    have h2 := qmul_le_mul_of_nonneg cu nw
-    have h3 := qmul_le_mul_of_nonneg nC hc
-    have i1 : qEq (qmul u (qneg w)) (qneg (qmul u w)) := by rat_ring
-    have i2 : qEq (qmul c (qneg w)) (qneg (qmul c w)) := by rat_ring
-    have i3 : qEq (qmul (qneg c) (qneg w)) (qmul c w) := by rat_ring
-    have i4 : qEq (qmul (qneg w) c) (qneg (qmul c w)) := by rat_ring
-    have i5 : qEq (qmul C c) (qmul c C) := by rat_ring
-    exact ⟨by rat_linarith, by rat_linarith⟩
-  · have wC' : qle w C := by rat_linarith
-    have h1 := qmul_le_mul_of_nonneg uc wp
-    have h2 := qmul_le_mul_of_nonneg cu wp
-    have h3 := qmul_le_mul_of_nonneg wC' hc
-    have i3 : qEq (qmul (qneg c) w) (qneg (qmul c w)) := by rat_ring
-    have i4 : qEq (qmul w c) (qmul c w) := by rat_ring
-    have i5 : qEq (qmul C c) (qmul c C) := by rat_ring
-    exact ⟨by rat_linarith, by rat_linarith⟩
+    qclose (qmul u w) qzero (qmul c C) :=
+  qmul_abs_bound hu hw
 
 theorem in_of_unit {p : QExpr} (hp : inUnit p) : In p qzero 0 := by
   obtain ⟨p1, p2⟩ := hp
