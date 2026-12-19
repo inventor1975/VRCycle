@@ -44,4 +44,5 @@ import VR.Numbers.RealsBits                 -- 2026-12-18: bounds 2^B FOUND (ibi
 import VR.Numbers.Sperner                  -- 2026-12-19: Sperner on the square grid by parity; the triangle FOUND by search (Brouwer 2D, S1)
 import VR.Numbers.Sperner3                 -- 2026-12-19: Sperner on the cube grid by parity (Kuhn tetrahedra); the tetrahedron FOUND by search (Brouwer 3D, S1)
 import VR.Numbers.RealsBrouwer2            -- 2026-12-19: Brouwer on the SQUARE, approximately: afp k computed, moved by ≤ ε_k (S2)
+import VR.Numbers.RealsBrouwer3            -- 2026-12-19: Brouwer on the CUBE, approximately: afp3 COMPUTED by 3D Sperner (S2)
 import VR.Numbers.RealsFix2                -- 2026-12-19: the EXACT fixed point on the square costs LLPO (llpo_of_fix2)
