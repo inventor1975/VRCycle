@@ -41,3 +41,4 @@ import VR.Numbers.RealsProductUC           -- 2026-12-18: product of bounded act
 import VR.Numbers.RealsUpToR               -- 2026-12-18: the integral up to a REAL endpoint (diagonal; respects rEq); ∫ₐᵇ for real a, b
 import VR.Numbers.RealsNLUpToR             -- 2026-12-18: Newton–Leibniz at REAL points (g on a real; ∫₀ˣ ≈ g x − g 0; ∫ₐᵇ ≈ g b − g a)
 import VR.Numbers.RealsBits                 -- 2026-12-18: bounds 2^B FOUND (ibits, qbits, ucfC); c·F and F·G with nothing supplied
+import VR.Numbers.Sperner                  -- 2026-12-19: Sperner on the square grid by parity; the triangle FOUND by search (Brouwer 2D, S1)
