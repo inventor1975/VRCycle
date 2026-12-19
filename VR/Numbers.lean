@@ -45,4 +45,6 @@ import VR.Numbers.Sperner                  -- 2026-12-19: Sperner on the square 
 import VR.Numbers.Sperner3                 -- 2026-12-19: Sperner on the cube grid by parity (Kuhn tetrahedra); the tetrahedron FOUND by search (Brouwer 3D, S1)
 import VR.Numbers.RealsBrouwer2            -- 2026-12-19: Brouwer on the SQUARE, approximately: afp k computed, moved by ≤ ε_k (S2)
 import VR.Numbers.RealsBrouwer3            -- 2026-12-19: Brouwer on the CUBE, approximately: afp3 COMPUTED by 3D Sperner (S2)
+import VR.Numbers.SpernerN                 -- 2026-12-19: Sperner in every dimension n by parity (prism grid); the cell FOUND by search (nD Brouwer, N1–N2)
+import VR.Numbers.RealsBrouwerN            -- 2026-12-19: Brouwer on the n-CUBE, every n, approximately: afpN COMPUTED by SpernerN (N3)
 import VR.Numbers.RealsFix2                -- 2026-12-19: the EXACT fixed point on the square costs LLPO (llpo_of_fix2)
