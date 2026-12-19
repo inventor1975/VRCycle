@@ -13,10 +13,13 @@
 --       mapping the square into itself                                                       (`fixAct_maps`)
 --   §4  the cost: if every such act has a real point whose approximants' displacement tends to 0 (`IsFix2`;
 --       an exact fixed point gives one), then LLPO                                           (`llpo_of_fix2`)
+--   §5  the act on REAL points of the square (`UCFun2.on1`, `on2`), well defined on reals (`on_respects`); the
+--       displacement form IS the equation `F(c) = c` (`isFix2_iff_fixR`); so the equation costs LLPO (`llpo_of_fixR`)
 -- Not claimed: the converse (LLPO → exact 2D fixed points); that VR refutes `PFix2` (it cannot: classical models);
--- dimension ≥ 3; the equivalence of `IsFix2` with `F(c) = c` through an extension of 2D acts to reals (not built).
+-- dimension ≥ 3; real points with approximants outside the square (the act's modulus speaks only inside).
 --
--- MEASURED (prediction frozen before the code: ZTL dilemmas/girard_ztl.PREDICTION.md, addendum 50, commit acc1d07).
+-- MEASURED (prediction frozen before the code: ZTL dilemmas/girard_ztl.PREDICTION.md, addendum 50, commit acc1d07;
+-- §5: addendum 51, commit d950c01).
 -- Axiom profile: the empty axiom list (measured at the bottom; guarded by `VR/Guard.lean`).
 import VR.Numbers.RealsAttain
 import VR.Numbers.RealsBrouwer2
@@ -628,6 +631,75 @@ theorem llpo_of_fix2 (H : PFix2) : LLPO := by
       have hx2 : qle (qsub (qeps 1) (qeps 4)) (c1.seq (N + N0)) := by unfold qsub at *; rat_linarith
       exact cost_left ha hβ (hu (N + N0)).1 hx2 f1c f2c
 
+-- ── §5. The act on REAL points, and the cost for the equation F(c) = c (addendum 51) ───────────────────────────
+
+namespace UCFun2
+
+variable (F : UCFun2)
+
+/-- One `N` for two reals: past it both are within `ε_k` of themselves. -/
+theorem cauchy2 (c1 c2 : RExpr) (k : Nat) : ∃ N : Nat, ∀ m n : Nat, N ≤ m → N ≤ n →
+    qclose (c1.seq m) (c1.seq n) (qeps k) ∧ qclose (c2.seq m) (c2.seq n) (qeps k) :=
+  (c1.cauchy k).elim fun N1 h1 => (c2.cauchy k).elim fun N2 h2 =>
+    ⟨N1 + N2, fun m n hm hn =>
+      ⟨h1 m n (Nat.le_trans (Nat.le_add_right N1 N2) hm) (Nat.le_trans (Nat.le_add_right N1 N2) hn),
+       h2 m n (Nat.le_trans (Nat.le_add_left N2 N1) hm) (Nat.le_trans (Nat.le_add_left N2 N1) hn)⟩⟩
+
+/-- The first component of `F` at a real point of the square. -/
+def on1 (c1 c2 : RExpr) (hu : ∀ n, inUnit (c1.seq n) ∧ inUnit (c2.seq n)) : RExpr where
+  seq := fun n => F.f1 (c1.seq n) (c2.seq n)
+  cauchy := fun k => (cauchy2 c1 c2 (F.ω k)).elim fun N hN =>
+    ⟨N, fun m n hm hn => (F.hω k _ _ _ _ (hu m).1 (hu m).2 (hu n).1 (hu n).2 (hN m n hm hn).1 (hN m n hm hn).2).1⟩
+
+/-- The second component of `F` at a real point of the square. -/
+def on2 (c1 c2 : RExpr) (hu : ∀ n, inUnit (c1.seq n) ∧ inUnit (c2.seq n)) : RExpr where
+  seq := fun n => F.f2 (c1.seq n) (c2.seq n)
+  cauchy := fun k => (cauchy2 c1 c2 (F.ω k)).elim fun N hN =>
+    ⟨N, fun m n hm hn => (F.hω k _ _ _ _ (hu m).1 (hu m).2 (hu n).1 (hu n).2 (hN m n hm hn).1 (hN m n hm hn).2).2⟩
+
+/-- Two pairs of reals, eventually close componentwise, at one `N`. -/
+theorem rEq2 {c1 c2 d1 d2 : RExpr} (h1 : rEq c1 d1) (h2 : rEq c2 d2) (k : Nat) : ∃ N : Nat, ∀ n : Nat, N ≤ n →
+    qclose (c1.seq n) (d1.seq n) (qeps k) ∧ qclose (c2.seq n) (d2.seq n) (qeps k) :=
+  (h1 k).elim fun N1 g1 => (h2 k).elim fun N2 g2 =>
+    ⟨N1 + N2, fun n hn => ⟨g1 n (Nat.le_trans (Nat.le_add_right N1 N2) hn), g2 n (Nat.le_trans (Nat.le_add_left N2 N1) hn)⟩⟩
+
+/-- **R2.** `F` on reals is well defined: equal real points give equal values, in both components. -/
+theorem on_respects {c1 c2 d1 d2 : RExpr} (hc : ∀ n, inUnit (c1.seq n) ∧ inUnit (c2.seq n))
+    (hd : ∀ n, inUnit (d1.seq n) ∧ inUnit (d2.seq n)) (h1 : rEq c1 d1) (h2 : rEq c2 d2) :
+    rEq (F.on1 c1 c2 hc) (F.on1 d1 d2 hd) ∧ rEq (F.on2 c1 c2 hc) (F.on2 d1 d2 hd) :=
+  ⟨fun k => (rEq2 h1 h2 (F.ω k)).elim fun N hN =>
+      ⟨N, fun n hn => (F.hω k _ _ _ _ (hc n).1 (hc n).2 (hd n).1 (hd n).2 (hN n hn).1 (hN n hn).2).1⟩,
+   fun k => (rEq2 h1 h2 (F.ω k)).elim fun N hN =>
+      ⟨N, fun n hn => (F.hω k _ _ _ _ (hc n).1 (hc n).2 (hd n).1 (hd n).2 (hN n hn).1 (hN n hn).2).2⟩⟩
+
+/-- `F(c) = c` as reals, at a real point of the square. -/
+def FixR (c1 c2 : RExpr) : Prop :=
+  ∃ hu : (∀ n, inUnit (c1.seq n) ∧ inUnit (c2.seq n)), rEq (F.on1 c1 c2 hu) c1 ∧ rEq (F.on2 c1 c2 hu) c2
+
+/-- **R3.** The displacement form of addendum 50 IS the equation `F(c) = c` on reals. -/
+theorem isFix2_iff_fixR (c1 c2 : RExpr) : IsFix2 F c1 c2 ↔ F.FixR c1 c2 :=
+  ⟨fun ⟨hu, h⟩ => ⟨hu, fun k => (h k).elim fun N hN => ⟨N, fun n hn => (hN n hn).1⟩,
+                        fun k => (h k).elim fun N hN => ⟨N, fun n hn => (hN n hn).2⟩⟩,
+   fun ⟨hu, h1, h2⟩ => ⟨hu, fun k => rEq2 h1 h2 k⟩⟩
+
+/-- The equation is a property of the real point: it passes to every equal real point of the square. -/
+theorem fixR_respects {c1 c2 d1 d2 : RExpr} (hd : ∀ n, inUnit (d1.seq n) ∧ inUnit (d2.seq n))
+    (h1 : rEq c1 d1) (h2 : rEq c2 d2) (h : F.FixR c1 c2) : F.FixR d1 d2 := by
+  obtain ⟨hc, e1, e2⟩ := h
+  obtain ⟨r1, r2⟩ := F.on_respects hc hd h1 h2
+  exact ⟨hd, rEq_trans (rEq_symm r1) (rEq_trans e1 h1), rEq_trans (rEq_symm r2) (rEq_trans e2 h2)⟩
+
+end UCFun2
+
+/-- P_fix for the equation: every 2D act mapping the square into itself has a real point with `F(c) = c`. -/
+def PFixR : Prop :=
+  ∀ F : UCFun2, (∀ x y, inUnit x → inUnit y → inUnit (F.f1 x y) ∧ inUnit (F.f2 x y)) → ∃ c1 c2 : RExpr, F.FixR c1 c2
+
+/-- **R4. The exact fixed point on the square — as the equation `F(c) = c` on reals — costs LLPO.** -/
+theorem llpo_of_fixR (H : PFixR) : LLPO :=
+  llpo_of_fix2 fun F hF => (H F hF).elim fun c1 h => h.elim fun c2 hc =>
+    ⟨c1, c2, (UCFun2.isFix2_iff_fixR F c1 c2).2 hc⟩
+
 end VR.Numbers
 
 #print axioms VR.Numbers.v_parity
@@ -646,3 +718,9 @@ end VR.Numbers
 #print axioms VR.Numbers.cost_right
 #print axioms VR.Numbers.cost_left
 #print axioms VR.Numbers.llpo_of_fix2
+#print axioms VR.Numbers.UCFun2.on1
+#print axioms VR.Numbers.UCFun2.on2
+#print axioms VR.Numbers.UCFun2.on_respects
+#print axioms VR.Numbers.UCFun2.isFix2_iff_fixR
+#print axioms VR.Numbers.UCFun2.fixR_respects
+#print axioms VR.Numbers.llpo_of_fixR
