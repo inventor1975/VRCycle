@@ -43,3 +43,4 @@ import VR.Numbers.RealsNLUpToR             -- 2026-12-18: Newton–Leibniz at RE
 import VR.Numbers.RealsBits                 -- 2026-12-18: bounds 2^B FOUND (ibits, qbits, ucfC); c·F and F·G with nothing supplied
 import VR.Numbers.Sperner                  -- 2026-12-19: Sperner on the square grid by parity; the triangle FOUND by search (Brouwer 2D, S1)
 import VR.Numbers.RealsBrouwer2            -- 2026-12-19: Brouwer on the SQUARE, approximately: afp k computed, moved by ≤ ε_k (S2)
+import VR.Numbers.RealsFix2                -- 2026-12-19: the EXACT fixed point on the square costs LLPO (llpo_of_fix2)
