@@ -4,7 +4,7 @@ VR is a cycle of operational mathematics — arithmetic, numbers, sets, forms, t
 
 (b) Choice sequences as supervaluation: for a lawless sequence the verdict at a stage coincides with ZTL's global supervaluation (49,545 formula–stage pairs, 0 mismatches; Lean: stage_eq_super); a law narrows the worlds; stage verdicts are never revoked (forces_mono); p → p is forced at the root while ZTL's matrix abstains; equality of streams is never forced at a finite stage while apartness is earned.
 
-(c) An axiom-free core: the whole Lean library VR, ZTL's layer in it included, is held to the empty axiom list by a build-time guard (no propext, Quot.sound, Classical.choice or sorryAx; 5,554 constants checked on 2026-12-20), while the classical register lives in a separate library.
+(c) An axiom-free core: the whole Lean library VR, ZTL's layer in it included, is held to the empty axiom list by a build-time guard (no axiom of any kind — not propext, Quot.sound or Classical.choice, not sorryAx, not a declared axiom, not native_decide; 5,554 constants checked on 2026-12-20), while the classical register lives in a separate library.
 
 A measured delta against intuitionism: the law-sets are incomparable (p → p valid in IPC, refused by ZTL; Jankov's weak excluded middle the reverse), and the two agree on 14 of 14 premised classical rules. The stitch runs both ways: ZTL's numeric judge and its quantum layer read VR's operational numbers.
 

@@ -25,8 +25,9 @@ every admitted continuation of the performed segment makes true — coincides wi
 reading behind its verdict "true in every cleaning" (a Lean theorem for lawless sequences on VR's binary spread;
 measured on 49,545 formula–prefix pairs, 0 mismatches); a law narrows the worlds (measured); stage verdicts are never revoked (`forces_mono`); equality of streams is never forced at a finite stage while
 apartness is earned. (c) *An axiom-free core*: the whole library `VR`, ZTL's layer in it included, is held to the empty
-axiom list by a build-time guard — no `propext`, `Quot.sound`, `Classical.choice` or `sorryAx` in any declaration,
-the tool code of two instrument modules excepted —
+axiom list by a build-time guard — no axiom of any kind in any declaration: not Lean's three (`propext`,
+`Quot.sound`, `Classical.choice`), not `sorryAx`, not a declared `axiom`, not the one `native_decide` adds; the tool
+code of two instrument modules excepted —
 while the classical register lives in a separate library. A measured delta against intuitionism shows ZTL is not
 intuitionism rediscovered: the law-sets are incomparable (p → p is valid in IPC and refused by ZTL; Jankov's weak
 excluded middle the reverse), and the two agree on 14 of 14 premised classical rules. The stitch now runs both ways:
@@ -208,9 +209,10 @@ fingerprint is classical case analysis, while premised constructive inference ke
 then audited 405 objects. Since 2026-09-12 that audit is a property of the build:
 
 - The library `VR` — arithmetic, numbers, the operational set universe, forms, topology, the continuum, the apparatus,
-  and ZTL's layer (`VR.ZTL`) — imports no Mathlib, and `VR/Guard.lean` fails the build if any declaration of it carries
-  `propext`, `Quot.sound`, `Classical.choice` or `sorryAx`; every constant is checked, private and generated ones
-  included. The only exemption is the tool code of two instrument modules (`VR.Meta.CSRNorm`, `VR.Meta.DependsOn`: tactic
+  and ZTL's layer (`VR.ZTL`) — imports no Mathlib, and `VR/Guard.lean` fails the build if any declaration of it depends on
+  any axiom at all — the test is that the set of axioms a declaration reaches is empty, not a list of forbidden names:
+  Lean's three (`propext`, `Quot.sound`, `Classical.choice`), `sorryAx`, a declared `axiom`, and the auxiliary axiom
+  that `native_decide` introduces are all caught. Every constant is checked, private and generated ones included. The only exemption is the tool code of two instrument modules (`VR.Meta.CSRNorm`, `VR.Meta.DependsOn`: tactic
   metaprograms and elaborators), not their theorems. The guard is itself a metaprogram; its correctness is not proved.
   This is stronger than the criterion of v1.0.0: not only no choice, but no axiom at all.
 - The classical register — Mathlib-based numbers, the ZFC/ZFA set registers, the audit of classical theorems, the
@@ -251,8 +253,9 @@ a reading, not a theorem.
   measured on a pool; that every ZTL verdict has a Brouwerian reading is not claimed.
 - The axiom-free claims are about Lean's axioms. Lean's `Prop` is impredicative, and nothing here controls
   impredicativity.
-- The guard is a metaprogram that has only been seen green here; a test that it fails on an injected axiom is not
-  reported in this paper.
+- The guard is a metaprogram, tested here only by one negative probe (2026-12-20, a temporary module run under the
+  same guard and then removed): it failed the build on a declared `axiom`, on a theorem proved through it, and on a
+  theorem proved by `native_decide`, and passed a theorem proved by `rfl`. That is a test, not a proof of the guard.
 - "VR stands on ZTL" means what §4–§6 show: identity atoms are ZTL atoms, the stage court is the supervaluation, and the
   core is axiom-free. It does not mean that ZTL was derived from VR or VR from ZTL, and nothing is claimed about
   classical mathematics being wrong: every theorem of `VR`, read classically, is also a classical theorem. Not

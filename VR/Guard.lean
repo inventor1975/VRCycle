@@ -1,8 +1,10 @@
 -- VR/Guard.lean — the build-time axiom guard of the VR core.
 --
 -- `lake build VR` fails if ANY declaration of the `VR.*` modules (the VR core: numbers,
--- ZTL/operational sets, forms, topology, continuum, apparatus) carries `propext`, `Quot.sound`,
--- `Classical.choice` or `sorryAx`. Every constant is checked — private, compiler-generated, structural
+-- ZTL/operational sets, forms, topology, continuum, apparatus) depends on ANY axiom: the test is
+-- that the collected axiom set is empty, so `propext`, `Quot.sound`, `Classical.choice`, `sorryAx`,
+-- a declared `axiom` and `native_decide`'s auxiliary axiom are all caught (negative probe
+-- 2026-12-20: a temporary module with each failed the build; a `rfl` theorem passed). Every constant is checked — private, compiler-generated, structural
 -- and meta ones included (2026-10-30; before, internal and meta constants were skipped unchecked). The
 -- one exemption is tool code of the two instrument modules listed below (tactic metaprograms and
 -- elaborators: `VR.CSR.reify`, `ringCore`, `DependsOn.transitiveDeps`, …), and not their theorems.
