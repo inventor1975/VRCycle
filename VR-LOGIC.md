@@ -305,7 +305,7 @@ published, not that the items are unproved.
   It is consistent in this sense: no formula is grounded both true and false (`consistent`).
   Comprehension holds cell by cell: `a ∈ {x : φ}` has exactly the status of `φ(a)`, for every φ
   of this conditional-free language (`comprehension`). The formula `φ ∨ ¬φ` is earned exactly when φ
-  is grounded, and is never refuted (`em_iff`, `em_never_false`) — a theorem about the lazy register,
+  is grounded, and is never refuted (`em_iff`, `em_never_false`) — a theorem about the strong-Kleene (Kripke) valuation `Val`,
   not the excluded middle as a meta-principle. Russell's cell is PARADOX and the truth-teller set's
   cell UNDERDETERMINED (`passport_separates`); a grounded cell has the same value in every consistent
   fixed point (`grounded_absolute`); extensionality holds as a meta-level congruence (`val_cong`); an
@@ -319,7 +319,7 @@ published, not that the items are unproved.
   against Z as agreement, is revoked one level up (`revoked`). No three-valued truth-functional
   conditional that is classical on clean values and validates Z → Z admits a valuation of
   comprehension *with that conditional inside the bodies* (`no_transparent`, Curry) — which is why the
-  language above is conditional-free. Dedekind's ω has no earned member in the lazy register
+  language above is conditional-free. Dedekind's ω has no earned member under `Val`
   (`omega_no_earned_member`); in the classical register (every completion of the dirty cells, excluded
   middle taken as an explicit hypothesis) it contains every numeral (`num_in_omega_stable`), but whether
   the dirty set D is in ω is open — two completions disagree (`D_in_omega_open`), so ω's extension is
