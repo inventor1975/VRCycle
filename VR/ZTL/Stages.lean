@@ -1,17 +1,22 @@
 -- VR/ZTL/Stages.lean
--- VR Part II, step (б): choice sequences as the lazy register — the
+-- VR on ZTL, step (b): choice sequences as supervaluation — the
 -- Lean half of the measured stand ZTL/zchoice.py (E22).
+-- 2026-12-20: v1.0.0 of the paper (and these comments) called the
+-- growing segment ZTL's "lazy register". ZTL 2.1.7 removed that
+-- register (it printed strong Kleene's tables, ¬Z = Z, against ZTL's
+-- own ¬Z = F). No theorem here used it: they are about the stage
+-- court, and what they meet in ZTL is the global supervaluation.
 --
 -- The stitch: a growing binary sequence is VR's own `Branch`
--- (Continuum, Path 1); its performed segment `take` is the LAZY
--- register (data, monotone), and what a stage may assert is what the
--- segment FORCES over every admitted continuation — the GREEDY
--- register's court. Machine-checked here (each measured first):
+-- (Continuum, Path 1); its performed segment `take` is the data
+-- (monotone), and what a stage may assert is what the segment FORCES
+-- over every admitted continuation — the stage court; ZTL's matrix
+-- ("greedy") court judges the same formulas on marks. Machine-checked here (each measured first):
 --
 --   * `Forces` — the stage court — and its HEREDITY (`forces_mono`):
 --     a verdict earned at a node survives every future choice; the
---     Kripke persistence the greedy register lacks (E12/E21) is
---     native to the lazy one.
+--     Kripke persistence the matrix lacks (E12/E21) is a theorem of
+--     the stage court.
 --   * THE LADDER CELLS at the kernel: p→p is REDEEMED by the stage
 --     court (`identity_forced_at_root` — every branch satisfies it;
 --     `identity_greedy_abstains` — zimp Z Z = F: a law of logic, not
@@ -98,8 +103,8 @@ theorem through_mono {s t : List Bool} (hst : s <+: t) {α : Branch}
 
 /-- **Heredity of the stage court**: a verdict forced at a node is
 forced at every extension — earned-at-a-stage survives every future
-choice. The Kripke persistence the greedy register refuses as a free
-axiom (E12) is native to the lazy register. -/
+choice. The Kripke persistence the matrix refuses as a free axiom
+(E12) is a theorem of the stage court. -/
 theorem forces_mono {s t : List Bool} (hst : s <+: t)
     {P : Branch → Prop} (h : Forces s P) : Forces t P :=
   fun α hα => h α (through_mono hst hα)
