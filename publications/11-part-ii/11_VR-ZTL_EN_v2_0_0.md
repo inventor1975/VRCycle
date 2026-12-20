@@ -8,7 +8,8 @@ Sequences as the Lazy Register, and a Survival Ledger for the Operational Corpus
 Code: [github.com/inventor1975/VRCycle](https://github.com/inventor1975/VRCycle) (the Lean library `VR`, modules
 `VR/ZTL/{Kernel,Atoms,Stages,Survival}.lean`, the guard `VR/Guard.lean`); ZTL and its test stands:
 [github.com/inventor1975/ZTL](https://github.com/inventor1975/ZTL) (`zipc.py`, `zopsets.py`, `zchoice.py` —
-expeditions E20–E22).
+expeditions E20–E22); the Agda twins: [github.com/inventor1975/QZ](https://github.com/inventor1975/QZ) (`VR/ZTL/{Atoms,
+Stages,Survival}.agda`, the map `Crosswalk.tsv`, the guard `tools/guard.sh`).
 
 ## Abstract
 
@@ -28,7 +29,8 @@ apartness is earned. (c) *An axiom-free core*: the whole library `VR`, ZTL's lay
 axiom list by a build-time guard — no axiom of any kind in any declaration: not Lean's three (`propext`,
 `Quot.sound`, `Classical.choice`), not `sorryAx`, not a declared `axiom`, not the one `native_decide` adds; the tool
 code of two instrument modules excepted —
-while the classical register lives in a separate library. A measured delta against intuitionism shows ZTL is not
+while the classical register lives in a separate library. Every Lean theorem cited here also has a twin in Agda, checked
+there with no postulate under `--safe --without-K`: a second kernel, and a second type theory, with no axioms either. A measured delta against intuitionism shows ZTL is not
 intuitionism rediscovered: the law-sets are incomparable (p → p is valid in IPC and refused by ZTL; Jankov's weak
 excluded middle the reverse), and the two agree on 14 of 14 premised classical rules. The stitch now runs both ways:
 ZTL's numeric layer reads VR's operational numbers, and its quantum layer uses VR's ring normaliser. **Version 2.0.0 withdraws** v1.0.0's
@@ -223,9 +225,31 @@ then audited 405 objects. Since 2026-09-12 that audit is a property of the build
   the tool code of 26 tool definitions in the two instrument modules. The repository's continuous integration builds
   both libraries.
 
+**A second kernel: the Agda twins.** VR's theorems and most of ZTL's Lean library are re-proved in Agda, in the
+repository QZ (public at github.com/inventor1975/QZ). Every module there is checked under `--safe --without-K
+--exact-split`, and the guard `tools/guard.sh` fails on any `postulate`. Agda has no built-in `propext`, `Quot.sound`
+or choice; under `--safe` none can be postulated, so a module that checks there uses no axiom at all. `--without-K`
+also excludes uniqueness of identity proofs, and the `Prop` sort is not enabled, so these proofs are predicative. Some
+modules (coinductive sets and streams, two of them in `VR/ZTL`) use `--guardedness`: guarded corecursion, which Agda
+checks and which `--safe` admits; it is not an axiom.
+
+- *What is twinned.* All fifteen Lean names this paper cites for steps (a)–(c) (`stage_eq_super`, `forces_mono`,
+  `identity_forced_at_root`, `identity_greedy_abstains`, `eq_never_forced`, `apart_earned`,
+  `earned_register_classical`, `earned_register_ne_Z`, `earned_register_T_iff`, `composeT`, `vnVerdict`, `sound_T`,
+  `extVerdict`, `afaVerdict`, `memCongrVerdict`) are marked "ported" in `Crosswalk.tsv`, in
+  `VR/ZTL/{Atoms,Stages,Survival}.agda`. The map has 9,129 entries. For the library `VR`, no entry is "not ported" (the
+  rest are ported, identified, or marked as a lemma Agda does not need). For ZTL's Lean library, 117 entries are "not
+  ported", by design: numeric practice (for example `ZNet`, `ZRealExp`, `ZRound`) stays in Lean.
+- *Checked.* On 2026-12-20, `tools/guard.sh` (Agda 2.9.0, 378 modules from `Everything.agda`) was green: no postulate,
+  no warning, every module type-checked.
+- *What this does not prove.* The twin of a theorem is a separate statement in another language. That it says the
+  same as the Lean statement is checked by reading the map, not by a machine. Where the types had to differ, the
+  row is marked "CHANGED" and says how.
+
 **The reading discipline.** The guard bounds the *given* proofs, never the theorems: a theorem of `VRClassical` is not
 thereby false on ZTL, only not moved. And neither the guard nor ZTL says anything about impredicativity: Lean's `Prop` is
-impredicative, and an empty axiom list does not change that — a shared boundary (§8).
+impredicative, and an empty axiom list does not change that — a shared boundary (§8). The Agda twins (above) are
+predicative proofs of their own statements.
 
 ## 7. The stitch runs both ways
 
@@ -251,8 +275,9 @@ a reading, not a theorem.
 - The warranty ladder is measured in ZTL's corpus; its Lean form belongs there, not here.
 - That the stage court and the supervaluation coincide is proved for lawless sequences on VR's binary spread and
   measured on a pool; that every ZTL verdict has a Brouwerian reading is not claimed.
-- The axiom-free claims are about Lean's axioms. Lean's `Prop` is impredicative, and nothing here controls
-  impredicativity.
+- The axiom-free claims are about Lean's axioms. Lean's `Prop` is impredicative, and the Lean guard does not control
+  impredicativity. The Agda twins are predicative, but they are twins of the statements, not checked translations of
+  them.
 - The guard is a metaprogram, tested here only by one negative probe (2026-12-20, a temporary module run under the
   same guard and then removed): it failed the build on a declared `axiom`, on a theorem proved through it, and on a
   theorem proved by `native_decide`, and passed a theorem proved by `rfl`. That is a test, not a proof of the guard.
@@ -270,6 +295,8 @@ a reading, not a theorem.
     python3 zipc.py      # E20, §3
     python3 zopsets.py   # E21, §4
     python3 zchoice.py   # E22, §5
+    # Agda twins: no postulate, --safe --without-K, every module (§6)
+    git clone https://github.com/inventor1975/QZ && cd QZ && bash tools/guard.sh
 
 ## AI participation
 
