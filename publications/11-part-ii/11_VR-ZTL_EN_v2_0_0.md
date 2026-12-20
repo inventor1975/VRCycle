@@ -216,7 +216,7 @@ then audited 405 objects. Since 2026-09-12 that audit is a property of the build
 - The classical register — Mathlib-based numbers, the ZFC/ZFA set registers, the audit of classical theorems, the
   bridges — lives in `VRClassical`, which depends on the core and is not covered by the guard. It stays on the classical
   shore by design: choice is its subject matter or its substrate.
-- Built on 2026-12-20 at VRCycle commit `@@VRCOMMIT@@`, the guard reports 5,554 constants of `VR` checked, all on the
+- Built on 2026-12-20 at VRCycle commit `398b959`, the guard reports 5,554 constants of `VR` checked, all on the
   empty axiom list (1,380 of them internal, private or auxiliary, 86 meta); besides these, 73 constants are exempt as
   the tool code of 26 tool definitions in the two instrument modules. The repository's continuous integration builds
   both libraries.
