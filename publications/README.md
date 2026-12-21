@@ -16,7 +16,7 @@ the repository. The ZTL publications use the same layout in
 | `06-audit/` | VR-Audit | v1.0.1, [10.5281/zenodo.20485556](https://doi.org/10.5281/zenodo.20485556) |
 | `07-apparatus/` | VR-Apparatus | v1.0.0, [10.5281/zenodo.20381417](https://doi.org/10.5281/zenodo.20381417) |
 | `08-algebra/` | VR-Algebra | v1.0.0, [10.5281/zenodo.20398300](https://doi.org/10.5281/zenodo.20398300) |
-| `11-part-ii/` | VR Part II: Raising VR onto Zero-Trust Logic | v1.0.0, [10.5281/zenodo.21326038](https://doi.org/10.5281/zenodo.21326038) |
+| `11-part-ii/` | VR: Operational Mathematics on Zero-Trust Logic — Witnessed Identity as Earned Truth, Choice Sequences as Supervaluation, and an Axiom-Free Core (v1.0.0: "VR Part II: Raising VR onto Zero-Trust Logic") | v2.0.0, [10.5281/zenodo.25454104](https://doi.org/10.5281/zenodo.25454104) |
 | `12-choice/` | Choice as an Act | v1.0, [10.5281/zenodo.21419290](https://doi.org/10.5281/zenodo.21419290) |
 
 **Paths in published texts.** Until 2026-10-25 the PDFs lived in `preprints/`; the Zenodo

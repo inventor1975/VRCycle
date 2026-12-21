@@ -15,7 +15,7 @@
 
 📐 **Blueprint (browsable, with dependency graph): https://inventor1975.github.io/VRCycle/**
 
-Formal verification in Lean 4 (v4.29.1) of the **VR Cycle** — a series of works (each with Lean formalisation and companion preprint), formalising arithmetic, numbers, sets, forms, the first VR-Audit application (Hahn-Banach for operational Hilbert spaces), a foundational extension providing non-well-founded sets with AFA proved as a theorem, the methodological apparatus used implicitly throughout, a domain extension demonstrating apparatus generality in algebra, and constructive predicative formal topology with the binary Tychonoff theorem. **Ten works with a preprint on Zenodo** (VR. A Formal System, VR-Numbers, VR-Sets, VR-Forms, VR-Audit, VR-Sets-ZFA, VR-Apparatus, VR-Algebra, VR Part II, Choice as an Act — seven of them with a Lean record as well) and **three code-only works** cited by git tag (VR-Topology **v1.0.0**, `v1.13-vr-topology-v1.0.0`; VR-Transit **v1.0.0**, transit conservativity and a bounded witness library, `v1.15-vr-transit-v1.0.0`, no Zenodo by curatorial decision; Brouwer, `v1.16-vr-brouwer-v1.0.0`) — see [Publications](#publications). Algebra: 64 public objects, Findings A0–A19, closed Recognition Discipline Loop. Topology: ~85+ public objects, binary Tychonoff, zero `Classical.choice` including Order.Frame bridge.
+Formal verification in Lean 4 (v4.29.1) of the **VR Cycle** — a series of works (each with Lean formalisation and companion preprint), formalising arithmetic, numbers, sets, forms, the first VR-Audit application (Hahn-Banach for operational Hilbert spaces), a foundational extension providing non-well-founded sets with AFA proved as a theorem, the methodological apparatus used implicitly throughout, a domain extension demonstrating apparatus generality in algebra, and constructive predicative formal topology with the binary Tychonoff theorem. **Ten works with a preprint on Zenodo** (VR. A Formal System, VR-Numbers, VR-Sets, VR-Forms, VR-Audit, VR-Sets-ZFA, VR-Apparatus, VR-Algebra, VR on Zero-Trust Logic (v1.0.0 was titled "VR Part II"), Choice as an Act — seven of them with a Lean record as well) and **three code-only works** cited by git tag (VR-Topology **v1.0.0**, `v1.13-vr-topology-v1.0.0`; VR-Transit **v1.0.0**, transit conservativity and a bounded witness library, `v1.15-vr-transit-v1.0.0`, no Zenodo by curatorial decision; Brouwer, `v1.16-vr-brouwer-v1.0.0`) — see [Publications](#publications). Algebra: 64 public objects, Findings A0–A19, closed Recognition Discipline Loop. Topology: ~85+ public objects, binary Tychonoff, zero `Classical.choice` including Order.Frame bridge.
 
 ## Two libraries: `VR` (VR proper, axiom-free by construction) and `VRClassical`
 
@@ -23,7 +23,7 @@ Since 2026-09-12 the package builds **two Lake libraries**:
 
 | library | what it is | axiom profile |
 |---|---|---|
-| **`VR`** (directory `VR/`, root `VR.lean`) | VR proper: `VR/Arithmetic.lean` (the formal system), the witnessed numbers ℤ→ℚ→ℝ on their own pairs (`Numbers/*Op`), the ZTL and operational set universes (`ZTL/`, `SetsOp/`), the forms (`Forms/`), the topology tower (`Topology/` up to Tychonoff), the Brouwer continuum (`Continuum/`), the apparatus (`Apparatus/`), the instruments (`Meta/`) | **`[]` for every declaration** — enforced at build time by `VR/Guard.lean` (`#assert_axiom_free_library VR`); `lake build VR` fails otherwise. 2026-10-30: 2623 constants checked (private, auxiliary and meta ones included); 73 tool-code constants exempt (the tactic/elaborator metaprograms of `Meta/` and the `⌜·⌝` macro), named in the guard's output. |
+| **`VR`** (directory `VR/`, root `VR.lean`) | VR proper: `VR/Arithmetic.lean` (the formal system), the witnessed numbers ℤ→ℚ→ℝ on their own pairs (`Numbers/*Op`), the ZTL and operational set universes (`ZTL/`, `SetsOp/`), the forms (`Forms/`), the topology tower (`Topology/` up to Tychonoff), the Brouwer continuum (`Continuum/`), the apparatus (`Apparatus/`), the instruments (`Meta/`) | **`[]` for every declaration** — enforced at build time by `VR/Guard.lean` (`#assert_axiom_free_library VR`); `lake build VR` fails otherwise. 2026-12-22: 5554 constants checked (private, auxiliary and meta ones included); 73 tool-code constants exempt (the tactic/elaborator metaprograms of `Meta/` and the `⌜·⌝` macro), named in the guard's output. |
 | **`VRClassical`** | the classical register and the bridges: the old ℤ/ℚ/ℝ/ℂ over Mathlib and their isomorphisms, ZFC/ZFA (`Sets/`, `SetsZFA/`), Brouwer's fixed point over Mathlib's ℝ, the Hilbert/Hahn–Banach audit, algebra instances, transit examples, the quotient bridges of the continuum (`Qop`, `GaussQ`, `Real`) and of the apparatus, the Mathlib Frame bridge of the topology, the ZFC reading of the forms, apparatus instances over ℝ/`PSet` | the standard Lean/Mathlib axioms, declared per object |
 
 `VRClassical` depends on `VR`; nothing in `VR` depends on it. **`VR` imports nothing but Lean itself** (no Mathlib: since 2026-09-13 the few borrowed pieces — `Set`, `Nat.find`, `∃!` — are supplied by `VR/Prelude/`, on `[]`). The package (repository) keeps its name `VRCycle`; the per-module
@@ -34,7 +34,7 @@ the checker. Paths in the per-module sections below that name `Sets/`, `SetsZFA/
 
 ## Publications
 
-**Ten works with a preprint on Zenodo**; seven of them also have a Lean record (v1.0.0, May 2026) for the code at its git tag. **Three further works are code-only**, cited by git tag. Newest versions checked against the Zenodo API on 2026-10-30; the concept DOI always resolves to the newest version, the version DOI to that exact version. All Lean formalisations are in this repository under the listed git tags; the current code is the `VR` / `VRClassical` layout described above.
+**Ten works with a preprint on Zenodo**; seven of them also have a Lean record (v1.0.0, May 2026) for the code at its git tag. **Three further works are code-only**, cited by git tag. Newest versions checked against the Zenodo API on 2026-12-20; the concept DOI always resolves to the newest version, the version DOI to that exact version. All Lean formalisations are in this repository under the listed git tags; the current code is the `VR` / `VRClassical` layout described above.
 
 | # | Work | Preprint (newest) | Version DOI | Concept DOI | Lean record | Git tag |
 |---|------|------|-----------|-----------|-----------|---------|
@@ -46,7 +46,7 @@ the checker. Paths in the per-module sections below that name `Sets/`, `SetsZFA/
 | 6 | VR-Sets-ZFA | v1.0.1 | [10.5281/zenodo.20485610](https://doi.org/10.5281/zenodo.20485610) | [10.5281/zenodo.20369345](https://doi.org/10.5281/zenodo.20369345) | [10.5281/zenodo.20368268](https://doi.org/10.5281/zenodo.20368268) | `v1.5-vr-sets-zfa` |
 | 7 | VR-Apparatus | v1.0.0 | [10.5281/zenodo.20381417](https://doi.org/10.5281/zenodo.20381417) | [10.5281/zenodo.20381416](https://doi.org/10.5281/zenodo.20381416) | [10.5281/zenodo.20380344](https://doi.org/10.5281/zenodo.20380344) | `v1.7-vr-apparatus-1.0.0` |
 | 8 | VR-Algebra (Operational Algebra) | v1.0.0 | [10.5281/zenodo.20398300](https://doi.org/10.5281/zenodo.20398300) | [10.5281/zenodo.20398299](https://doi.org/10.5281/zenodo.20398299) | — | `v1.12-vr-operational-algebra-v1.0.0` |
-| 9 | VR Part II: Raising VR onto Zero-Trust Logic | v1.0.0 | [10.5281/zenodo.21326038](https://doi.org/10.5281/zenodo.21326038) | [10.5281/zenodo.21326037](https://doi.org/10.5281/zenodo.21326037) | — | — *(Lean in-repo: `VR.ZTL`; ledger `ZTL_SURVIVAL.md`)* |
+| 9 | VR: Operational Mathematics on Zero-Trust Logic — Witnessed Identity as Earned Truth, Choice Sequences as Supervaluation, and an Axiom-Free Core (v1.0.0: "VR Part II: Raising VR onto Zero-Trust Logic") | v2.0.0 | [10.5281/zenodo.25454104](https://doi.org/10.5281/zenodo.25454104) | [10.5281/zenodo.21326037](https://doi.org/10.5281/zenodo.21326037) | — | — *(Lean in-repo: `VR.ZTL`; ledger `ZTL_SURVIVAL.md`)* |
 | 10 | Choice as an Act | v1.0 | [10.5281/zenodo.21419290](https://doi.org/10.5281/zenodo.21419290) | [10.5281/zenodo.21419289](https://doi.org/10.5281/zenodo.21419289) | — | `choice-v1.0.0` |
 
 Code-only (no Zenodo record; cited by git tag):
@@ -81,7 +81,7 @@ cd VRCycle
 lake build
 ```
 
-First build downloads the mathlib4 cache (~1 GB; needed by `VRClassical` only — `lake build VR` builds the core without touching Mathlib). Expected output: `Build completed successfully (8397 jobs).` The core's axiom guard prints `axiom guard VR: 2623 constants checked, all on [] (…); 73 exempt as tool code …`, followed by the names of the exempt tool definitions.
+First build downloads the mathlib4 cache (~1 GB; needed by `VRClassical` only — `lake build VR` builds the core without touching Mathlib). Expected output: `Build completed successfully (8464 jobs).` The core's axiom guard prints `axiom guard VR: 5554 constants checked, all on [] (…); 73 exempt as tool code …`, followed by the names of the exempt tool definitions.
 
 ### Tutorial examples (Lean developers)
 
@@ -1030,12 +1030,12 @@ Developed using **Claude Opus 4.8** in both architectural and implementation rol
 
 ## Axiom audit
 
-### Current state (2026-10-30)
+### Current state (2026-12-22)
 
-**`VR` — every constant on `[]`, enforced at build time.** `VR/Guard.lean` runs `#assert_axiom_free_library VR tools [VR.Meta.CSRNorm, VR.Meta.DependsOn]`, and `lake build VR` fails if any constant of any `VR.*` module carries `propext`, `Quot.sound`, `Classical.choice` or `sorryAx`. Every constant is checked: structural, private, compiler-generated, auto-generated (`injEq`) and meta ones included. The only exemption is tool code that carries axioms: the non-theorem constants of the two instrument modules (tactic metaprograms and elaborators, e.g. `VR.CSR.reify`, `ringCore`, `evalCrLinarith`, `DependsOn.transitiveDeps`) and syntax-extension definitions (the `⌜·⌝` macro). They carry the `Lean` meta library's axioms and put none into the proof terms they build. The guard prints:
+**`VR` — every constant on `[]`, enforced at build time.** `VR/Guard.lean` runs `#assert_axiom_free_library VR tools [VR.Meta.CSRNorm, VR.Meta.DependsOn]`, and `lake build VR` fails if any constant of any `VR.*` module carries any axiom at all: `propext`, `Quot.sound`, `Classical.choice`, `sorryAx`, a declared `axiom`, or the one `native_decide` adds. Every constant is checked: structural, private, compiler-generated, auto-generated (`injEq`) and meta ones included. The only exemption is tool code that carries axioms: the non-theorem constants of the two instrument modules (tactic metaprograms and elaborators, e.g. `VR.CSR.reify`, `ringCore`, `evalCrLinarith`, `DependsOn.transitiveDeps`) and syntax-extension definitions (the `⌜·⌝` macro). They carry the `Lean` meta library's axioms and put none into the proof terms they build. The guard prints:
 
 ```
-axiom guard VR: 2623 constants checked, all on [] (772 internal/private/auxiliary, 86 meta);
+axiom guard VR: 5554 constants checked, all on [] (1380 internal/private/auxiliary, 86 meta);
 73 exempt as tool code (carry axioms; modules VR.Meta.CSRNorm, VR.Meta.DependsOn; not user-facing
 theorems), belonging to 26 tool definitions: DependsOn.toolOwner, DependsOn.transitiveDeps, …,
 VR.CSR.reify, VR.CSR.reifyM, VR.CSR.ringCore, …; plus 1 notation/tactic implementation(s)
@@ -1414,7 +1414,7 @@ lake build
 
 The first build downloads mathlib cache (~1 GB). Subsequent builds are fast.
 
-**Expected output:** `Build completed successfully (8397 jobs).` Zero sorry (2026-09-13 layout).
+**Expected output:** `Build completed successfully (8464 jobs).` Zero sorry (2026-09-13 layout).
 
 ## Toolchain
 
