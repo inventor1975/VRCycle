@@ -48,3 +48,11 @@ the branches that some endless way writes. (Cited: these are the analytic parts;
   nothing in between nor that some of them has (Goedel 1938; Solovay 1969) [0.95 that this is the state of the art].
 Sketch for R7: a fork is now two finite ways of one length, whose last doors carry different digits. If a way from some node on keeps its strength,
 two different digits with that strength would make a perfect tree; so the node names the branch. If the strength falls for ever, a perfect tree grows.
+
+## Results of the third round
+R7 proved as predicted: `VR/Continuum/WrittenPrice.lean` (`written_from_guide`, `written_decides_mazes`, empty axiom list), Agda twin
+`VR.Continuum.WrittenPrice` (`price-of-written`, an equivalence). So every part written by a maze costs exactly the maze question, no more than a carved one.
+R8 checked in the literature, not proved here: ZFC does not settle the next rung (branches that no endless way writes). In Goedel's L an uncountable part of
+this kind has no perfect tree inside (Miller, arXiv math/9401202, Theorem 23.1, credited to Goedel and Solovay); after adding Cohen branches to L the largest
+such part has size aleph-1, strictly between the list and the continuum (Finkel, arXiv 0910.1268). There the search by rule ends: a LOGICAL DEAD END.
+That Borel parts are written by a maze is cited (Souslin), not proved here.
