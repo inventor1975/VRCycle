@@ -14,7 +14,7 @@ Why this is the right reading (each link measured in the ZTL
 repository):
 
 1. ZTL's fallen laws are exactly the **laws of free truth** — they mint
-   a verdict for an unverified atom (LEM, p→p as a law, K, the fallen
+   a verdict for a dirty atom (LEM, p→p as a law, K, the fallen
    De Morgan, ¬¬-elimination…). Their Lean fingerprint is classical
    case analysis: applying LEM to a proposition is declaring every atom
    pre-verified, which is precisely what zero trust forbids.

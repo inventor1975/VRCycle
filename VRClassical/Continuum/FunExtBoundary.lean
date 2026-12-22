@@ -3,7 +3,7 @@
 -- Without continuity, agreement at every VERIFIED point (`cut α N`: finite information, nothing claimed after it)
 -- does NOT give identity: classically there is a function that is 0 on every eventually-false branch and 1 on the
 -- others.  It agrees with the constant 0 at every verified point and differs from it at the all-true branch — an
--- unverified point (an open tail) that no finite segment settles.  This is ZTL's `funext_obs_fails` on the
+-- dirty point (an open tail) that no finite segment settles.  This is ZTL's `funext_obs_fails` on the
 -- continuum: what the operational register earns by continuity (`nbhd_funext`), the classical register refuses.
 --
 -- Axiom profile: [propext, Classical.choice, Quot.sound] — by design: the counter-function decides "eventually

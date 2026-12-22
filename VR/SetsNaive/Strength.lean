@@ -11,8 +11,8 @@
 -- necessarily quarantined at `D` (`nontrivial_dirty_at_D`) — the set of empty sets `Empt` is
 -- the witness.
 --
--- Reading (ZTL): this is not a defect of the naive layer but ZTL's own rule "dirty by input =
--- not checked": a probe that carries only the mark cannot be judged, by any set.  It does mean
+-- Reading (ZTL): this is not a defect of the naive layer but ZTL's own rule "dirty by input
+-- stays dirty until a check cleans it": a probe that carries only the mark cannot be judged, by any set.  It does mean
 -- that the strength of the clean part must be measured RELATIVE TO CLEAN PROBES (a set clean
 -- on clean arguments), never by totality.  Not yet checked against the literature.
 --

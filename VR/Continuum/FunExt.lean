@@ -2,7 +2,7 @@
 -- Operational Continuum (Path 1) — FUNCTION EXTENSIONALITY ON UNVERIFIED POINTS, licensed by continuity.  (2026-11-25)
 --
 -- THE LINE (the curator, 2026-11-25, "ZTL без propext → математика", direction A).  ZTL refutes the reading of
--- `funext` / `Quot.sound` on unverified data: two formulas that agree on every CLEAN input are not the same function
+-- `funext` / `Quot.sound` on dirty data: two formulas that agree on every CLEAN input are not the same function
 -- (`ZTL/lean/ZAxiomsRead.funext_obs_fails`: x ∧ x against x), while for ONE connective agreeing on the clean inputs IS
 -- agreeing everywhere (`funext_obs_lift1/2`: a lift's value at Z is fixed by its clean values).  The continuum asks
 -- the same question at the level of points: a VERIFIED point is finite information — a performed segment, nothing
@@ -11,7 +11,7 @@
 --
 --   * `nbhd_funext` — YES for operationally presented functionals (`NbhdFun`): the value at any point is fixed by a
 --     finite segment, and that segment extends to a verified point.  Continuity is what licenses funext on the
---     unverified — exactly as the lift licenses it for one ZTL connective;
+--     dirty — exactly as the lift licenses it for one ZTL connective;
 --   * `continuity_funext` — the same for any F, G under the hypothesis `Continuity` (WC-N), carried, never adopted;
 --   * `funext_finite_check` — under `Continuity` and `FanTheorem` (carried), identity reduces to FINITELY many
 --     verified points: there is one depth M such that F = G everywhere iff F and G agree at every verified point of
@@ -22,7 +22,7 @@
 --
 -- NOT NEW MATHEMATICS: this is density of the verified points and the classical equality test for total functionals
 -- on Cantor space (Berger 1990; Escardó, "Seemingly impossible functional programs", 2007).  New here: the reading
--- — continuity is the condition under which ZTL's refused `funext` becomes safe on unverified input — and the proof
+-- — continuity is the condition under which ZTL's refused `funext` becomes safe on dirty input — and the proof
 -- on VR's operational continuum, on the empty axiom list.
 
 import VR.Continuum.Model
@@ -49,7 +49,7 @@ theorem take_of_agree {α β : Branch} : ∀ (n : Nat), (∀ i, i < n → α i =
 theorem take_cut (α : Branch) {N n : Nat} (h : n ≤ N) : (cut α N).take n = α.take n :=
   take_of_agree n (fun _ hi => cut_below α (Nat.lt_of_lt_of_le hi h))
 
-/-- **Funext on unverified points, licensed by continuity (operational register).**  Two operationally presented
+/-- **Funext on dirty points, licensed by continuity (operational register).**  Two operationally presented
 functionals that agree at every verified point agree at every point. -/
 theorem nbhd_funext (F G : NbhdFun) (h : ∀ α N, F.eval (cut α N) = G.eval (cut α N)) (α : Branch) :
     F.eval α = G.eval α := by
