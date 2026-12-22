@@ -12,3 +12,7 @@ Seen before the freeze (a simulation, n copies at move n): a path of height 1, 2
 - H3. The kernel itself counts 1, 3 and 37 [0.9].
 - H4. In Agda, with no impredicative Prop, the same [0.85]: the way out is the tree-ordinals alone, not a gift of the checker.
 NOT claimed: novelty (formal proofs exist elsewhere); the unprovability in arithmetic; that these ordinals are the least possible.
+
+## Results
+H1-H4 proved as predicted: `VR/SetsOp/Hydra.lean` on the empty axiom list, Agda twin `VR.Sets.Op.Hydra` with no impredicative Prop and no coinduction.
+In Agda the end of a battle comes with the number of its last move.
