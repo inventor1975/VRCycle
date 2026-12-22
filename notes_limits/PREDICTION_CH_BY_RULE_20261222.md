@@ -15,3 +15,13 @@ A part may be given by a rule in two ways: BUILT up, or CARVED out.
 - R5. For arbitrary parts: the excluded middle already proved (`ch_gives_em`), and ZFC itself decides nothing (Goedel, Cohen; cited).
 EXPECTED LIMIT: whether the maze question is ENOUGH for the carved dichotomy I do not expect to settle [0.7 that it stays open here].
 NOT claimed: novelty (the strength of the perfect set theorem is known in reverse mathematics).
+
+## Results of the first round
+R1-R4 proved as predicted (`VR/Continuum/ByRule.lean`, `VRClassical/Continuum/ByRule.lean`, Agda twin `VR.Continuum.ByRule`).
+
+## Addendum, FROZEN before its proof: the maze question IS enough
+I expected this to stay open. A sketch now says it does not:
+- R6. An act that answers every maze gives the dichotomy for every carved part [0.85]. Together with R3 the price of the continuum hypothesis for closed
+  parts is EXACTLY the maze question (exactly in Agda; in Lean up to "is answered" against "a rule answers").
+Sketch: compare nodes by how long forks can be kept above them ("u can answer every fork of t": a maze question). The comparison is reflexive, transitive
+and total. With no perfect tree, every branch from some node on turns to the side that keeps forks longer; so the nodes list all the branches.
