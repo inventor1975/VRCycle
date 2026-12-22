@@ -25,3 +25,17 @@ I expected this to stay open. A sketch now says it does not:
   parts is EXACTLY the maze question (exactly in Agda; in Lean up to "is answered" against "a rule answers").
 Sketch: compare nodes by how long forks can be kept above them ("u can answer every fork of t": a maze question). The comparison is reflexive, transitive
 and total. With no perfect tree, every branch from some node on turns to the side that keeps forks longer; so the nodes list all the branches.
+
+## Results of the second round
+R6 proved: `VR/Continuum/CarvedPrice.lean` (`carved_from_guide`, empty axiom list), Agda twin `VR.Continuum.CarvedPrice` (`price-of-carved`,
+`price-of-built`: both prices exact, as equivalences). My first expectation (0.7 that this half stays open) was WRONG.
+
+| how the part is given | price of "listed or as large as all" |
+|---|---|
+| built by finitely many acts | nothing: earned |
+| built with infinitely many parts together | exactly LPO: "is some lamp of an endless row on?" |
+| carved out by a rule (closed parts) | exactly the maze question: "is there an endless way?", with infinitely many doors at each turn |
+| arbitrary | the excluded middle; and ZFC decides nothing (cited) |
+
+LIMITS. In Lean the way back is from an act that answers, not from a bare "or" (no countable choice is taken). Between closed and arbitrary parts there is
+a whole ladder (Borel and further) that is not touched here. That no act answers mazes is not proved here: only the price is.

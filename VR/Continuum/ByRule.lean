@@ -10,7 +10,7 @@
 --     (`carved_decides_mazes`).  That gives LPO (`mazes_give_lpo`).  CITED: it is far above LPO.
 --   * with choice the dichotomy is a theorem (Cantor–Bendixson): `VRClassical/Continuum/ByRule.lean`.
 -- ARBITRARY parts: the excluded middle (`ch_gives_em` in `Hypothesis.lean`), and ZFC decides nothing (Gödel, Cohen; cited).
--- OPEN HERE: whether deciding mazes is enough for the carved dichotomy.
+-- Deciding mazes is also ENOUGH for the carved dichotomy: `CarvedPrice.lean`.
 -- NOT CLAIMED: novelty; the strength of the perfect set theorem is known in reverse mathematics.
 -- Prediction frozen first: notes_limits/PREDICTION_CH_BY_RULE_20261222.md.
 --

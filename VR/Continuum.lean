@@ -24,3 +24,4 @@ import VR.Continuum.Vitali
 import VR.Continuum.Bernstein
 import VR.Continuum.Hypothesis
 import VR.Continuum.ByRule
+import VR.Continuum.CarvedPrice
