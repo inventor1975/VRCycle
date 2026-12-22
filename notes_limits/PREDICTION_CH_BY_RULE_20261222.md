@@ -39,3 +39,12 @@ R6 proved: `VR/Continuum/CarvedPrice.lean` (`carved_from_guide`, empty axiom lis
 
 LIMITS. In Lean the way back is from an act that answers, not from a bare "or" (no countable choice is taken). Between closed and arbitrary parts there is
 a whole ladder (Borel and further) that is not touched here. That no act answers mazes is not proved here: only the price is.
+
+## Third round, FROZEN before its proof: trickier rules
+The curator (13:53): what has not been checked has to be checked first. The next rung: a part WRITTEN by a maze. Every door carries a digit; the part is all
+the branches that some endless way writes. (Cited: these are the analytic parts; they include every Borel part.)
+- R7. The dichotomy for written parts costs no more than for carved ones: exactly the maze question again [0.85].
+- R8. The rung after it: branches that NO endless way writes. There I expect the logical dead end, and only cite it: ZFC proves neither that such parts have
+  nothing in between nor that some of them has (Goedel 1938; Solovay 1969) [0.95 that this is the state of the art].
+Sketch for R7: a fork is now two finite ways of one length, whose last doors carry different digits. If a way from some node on keeps its strength,
+two different digits with that strength would make a perfect tree; so the node names the branch. If the strength falls for ever, a perfect tree grows.
