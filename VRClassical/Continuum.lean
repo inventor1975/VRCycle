@@ -7,3 +7,4 @@ import VRClassical.Continuum.Real
 import VRClassical.Continuum.Rational
 import VRClassical.Continuum.GaussianRational
 import VRClassical.Continuum.Spectrum
+import VRClassical.Continuum.Vitali

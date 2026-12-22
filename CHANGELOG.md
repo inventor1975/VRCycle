@@ -1,5 +1,21 @@
 # Changelog
 
+## What is earned and what is credit: ordinals, sizes, Vitali, CH, boxes — 2026-12-22
+
+* `SetsOp/Ordinal`, `SetsOp/OrdinalSet`: ordinals as acts, their order and induction; all of them form one set of VR that no
+  list of names covers. Comparing ANY two gives LPO; a least member in EVERY collection gives the excluded middle.
+* `Continuum/Vitali`: no Vitali selection reads finitely many digits, already for two branches. With choice one exists
+  (`VRClassical/Continuum/Vitali`), so the core does not refute it. `not_isRealisable_Vitali` is now called what it is, a label.
+* `Continuum/Bernstein`, `Continuum/Hypothesis`: Cantor–Bernstein for all, and CH, each give the excluded middle; the cases
+  where the bijection or the room for the whole continuum is earned.
+* `SetsOp/PowerLimits`, `SetsOp/Schemas`: every set has a part that is not its member; the image of a functional relation is a
+  set exactly when some set catches the values.
+* `SetsOp/Boxes`: isomorphic principles give equal boxes; any action goes along with its principle, and every first-order
+  sentence about the actions with it.
+* **A correction.** `VR-LOGIC.md` said "operational floor ≈ ZF+DC"; that was too strong, and the reasons are now there.
+* Predictions, results and open limits: `notes_limits/PREDICTION_20261222.md`. No novelty is claimed.
+* Guard: 6079 constants on `[]`.
+
 ## VR on Zero-Trust Logic v2.0.0 — published 2026-12-20
 
 The new version of the preprint that was "VR Part II" (v1.0.0). DOI

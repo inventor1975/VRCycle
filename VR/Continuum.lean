@@ -20,3 +20,6 @@ import VR.Continuum.Cardinal
 import VR.Continuum.UnitInterval
 import VR.Continuum.ListCore
 import VR.Continuum.ByActs
+import VR.Continuum.Vitali
+import VR.Continuum.Bernstein
+import VR.Continuum.Hypothesis

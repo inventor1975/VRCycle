@@ -17,6 +17,8 @@ namespace VR.Forms
 open VRCycle.SetsOp
 
 theorem not_isRealisable_Russell : ¬isRealisable ⌜"Russell_class"⌝ := id
+/-- A LABEL, not a theorem about Vitali's set: the closed world refuses every description it does not name.  What is
+actually proved about Vitali's selection is in `VR/Continuum/Vitali.lean` (`no_selection`, `no_pair_selection`). -/
 theorem not_isRealisable_Vitali : ¬isRealisable ⌜"Vitali"⌝ := id
 theorem not_isRealisable_classical_R : ¬isRealisable ⌜"classical_R"⌝ := id
 theorem not_isRealisable_classical_powerset_N : ¬isRealisable ⌜"classical_powerset_N"⌝ := id

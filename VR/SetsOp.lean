@@ -16,3 +16,7 @@ import VR.SetsOp.Schemas
 import VR.SetsOp.Grounded
 import VR.SetsOp.Power
 import VR.SetsOp.AFA
+import VR.SetsOp.Ordinal
+import VR.SetsOp.OrdinalSet
+import VR.SetsOp.PowerLimits
+import VR.SetsOp.Boxes

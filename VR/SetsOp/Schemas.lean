@@ -55,10 +55,35 @@ theorem OpSet.mem_repl {x : OpSet.{u}} {F : OpSet.{u} → OpSet.{u}}
   · rintro ⟨z, ⟨a, ha, hza⟩, hw⟩
     exact ⟨⟨a, ha⟩, hw.trans (hF hza)⟩
 
+-- ============================================================
+-- §3.  Replacement for a bare functional relation: the credit is exactly a bound
+-- ============================================================
+
+/-- The image of `x` under a relation `R`, up to identity. -/
+def OpSet.IsImage (x : OpSet.{u}) (R : OpSet.{u} → OpSet.{u} → Prop) (y : OpSet.{u}) : Prop :=
+  ∀ w : OpSet.{u}, w.Mem y ↔ ∃ z, z.Mem x ∧ ∃ w', R z w' ∧ w.Equiv w'
+
+/-- **For a functional relation, the image is a set exactly when some set catches a value for every member.**
+ZFC's replacement says such a set always exists.  Here that is earned for a rule (`mem_repl`) and wherever a bound is in
+hand; for a bare "there is a value" with no bound our only proof uses choice, and whether choice is necessary is open to us. -/
+theorem OpSet.image_iff_bound {x : OpSet.{u}} {R : OpSet.{u} → OpSet.{u} → Prop}
+    (total : ∀ z, z.Mem x → ∃ w, R z w) (func : ∀ {z w w'}, R z w → R z w' → w.Equiv w') :
+    (∃ y, OpSet.IsImage x R y) ↔ ∃ Y : OpSet.{u}, ∀ z, z.Mem x → ∃ w, R z w ∧ w.Mem Y := by
+  refine ⟨fun ⟨y, hy⟩ => ⟨y, fun z hz => ?_⟩, fun ⟨Y, hY⟩ =>
+    ⟨OpSet.sep Y fun w => ∃ z, z.Mem x ∧ ∃ w', R z w' ∧ w.Equiv w', fun w => ?_⟩⟩
+  · obtain ⟨w, hw⟩ := total z hz
+    exact ⟨w, hw, (hy w).2 ⟨z, hz, w, hw, OpSet.Equiv.refl _⟩⟩
+  · refine Iff.trans (OpSet.mem_sep (fun {a b} e => ?_) w) ⟨fun h => h.2, fun h => ⟨?_, h⟩⟩
+    · exact ⟨fun ⟨z, m, w', r, q⟩ => ⟨z, m, w', r, e.symm.trans q⟩, fun ⟨z, m, w', r, q⟩ => ⟨z, m, w', r, e.trans q⟩⟩
+    · obtain ⟨z, m, w', r, q⟩ := h
+      obtain ⟨v, rv, mv⟩ := hY z m
+      exact OpSet.mem_congr_left ((func rv r).trans q.symm) mv
+
 -- CHECKS: no sorry, no admit; self-contained.
 
 -- Axiom audit (Stage S6) — MEASURED
 #print axioms OpSet.mem_sep
 #print axioms OpSet.mem_repl
+#print axioms OpSet.image_iff_bound
 
 end VRCycle.SetsOp

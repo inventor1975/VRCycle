@@ -416,7 +416,10 @@ never deductive entailment alone (register inheritance).
 AD are each individually legitimate; their classical incompatibility (AC+AD→⊥) is a **T→T**
 phenomenon and never returns through the operational floor — it would require co-asserting two
 distinct formal contexts in a single deduction, which the apparatus does not license.
-(Operational floor ≈ ZF+DC; AC and AD sit above it as distinct contexts.) CH is a
+(AC and AD sit above the operational floor as distinct contexts. **2026-12-22 correction:** this line said "operational
+floor ≈ ZF+DC"; that was too strong. The floor has no excluded middle; `operational_dependent_choice` is recursion along a
+GIVEN rule, not the textbook DC; replacement is proved for a rule, for a bare functional relation only with choice; and the
+power set at its own level is a gift of Lean's impredicative `Prop` — `VR/SetsOp/PowerLimits.lean`.) CH is a
 formal-register claim about the formal-register description ℘(ℕ); it returns operationally only
 via explicit construction of a correlate.
 

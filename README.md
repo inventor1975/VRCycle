@@ -23,7 +23,7 @@ Since 2026-09-12 the package builds **two Lake libraries**:
 
 | library | what it is | axiom profile |
 |---|---|---|
-| **`VR`** (directory `VR/`, root `VR.lean`) | VR proper: `VR/Arithmetic.lean` (the formal system), the witnessed numbers ℤ→ℚ→ℝ on their own pairs (`Numbers/*Op`), the ZTL and operational set universes (`ZTL/`, `SetsOp/`), the forms (`Forms/`), the topology tower (`Topology/` up to Tychonoff), the Brouwer continuum (`Continuum/`), the apparatus (`Apparatus/`), the instruments (`Meta/`) | **`[]` for every declaration** — enforced at build time by `VR/Guard.lean` (`#assert_axiom_free_library VR`); `lake build VR` fails otherwise. 2026-12-22: 5554 constants checked (private, auxiliary and meta ones included); 73 tool-code constants exempt (the tactic/elaborator metaprograms of `Meta/` and the `⌜·⌝` macro), named in the guard's output. |
+| **`VR`** (directory `VR/`, root `VR.lean`) | VR proper: `VR/Arithmetic.lean` (the formal system), the witnessed numbers ℤ→ℚ→ℝ on their own pairs (`Numbers/*Op`), the ZTL and operational set universes (`ZTL/`, `SetsOp/`), the forms (`Forms/`), the topology tower (`Topology/` up to Tychonoff), the Brouwer continuum (`Continuum/`), the apparatus (`Apparatus/`), the instruments (`Meta/`) | **`[]` for every declaration** — enforced at build time by `VR/Guard.lean` (`#assert_axiom_free_library VR`); `lake build VR` fails otherwise. 2026-12-22: 6079 constants checked (private, auxiliary and meta ones included); 73 tool-code constants exempt (the tactic/elaborator metaprograms of `Meta/` and the `⌜·⌝` macro), named in the guard's output. |
 | **`VRClassical`** | the classical register and the bridges: the old ℤ/ℚ/ℝ/ℂ over Mathlib and their isomorphisms, ZFC/ZFA (`Sets/`, `SetsZFA/`), Brouwer's fixed point over Mathlib's ℝ, the Hilbert/Hahn–Banach audit, algebra instances, transit examples, the quotient bridges of the continuum (`Qop`, `GaussQ`, `Real`) and of the apparatus, the Mathlib Frame bridge of the topology, the ZFC reading of the forms, apparatus instances over ℝ/`PSet` | the standard Lean/Mathlib axioms, declared per object |
 
 `VRClassical` depends on `VR`; nothing in `VR` depends on it. **`VR` imports nothing but Lean itself** (no Mathlib: since 2026-09-13 the few borrowed pieces — `Set`, `Nat.find`, `∃!` — are supplied by `VR/Prelude/`, on `[]`). The package (repository) keeps its name `VRCycle`; the per-module
@@ -81,7 +81,7 @@ cd VRCycle
 lake build
 ```
 
-First build downloads the mathlib4 cache (~1 GB; needed by `VRClassical` only — `lake build VR` builds the core without touching Mathlib). Expected output: `Build completed successfully (8464 jobs).` The core's axiom guard prints `axiom guard VR: 5554 constants checked, all on [] (…); 73 exempt as tool code …`, followed by the names of the exempt tool definitions.
+First build downloads the mathlib4 cache (~1 GB; needed by `VRClassical` only — `lake build VR` builds the core without touching Mathlib). Expected output: `Build completed successfully (8472 jobs).` The core's axiom guard prints `axiom guard VR: 6079 constants checked, all on [] (…); 73 exempt as tool code …`, followed by the names of the exempt tool definitions.
 
 ### Tutorial examples (Lean developers)
 
@@ -1035,7 +1035,7 @@ Developed using **Claude Opus 4.8** in both architectural and implementation rol
 **`VR` — every constant on `[]`, enforced at build time.** `VR/Guard.lean` runs `#assert_axiom_free_library VR tools [VR.Meta.CSRNorm, VR.Meta.DependsOn]`, and `lake build VR` fails if any constant of any `VR.*` module carries any axiom at all: `propext`, `Quot.sound`, `Classical.choice`, `sorryAx`, a declared `axiom`, or the one `native_decide` adds. Every constant is checked: structural, private, compiler-generated, auto-generated (`injEq`) and meta ones included. The only exemption is tool code that carries axioms: the non-theorem constants of the two instrument modules (tactic metaprograms and elaborators, e.g. `VR.CSR.reify`, `ringCore`, `evalCrLinarith`, `DependsOn.transitiveDeps`) and syntax-extension definitions (the `⌜·⌝` macro). They carry the `Lean` meta library's axioms and put none into the proof terms they build. The guard prints:
 
 ```
-axiom guard VR: 5554 constants checked, all on [] (1380 internal/private/auxiliary, 86 meta);
+axiom guard VR: 6079 constants checked, all on [] (1527 internal/private/auxiliary, 86 meta);
 73 exempt as tool code (carry axioms; modules VR.Meta.CSRNorm, VR.Meta.DependsOn; not user-facing
 theorems), belonging to 26 tool definitions: DependsOn.toolOwner, DependsOn.transitiveDeps, …,
 VR.CSR.reify, VR.CSR.reifyM, VR.CSR.ringCore, …; plus 1 notation/tactic implementation(s)
@@ -1414,7 +1414,7 @@ lake build
 
 The first build downloads mathlib cache (~1 GB). Subsequent builds are fast.
 
-**Expected output:** `Build completed successfully (8464 jobs).` Zero sorry (2026-09-13 layout).
+**Expected output:** `Build completed successfully (8472 jobs).` Zero sorry (2026-09-13 layout).
 
 ## Toolchain
 
