@@ -26,3 +26,4 @@ import VR.Continuum.Hypothesis
 import VR.Continuum.ByRule
 import VR.Continuum.CarvedPrice
 import VR.Continuum.WrittenPrice
+import VR.Continuum.FinitePlan

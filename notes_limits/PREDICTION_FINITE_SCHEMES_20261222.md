@@ -24,3 +24,17 @@ nobody. But to say WHERE in the list a given branch stands is to say whether the
   14:33 "no debt in the strict sense" OPEN, not EARNED.
 - F7. Literature (searched after the proof): countable-or-continuum for omega-regular languages with a decision procedure is known
   [0.95]; a price of LPO for the strict listing of them stated somewhere [0.4].
+
+## Measured (2026-12-22, 14:47)
+
+- F1 as predicted: `big_roomy`, and exactly: `big_iff_roomy`. F2 as predicted: `misses_nobody`, `small_not_roomy`. Empty axiom list.
+- F3, F4 as predicted: `small_listed`, `two_listed_gives_lpo`, `plan_price : PlanCH <-> LPO`. F5 as predicted: `two_in_between`.
+- `lake build VR VRClassical` exit 0; the guard: 7212 constants, all on the empty list. Agda twin `VR/Continuum/FinitePlan.agda`: guard
+  green, red with a planted mistake.
+- F6 as predicted: ZTL `dilemmas/finite_plan.py`, 0 misses. The promise of 14:33 is OPEN, on the lamp row.
+- F7, first half: known. Kuske and Lohrey 2006; Kaiser, Rubin, Barany (arXiv 0802.2866): a definable set is countable or of the size of
+  the continuum; an omega-regular set is countable iff it is a finite union of U_j (w_j)^omega (their Corollary 2.6). That it is
+  decidable which case holds follows from their effective elimination; as a separate sentence it was not found in the text read.
+- F7, second half: the core is known, the whole was not found. nLab (extended natural number, read): every extended
+  natural is finite or infinite iff LPO; our two-room part is the extended naturals written in digits. The price LPO for all finite plans: not found. Area searched: five web searches, the two
+  papers named here and Diener's survey (arXiv 1804.05495, read in part).
