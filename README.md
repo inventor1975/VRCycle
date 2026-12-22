@@ -1035,7 +1035,7 @@ Developed using **Claude Opus 4.8** in both architectural and implementation rol
 **`VR` — every constant on `[]`, enforced at build time.** `VR/Guard.lean` runs `#assert_axiom_free_library VR tools [VR.Meta.CSRNorm, VR.Meta.DependsOn]`, and `lake build VR` fails if any constant of any `VR.*` module carries any axiom at all: `propext`, `Quot.sound`, `Classical.choice`, `sorryAx`, a declared `axiom`, or the one `native_decide` adds. Every constant is checked: structural, private, compiler-generated, auto-generated (`injEq`) and meta ones included. The only exemption is tool code that carries axioms: the non-theorem constants of the two instrument modules (tactic metaprograms and elaborators, e.g. `VR.CSR.reify`, `ringCore`, `evalCrLinarith`, `DependsOn.transitiveDeps`) and syntax-extension definitions (the `⌜·⌝` macro). They carry the `Lean` meta library's axioms and put none into the proof terms they build. The guard prints:
 
 ```
-axiom guard VR: 6079 constants checked, all on [] (1527 internal/private/auxiliary, 86 meta);
+axiom guard VR: 7212 constants checked, all on [] (2026 internal/private/auxiliary, 86 meta);
 73 exempt as tool code (carry axioms; modules VR.Meta.CSRNorm, VR.Meta.DependsOn; not user-facing
 theorems), belonging to 26 tool definitions: DependsOn.toolOwner, DependsOn.transitiveDeps, …,
 VR.CSR.reify, VR.CSR.reifyM, VR.CSR.ringCore, …; plus 1 notation/tactic implementation(s)

@@ -1,5 +1,23 @@
 # Changelog
 
+## The price of the continuum hypothesis, by how the part is given; the hydra — 2026-12-22
+
+A part of the branches is LISTED, or it has ROOM for all the branches by an act. What it costs to say which:
+
+* Built by finitely many acts (`Continuum/ByRule`): nothing. Built with infinitely many parts together: LPO (it gives
+  LPO, `built_gives_lpo`; an act that answers LPO's questions gives it back, `built_from_oracle`).
+* Written by a maze with a FINITE PLAN (`Continuum/FinitePlan`): a finite test on the plan tells which case it is; the room, and a
+  list that misses nobody, cost nothing; the PLACE of each member in the list costs exactly LPO (`plan_price`), and two rooms are
+  enough for that.
+* Carved out by a rule (`Continuum/CarvedPrice`), or written by any maze (`Continuum/WrittenPrice`): the maze question
+  (does a maze with infinitely many doors at each turn have an endless way?), in the same two halves: the dichotomy decides every maze,
+  and an act that answers every maze gives the dichotomy.
+* `SetsOp/Hydra`: every battle with the hydra of Kirby and Paris ends, by descent through tree-ordinals.
+* That countable-or-continuum holds for these parts is classical (Cantor, Bendixson, Alexandrov, Hausdorff, Suslin; for finite plans
+  Kuske and Lohrey 2006). Ours is the empty axiom list and the prices; whether the prices were stated before is not settled.
+* Predictions, results and sources: `notes_limits/`.
+* Guard: 7212 constants on `[]`.
+
 ## What is earned and what is credit: ordinals, sizes, Vitali, CH, boxes — 2026-12-22
 
 * `SetsOp/Ordinal`, `SetsOp/OrdinalSet`: ordinals as acts, their order and induction; all of them form one set of VR that no
