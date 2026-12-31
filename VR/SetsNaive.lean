@@ -21,18 +21,18 @@
 --                 register, which grounds cells and does not judge claims;
 --   N8 Judge    — the verdict register (curator's correction 05.11): ZTL dispositions over
 --                 completions.  "x ⊆ x for all x" and "A is empty" (by its definition) are NOT
---                 earned but EARNED IF STABLE; "A is empty" by the atom D∈A is OPEN — the
+--                 earned but UNEARNED, CLASSICALLY TRUE; "A is empty" by the atom D∈A is OPEN — the
 --                 disposition depends on where the judge cuts comprehension.  A completion of an
 --                 infinite universe needs excluded middle: an explicit hypothesis, never an axiom;
 --   N9 Identity — identity by extension, a ≐ b := ∀z (z∈a ↔ z∈b): an EARNED identity is
 --                 substitutive in every closed formula (`earned_eq_subst`, a meta theorem;
 --                 Gilmore's object-language sentence is not claimed); D ≐ D is quarantined
---                 lazily, EARNED IF STABLE, greedy value xnor(Z,Z) = F; E ≐ D is OPEN — the
+--                 lazily, UNEARNED, CLASSICALLY TRUE, greedy value xnor(Z,Z) = F; E ≐ D is OPEN — the
 --                 identity verdict keeps the mark the two-valued carrier forgot;
 --   N10 Numerals — STRENGTH, negative and sharp: an earned identity forces both sides to be
 --                 trivial (the ∀ inside ≐ meets D), so a nontrivial set fails even X ≐ X; the
 --                 von Neumann 1 is fine, but 1 ∈ 2 is quarantined (`vn_two_breaks`) — the lazy
---                 register does not reach 2 (the classical one does: EARNED IF STABLE).  SetsOp
+--                 register does not reach 2 (the classical one does: UNEARNED, CLASSICALLY TRUE).  SetsOp
 --                 has ℕ and ω natively with total identity: arithmetic lives in the CARRIER;
 --   N11 Named   — the BRIDGE: naive comprehension over NAMES of carrier sets, with an identity
 --                 atom valued by the carrier (no circle).  On names the language reflects SetsOp
@@ -51,7 +51,7 @@
 --                 naive comprehension (`no_transparent`, Curry sets C₁, C₂).  Path 1 must leave
 --                 three-valued truth-functionality (and FLØ 2017 Thm 10.1 closes ZTL's own →);
 --   N15 OmegaN  — ω à la Dedekind, measured: operationally NO earned member (not even 0);
---                 classically every numeral sᵏ0 ∈ ω (EARNED IF STABLE), but whether the dirty D is in
+--                 classically every numeral sᵏ0 ∈ ω (UNEARNED, CLASSICALLY TRUE), but whether the dirty D is in
 --                 ω is OPEN — the classical register does not exclude junk.  No standard ω;
 --   N16 Realise — the bridge completed: a naive term REALISES a carrier set when its verdicts at
 --                 every carrier probe are the carrier's.  Unique up to bisimulation; the naive

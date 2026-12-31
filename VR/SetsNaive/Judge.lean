@@ -3,8 +3,8 @@
 -- correction, 2026-11-05 01:30: "no verdict" is the lazy register; a verdict on a CLAIM is the
 -- judge's, by ZTL's dispositions).
 --
--- ZTL's judge (ZTL/ztljudge.py, 2026-10-29 rule): EARNED = T in the lazy register; EARNED IF
--- STABLE = T in every completion of the dirty atoms (each atom one value at all its
+-- ZTL's judge (ZTL/ztljudge.py, 2026-10-29 rule): EARNED = T in the lazy register; UNEARNED, CLASSICALLY
+-- TRUE = T in every completion of the dirty atoms (each atom one value at all its
 -- occurrences); OPEN = the completions disagree.  Here a COMPLETION is a DECIDED two-valued
 -- membership oracle that agrees with every grounded cell; a claim is read under it by `Rd` (the
 -- same strong-Kleene clauses as `Val`, but every atom answered by the oracle).
@@ -21,9 +21,9 @@
 --   * `earned_stable` / `refuted_stable` — EARNED ⇒ T in every completion, REFUTED ⇒ F in every
 --     completion (the two registers agree where both speak);
 --   * `subset_refl` — "every set is a subset of itself" is NOT earned (the dirty probe D) but
---     EARNED IF STABLE;
+--     UNEARNED, CLASSICALLY TRUE;
 --   * "A is empty", two spellings of ONE claim:
---       – by its DEFINITION `∀z ¬(z∈Empt ∧ ¬z∈Empt)` — not earned, EARNED IF STABLE;
+--       – by its DEFINITION `∀z ¬(z∈Empt ∧ ¬z∈Empt)` — UNEARNED, CLASSICALLY TRUE;
 --       – by the ATOM `∀z ¬(z∈A)` — OPEN (`A_empty_atom_open`, under `lem`): a completion may set
 --         the dirty cell D∈A either way, since completions are free at dirty cells.
 --     So the disposition depends on WHERE THE JUDGE CUTS the unfolding of comprehension: the
@@ -65,7 +65,7 @@ structure Completion where
   agreeT : ∀ {a b}, Val true (.mem a b) → o a b
   agreeF : ∀ {a b}, Val false (.mem a b) → ¬ o a b
 
-/-- T in every completion (the "if stable" reading). -/
+/-- T in every completion (the "classically true" reading). -/
 def StableT (φ : Fm) : Prop := ∀ M : Completion, Rd M.o true φ
 /-- F in every completion. -/
 def StableF (φ : Fm) : Prop := ∀ M : Completion, Rd M.o false φ
@@ -89,9 +89,9 @@ theorem val_rd (M : Completion) : ∀ {b φ}, Val b φ → Rd M.o b φ := by
   | allT _ ih => exact .allT ih
   | allF c hc _ ih => exact .allF c hc ih
 
-/-- EARNED ⇒ EARNED IF STABLE. -/
+/-- EARNED ⇒ CLASSICALLY TRUE. -/
 theorem earned_stable {φ : Fm} (h : Val true φ) : StableT φ := fun M => val_rd M h
-/-- REFUTED ⇒ REFUTED IF STABLE. -/
+/-- REFUTED ⇒ CLASSICALLY FALSE. -/
 theorem refuted_stable {φ : Fm} (h : Val false φ) : StableF φ := fun M => val_rd M h
 
 /-- Material implication, defined: `p → q := ¬(p ∧ ¬q)`. -/
@@ -135,7 +135,7 @@ theorem subsetRefl_outer (x : Tm) (hx : Cl x) :
     (Fm.all (Fm.imp (.mem x0 (.var 1)) (.mem x0 (.var 1)))).inst x
       = .all (Fm.imp (.mem x0 x) (.mem x0 x)) := rfl
 
-/-- …but EARNED IF STABLE: under every completion each instance is `p → p`. -/
+/-- …but UNEARNED, CLASSICALLY TRUE: under every completion each instance is `p → p`. -/
 theorem subsetRefl_stable : StableT subsetRefl := by
   intro M
   apply Rd.allT
@@ -171,7 +171,7 @@ theorem A_empty_def_not_earned : ¬ Val true A_empty_def := by
       | andFl h3 => exact Empt_dirty_at_D false h3
       | andFr h3 => cases h3 with | negF h4 => exact Empt_dirty_at_D true h4
 
-/-- …but EARNED IF STABLE: every instance is `¬(p ∧ ¬p)`. -/
+/-- …but UNEARNED, CLASSICALLY TRUE: every instance is `¬(p ∧ ¬p)`. -/
 theorem A_empty_def_stable : StableT A_empty_def := by
   intro M
   apply Rd.allT

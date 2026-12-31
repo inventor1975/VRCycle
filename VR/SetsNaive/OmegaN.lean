@@ -8,7 +8,7 @@
 --   * `omega_no_earned_member` — in the OPERATIONAL (lazy) register ω has NO earned member at all,
 --     not even 0: the instance y := D (the dirty probe) withholds every T;
 --   * `num_in_omega_stable` — in the CLASSICAL register (every completion, given excluded middle as
---     a hypothesis) every numeral `sᵏ 0` is in ω by its definition — EARNED IF STABLE, for all k;
+--     a hypothesis) every numeral `sᵏ 0` is in ω by its definition — UNEARNED, CLASSICALLY TRUE, for all k;
 --   * `D_in_omega_open` — but the junk is NOT excluded: whether the dirty set D is in ω is OPEN —
 --     one completion puts it in, another keeps it out.  Completions cannot respect comprehension
 --     (N8 `no_comprehension_completion`), so the classical register does not pin ω's extension:
@@ -120,7 +120,7 @@ theorem stable_succ (M : Completion) {c n : Tm} (hc : Cl c) (hn : Cl n)
             rw [inner_inst hc n]
             exact .negF (.andT (.memT hm) (.negT (.memF hs)))
 
-/-- **Every numeral is in ω, EARNED IF STABLE** (by ω's definition). -/
+/-- **Every numeral is in ω, UNEARNED, CLASSICALLY TRUE** (by ω's definition). -/
 theorem num_in_omega_stable (k : Nat) : StableT (.all (Fm.imp IndY (.mem (num k) (.var 0)))) := by
   intro M
   apply Rd.allT

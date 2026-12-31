@@ -17,7 +17,7 @@
 --     is the ZTL form: identity is substitutive where it is earned (cf. ZTL `ZEqGeneric`);
 --   * the registers on identity:
 --       – `E ≐ E'` (two clean empties) — EARNED;
---       – `D ≐ D` (the dirty set with itself) — quarantined in the lazy register, EARNED IF STABLE
+--       – `D ≐ D` (the dirty set with itself) — quarantined in the lazy register, UNEARNED, CLASSICALLY TRUE
 --         under every completion; the greedy kernel value is xnor(Z,Z) = F — "not earned";
 --       – `E ≐ D` (clean ∅ vs the dirty set) — quarantined lazily, OPEN under completions (`lem`):
 --         the identity verdict KEEPS the mark the two-valued carrier forgot (`carrier_forgets_mark`
@@ -263,7 +263,7 @@ theorem D_eq_D_quarantine (v : Bool) : ¬ Val v (Eqv D D) := by
       | andFl h => cases h with | negF h => cases h with | andT h _ => exact D_no_value c true h
       | andFr h => cases h with | negF h => cases h with | andT h _ => exact D_no_value c true h
 
-/-- …EARNED IF STABLE: under every completion each instance is `p ↔ p`. -/
+/-- …UNEARNED, CLASSICALLY TRUE: under every completion each instance is `p ↔ p`. -/
 theorem D_eq_D_stable : StableT (Eqv D D) := by
   intro M
   apply Rd.allT

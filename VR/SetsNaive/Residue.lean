@@ -11,7 +11,7 @@
 --     counterexample and not every instance is earned: the Z is the RESIDUE, not a third test;
 --   * `RelT` — the residue verdict: "no decided counterexample", with the residue NAMED.  It is a
 --     verdict read off the finished fixed point — never fed back into membership (feeding it back
---     is N12's revocation) — and it needs no excluded middle (unlike EARNED IF STABLE);
+--     is N12's revocation) — and it needs no excluded middle (unlike UNEARNED, CLASSICALLY TRUE);
 --   * "A is empty" by the atom (`A_empty_atom`, OPEN under completions, N8): RelT holds, the residue
 --     is non-empty (it contains D) — the operational verdict is "true outside the residue {D, …}".
 -- The residue is in general infinite: what can be reported is WHICH probes it holds (a predicate),

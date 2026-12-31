@@ -12,7 +12,7 @@
 --     EARNED, V ∉ 1 is EARNED — but `1 ∈ 2` is QUARANTINED (`vn_two_breaks`): 1 is nontrivial, so
 --     `1 ≐ 1` is never earned.  The lazy register of naive comprehension does not reach 2.
 --   * `one_in_two_stable` — under every completion, by its DEFINITION (`1 ≐ 0 ∨ 1 ≐ 1`), it is
---     EARNED IF STABLE: the classical register reaches it, the operational one does not.
+--     UNEARNED, CLASSICALLY TRUE: the classical register reaches it, the operational one does not.
 -- Contrast: SetsOp builds the naturals and ω natively and their identity atoms are TOTAL
 -- (VR/ZTL/Atoms `vnVerdict_ne_Z`).  So the arithmetic strength lives in the CARRIER; the naive
 -- layer is the language and the paradox passport.  This is the measured reason to keep both.
@@ -163,7 +163,7 @@ theorem vn_two_breaks : Val true (.mem zero two) ∧ ∀ v, ¬ Val v (.mem one t
       cases h with
       | negF h => cases h with | andT _ h2 => cases h2 with | negT h2 => exact one_eq_one_quarantine false h2
 
-/-- …but by its definition `1 ≐ 0 ∨ 1 ≐ 1`, it is EARNED IF STABLE: the classical register
+/-- …but by its definition `1 ≐ 0 ∨ 1 ≐ 1`, it is UNEARNED, CLASSICALLY TRUE: the classical register
 reaches 2, the operational one does not. -/
 theorem one_in_two_stable : StableT (Fm.or (Eqv one zero) (Eqv one one)) := by
   intro M
