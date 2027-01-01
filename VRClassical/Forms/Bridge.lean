@@ -41,7 +41,7 @@ realisable — `AFA_Refuted` (VR-Sets Stage 10). -/
 theorem bridge_AFA : ¬isRealisableZFC ⌜"AFA_Statement"⌝ := AFA_Refuted
 
 /-- Open conditional bridge (§IX.1, Question 1): realisability of ⌜Conjecture_IV_1_Statement⌝
-in the ZFC register is Conjecture IV.1 itself (open). -/
+in the ZFC register is Conjecture IV.1 itself, false as formalised (`VR.Sets.not_Conjecture_IV_1_Statement`). -/
 theorem bridge_Conjecture_IV_1 :
     isRealisableZFC ⌜"Conjecture_IV_1_Statement"⌝ ↔ Conjecture_IV_1_Statement := ⟨id, id⟩
 

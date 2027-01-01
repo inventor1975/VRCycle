@@ -5,4 +5,5 @@ import VRClassical.Sets.Foundation
 import VRClassical.Sets.ZF
 import VRClassical.Sets.Modes
 import VRClassical.Sets.Conjectures
+import VRClassical.Sets.ConjecturesAsStated
 import VRClassical.Sets.VRNumbers

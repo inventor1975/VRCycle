@@ -182,7 +182,7 @@ a RECOGNITION that the apparatus framework already covers VR-Forms through Mode 
 - `translate_pi t` is the SPECIFIC layer (naming `osetEmpty`, `omega_OSet`, `osetPair`)
 - `isRealisable t` is the EXISTENTIAL layer (`∃ s, P(s)` without naming the witness)
 - `vr_forms_transit_isModeBOp` connects them: specific → existential via Mode B
-- The converse fails: Mode B is NOT symmetric (existential does not recover specific).
+- On this closed list the converse holds too (`realisable_iff_translate`); in general Mode B is not symmetric.
 
 ## Axiom profile: []
 Inherited from `translate_implies_realisable` (Transit.lean, on `[]`). -/

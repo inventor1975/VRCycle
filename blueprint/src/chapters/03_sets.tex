@@ -344,7 +344,8 @@ $M$ with an injection $M \hookrightarrow \mathrm{OSet}$ such that all
 nine ZFC axioms hold relative to $(M, \texttt{embed})$.
 Formalises the open question of §\,IX.1: is the ZFC-mode of VR-Sets
 mutually interpretable with a countable model of classical ZFC?
-Status: \notready (open question, no proof attempted).
+Status: false as formalised, since replacement ranges over every Lean function
+(\texttt{not\_Conjecture\_IV\_1\_Statement}); the question with definable replacement is not formalised.
 \axiomprofile{[propext, Quot.sound]} (references \texttt{OSet} = \texttt{ZFSet}).
 \end{definition}
 
@@ -356,12 +357,13 @@ Status: \notready (open question, no proof attempted).
 $\texttt{Conjecture\_IV\_2\_Statement}$: there exists a type $U$ with a
 membership relation $\mathrm{mem}$ admitting a self-membered element,
 satisfying extensionality, and satisfying classical AFA.
-Status: \notready (open question, no proof attempted).
+Status: false as formalised, since $U$ is asked to decorate graphs of its own size
+(\texttt{not\_Conjecture\_IV\_2\_Statement}).
 
 \begin{remark}[Forward reference to Chapter~\ref{chap:setszfa}]
 \label{rem:Conjecture_IV_2_closed}
 \leanok
-Conjecture~IV.2 will be answered constructively in
+Conjecture~IV.2 with the sizes put right (\texttt{conjecture\_IV\_2\_sized}: $U$ one universe above the graphs) is proved in
 Chapter~\ref{chap:setszfa} (VR-Sets-ZFA): the type \texttt{OSetZFA}
 (coinductive \texttt{CoPSet} quotiented by cobisimulation) satisfies
 AFA as a theorem, providing the required type $U$.
@@ -687,7 +689,7 @@ produces a structurally richer three-tier outcome: (1)~16 proved
 theorems (including \texttt{Theorem\_IV\_1\_ZFCAxioms},
 \texttt{Theorem\_V\_2}); (2)~2 refuted claims
 (\texttt{AFA\_Refuted}, \texttt{quineAtom\_impossible}), both axiom-free;
-(3)~2 open formulations
+(3)~2 formulations taken to be open until 2027-01-01, both false as written
 (\texttt{Conjecture\_IV\_1\_Statement},
 \texttt{Conjecture\_IV\_2\_Statement}).  The refuted claims are
 \emph{structural boundary theorems}, not logical inconsistencies.

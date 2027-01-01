@@ -113,6 +113,20 @@ def IsComputableReal (x : ℝ) : Prop :=
   ∃ (alg : ℕ → ℚ) (mod : ℕ → ℕ),
     ∀ n : ℕ, ∀ k : ℕ, mod n ≤ k → |(alg k : ℝ) - x| ≤ 1 / 2^n
 
+/-- **The predicate holds of every real number.**  `alg` and `mod` are any Lean functions, and classically every real has
+rational approximations.  So `IsComputableReal` does not single out the computable reals; that reading stays outside
+Lean, and a conclusion `IsComputableReal _` in this library carries no information beyond the witnesses in its proof.
+(Found 2027-01-01 by an adversarial review.) -/
+theorem isComputableReal_of_any (x : ℝ) : IsComputableReal x := by
+  have h : ∀ k : ℕ, ∃ q : ℚ, |(q : ℝ) - x| ≤ 1 / 2 ^ k := by
+    intro k
+    have hp : (0 : ℝ) < 1 / 2 ^ k := by positivity
+    obtain ⟨q, h1, h2⟩ := exists_rat_btwn (show x - 1 / 2 ^ k < x by linarith)
+    exact ⟨q, by rw [abs_le]; constructor <;> linarith⟩
+  choose alg halg using h
+  refine ⟨alg, id, fun n k hk => (halg k).trans ?_⟩
+  exact one_div_le_one_div_of_le (by positivity) (pow_le_pow_right₀ (by norm_num) hk)
+
 -- ============================================================
 -- §II. Computability predicate for sequences
 -- ============================================================

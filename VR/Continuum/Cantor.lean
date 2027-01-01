@@ -53,7 +53,7 @@ theorem operational_cantor :
 --
 -- A subset of Nat is its characteristic function `Nat → Bool` (= a `Branch`); the space of all
 -- such functions IS ℘(Nat).  "Operational / describable family of subsets" = an ENUMERABLE
--- family `e : Nat → (Nat → Bool)`.  The diagonal escapes every such family; the full ℘(Nat) is
+-- family `e : Nat → (Nat → Bool)`.  The diagonal escapes every such family; the decidable part `Nat → Bool` of ℘(Nat) is
 -- non-enumerable.  Hence the uncountability of ℘(Nat) rests on the non-describable diagonal
 -- subset — it lives in the COMPLETED totality, not in the operational (enumerable) layer.
 -- No model of computability is fixed: the honest content is "no countable description-family

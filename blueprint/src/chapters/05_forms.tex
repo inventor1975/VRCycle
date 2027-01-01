@@ -211,9 +211,9 @@ $\forall t : \texttt{FormalTerm},\;
 Proved class by class on \texttt{Named}
 (\texttt{translateN\_implies\_realisableN}): in each realisable class the
 specific predicate names the witness, and existential introduction closes
-the goal; the catch-all is vacuous.  The \emph{converse does not hold}:
-from $\exists\, s,\; \ldots$ one cannot recover the specific named object
-without Skolemisation --- the T$\to$O asymmetry (TR-R1).  The transit
+the goal; the catch-all is vacuous.  On this closed list the
+converse holds as well (\texttt{realisable\_iff\_translate}); that an existential in general
+yields no witness is a remark about extraction, not a theorem here (TR-R1).  The transit
 pattern operates exclusively in the forward direction.  \axiomprofile{[]}.
 \end{theorem}
 
@@ -245,7 +245,7 @@ substitution composition arises).  A concrete VR instance (\texttt{VRExample}: $
 $\in$, $t$, the formal term $\ulcorner\emptyset\urcorner \mapsto \forall x\,\lnot(x\in\emptyset)$)
 discharges the hypothesis end-to-end (\texttt{conservativity\_empty\_concrete}).
 
-\textbf{Comprehension storey (full fidelity to the preprint's $\pi$, 2026-06).}  The FOL floor
+\textbf{Comprehension storey (following the preprint's $\pi$, 2026-06).}  The FOL floor
 models formal atoms as $0$-ary; the preprint's $\pi$ (\S\,III.2, rule for $\ulcorner x\in\tau\urcorner$
 with $\tau=\{y:\psi(y)\}$) is the genuine comprehension translation $\pi(\ulcorner x\in\tau\urcorner)=\psi(x)$,
 which substitutes the argument.  This is machine-checked in
@@ -488,9 +488,8 @@ module is on \texttt{[]}.
 \texttt{isRealisable} (existential: $\exists$ witness) and
 \texttt{translate\_pi} (specific: named concrete object) form two
 complementary layers connected by \texttt{translate\_implies\_realisable}
-via existential introduction.  The converse (specific $\Leftarrow$
-existential) is not provable: Skolemisation is unavailable from the
-existential in the shallow embedding.  The transit pattern of §\,IV.2
+via existential introduction.  The converse is provable too on
+this closed list (\texttt{realisable\_iff\_translate}), the four witnesses being in hand.  The transit pattern of §\,IV.2
 operates exclusively in the forward direction --- the same asymmetry that
 governs the apparatus (Chapter~\ref{chap:apparatus}, T$\to$O has no
 mechanism).

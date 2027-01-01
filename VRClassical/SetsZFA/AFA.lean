@@ -278,8 +278,8 @@ Uniqueness: `CoPSet.bisim_imp_Equiv` (extensional coinduction).
 
 **Contrast with VR-Sets**: In `VRCycle.Sets`, `quineAtom_impossible` and
 `AFA_Refuted` hold because PSet is inductive (well-founded). OSetZFA
-resolves `Conjecture_IV_2_Statement` (VRCycle.Sets.Conjectures): it is
-the type U with AFA-membership satisfying Aczel's anti-foundation axiom. -/
+settles Conjecture IV.2 with the sizes put right (`conjecture_IV_2_sized`, `ConjectureSized.lean`): a universe in `Type 1`
+for graphs in `Type`. `Conjecture_IV_2_Statement` as written asks for both in `Type` and is false. -/
 theorem AFA_in_OSetZFA (E : V → V → Prop) :
     ∃! f : V → OSetZFA.{u}, isDecoration E f :=
   ⟨graphDecoration E,

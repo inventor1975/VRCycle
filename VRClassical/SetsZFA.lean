@@ -20,5 +20,6 @@ import VRClassical.SetsZFA.Membership
 import VRClassical.SetsZFA.AFA
 import VRClassical.SetsZFA.Embedding
 import VRClassical.SetsZFA.Examples
+import VRClassical.SetsZFA.ConjectureSized
 import VRClassical.SetsZFA.API
 import VRClassical.SetsZFA.ZFAxioms

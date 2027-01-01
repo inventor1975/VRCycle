@@ -1,5 +1,23 @@
 # Changelog
 
+## What an adversarial review found: two false conjectures, and sentences that said more than their theorems — 2027-01-01
+
+Five readers were set against ZTL, VR, QZ and their Lean and Agda. The core held: 7212 constants on `[]`, the limits of 2026-12-22 as
+described. What did not hold is older, and every point was checked again in Lean before it was changed.
+
+* **Both "open conjectures" of VR-Sets are false as formalised** (`VRClassical/Sets/ConjecturesAsStated.lean`). IV.1 asked for replacement by every Lean
+  function, which no countable model has. IV.2 asked a universe to decorate graphs of its own size: Russell's graph, no axioms needed.
+  The README also called IV.2 answered by `OSetZFA`; with the universe one step above the graphs that is a theorem
+  (`conjecture_IV_2_sized`), and now it is stated so. The questions of the preprint are not refuted; IV.1's is not formalised.
+* **`IsComputableReal` holds of every real** (`isComputableReal_of_any`): its witnesses are any Lean functions. So the computability
+  conclusions of the Hahn–Banach audit carry no information in Lean. The theorem is now printed in the README as it is in the source.
+* **"Machine-checked impossible" was the opposite of what holds**: the converse of `translate_implies_realisable` is provable on the closed list
+  (`realisable_iff_translate`, `[]`).
+* Scoped in the README, `VR-LOGIC.md` and the blueprint: the closed list of `isRealisable` (a label for what it does not name), conservativity (its hypothesis, and how
+  small the concrete instance is), ℘(ℕ) against `ℕ → Bool`, Tychonoff (two spaces), dependent choice (recursion along a given rule), PA (an
+  isomorphism of two Lean types, not of two sets of theorems), ℚ (nobody proved that the isomorphism is impossible).
+* Guard: 7214 constants on `[]`.
+
 ## The price of the continuum hypothesis, by how the part is given; the hydra — 2026-12-22
 
 A part of the branches is LISTED, or it has ROOM for all the branches by an act. What it costs to say which:

@@ -6,11 +6,11 @@
 --           formalised as Lean Prop, no proofs.
 -- Source: Part IV §IV.5–§IV.6, Part IX §IX.1 Questions 1–2.
 --
--- ARCHITECTURAL STATUS (CLAUDE.md Decision 3): Formulations only.
--- These are open questions (§IX.1). Lean records the statement; it cannot
--- resolve either conjecture. No sorry, no admit, no proof attempt.
--- Both are `def : Prop` — a third Lean status distinct from `theorem`
--- and `axiom`. Expected `#print axioms`: [] empty for both.
+-- STATUS, corrected 2027-01-01: AS FORMALISED BOTH ARE FALSE (`ConjecturesAsStated.lean`).
+-- The statements below ask for more than the preprint's questions do: IV.1 for replacement by every Lean function, IV.2
+-- for a universe that decorates graphs of its own size.  The questions of the preprint are not refuted by this; that of IV.1
+-- is not formalised here, and IV.2 with the sizes put right is a theorem (`SetsZFA/ConjectureSized.lean`).  The notes below are
+-- as they were written, when the two were taken to be open.
 
 import VRClassical.Sets.Modes
 
@@ -29,7 +29,7 @@ a classical (non-operational) countable model of ZFC? Specifically: does
 there exist a countable set M, closed under all ZFC operations, such that
 the ZFC axioms hold when quantified over M?»
 
-## Status: OPEN
+## Status: AS FORMALISED, FALSE (`not_Conjecture_IV_1_Statement`); the preprint's question is not formalised
 This is an open question of the author (§IX.1 Question 1). Lean records
 the statement faithfully but cannot resolve it. Neither a proof nor a
 disproof is provided or attempted here.
@@ -120,7 +120,7 @@ def Conjecture_IV_1_Statement : Prop :=
                 ∃ sn : M, embed sn ∈ embed ω_M ∧
                     ∀ x : M, embed x ∈ embed sn ↔
                         (embed x ∈ embed n ∨ x = n)) ∧
-        -- (8) Replacement: for any M-definable function F : M → M and any
+        -- (8) Replacement: for ANY Lean function F : M → M (not only definable: this is what makes it false) and any
         --     a : M, the image F '' {members of a} is represented in M
         (∀ (F : M → M) (a : M), ∃ b : M,
             ∀ x : M, embed x ∈ embed b ↔ ∃ y : M, embed y ∈ embed a ∧ F y = x) ∧
@@ -143,7 +143,7 @@ Axiom (AFA)? Specifically: does there exist a type U with a membership
 relation admitting cyclic sets — in particular, the Quine atom — and
 satisfying AFA in its graph-decoration form?»
 
-## Status: OPEN
+## Status: AS FORMALISED, FALSE (`not_Conjecture_IV_2_Statement`); sized, a theorem (`conjecture_IV_2_sized`)
 Open question of the author (§IX.1 Question 2). Compare with the
 Stage 10 boundary results:
 

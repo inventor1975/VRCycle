@@ -233,7 +233,7 @@ CH is therefore a formal-register label, read philosophically; its honest machin
 \leanok
 \texttt{operational\_dependent\_choice} \axiomprofile{[]}: a history-dependent rule
 $f:\mathrm{List\ Bool}\to\mathrm{Bool}$ determines a branch $\alpha\,n = f(\alpha.\mathrm{take}\,n)$
-by recursion --- DC is operationally available, choice-free, \emph{because there is a rule}.
+by recursion --- choice is not needed \emph{because there is a rule}; this is recursion, not the textbook DC.
 Bundled with operational continuity as \texttt{operational\_choice\_available}
 \axiomprofile{[]}.  Full AC (selection over an uncountable family with no
 rule) has no operational correlate --- a formal-register label; and
@@ -243,11 +243,11 @@ operational floor.  Only DC and WC-N (the \texttt{Continuity} two-register,
 AC+AD are essay.
 \end{theorem}
 
-\textbf{The register asymmetry: $O\to T$ holds, $T\to O$ does not.}  A single machine-checked
-asymmetry underlies all three pillars.  In VR-Forms, \texttt{translate\_implies\_realisable}
+\textbf{The register asymmetry: $O\to T$ holds, $T\to O$ does not.}  One asymmetry of reading
+underlies all three pillars.  In VR-Forms, \texttt{translate\_implies\_realisable}
 gives $O\to T$ (an operational fact yields the formal term's realisability); its converse
-\emph{fails} --- from $\exists s,\dots$ one cannot recover the specific operational object (no
-Skolemisation across the existential).  One passes from operational to formal, but never
+holds on the closed list of that chapter, but from $\exists s,\dots$ as such no specific object is obtained (no
+Skolemisation across the existential; a remark, not a theorem).  One passes from operational to formal, but never
 \emph{extracts} the operational from the formal: crossing $T\to O$ requires explicit
 construction, never derivation.  This is the logical core of register inheritance, and of why
 the three pillars dissolve operationally while remaining formally meaningful.

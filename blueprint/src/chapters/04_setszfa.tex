@@ -441,15 +441,17 @@ reading stays metatheory, as elsewhere in the cycle.
 
 \begin{theorem}[Conjecture~IV.2 resolved]
 \label{thm:IV2_resolved}
-\lean{VR.SetsZFA.AFA_in_OSetZFA}
+\lean{VR.SetsZFA.conjecture_IV_2_sized}
 \leanok
 \uses{thm:AFA_in_OSetZFA, thm:quineAtom_self_mem, def:Conjecture_IV_2}
 Conjecture~IV.2 from Chapter~\ref{chap:sets}
-(\texttt{VR.Sets.Conjecture\_IV\_2\_Statement}) is resolved by this
-chapter: the type $U := \mathrm{OSetZFA}$ with membership
-$\mathrm{mem} := ({\cdot} \in {\cdot})$ witnesses the conjecture.
+is resolved by this chapter with the sizes put right (\texttt{conjecture\_IV\_2\_sized}): the type
+$U := \mathrm{OSetZFA}$ with membership $\mathrm{mem} := ({\cdot} \in {\cdot})$, one universe above the
+graphs it decorates.  The statement as first formalised
+(\texttt{VR.Sets.Conjecture\_IV\_2\_Statement}) asks for $U$ and the graphs in the same universe and is false
+(\texttt{not\_Conjecture\_IV\_2\_Statement}).
 
-The three conjuncts of \texttt{Conjecture\_IV\_2\_Statement}:
+The three conjuncts:
 (i)~self-membered element: $\texttt{quineAtom} \in \texttt{quineAtom}$
     (\texttt{quineAtom\_self\_mem});
 (ii)~extensionality: \texttt{OSetZFA.ext};

@@ -23,7 +23,7 @@ Since 2026-09-12 the package builds **two Lake libraries**:
 
 | library | what it is | axiom profile |
 |---|---|---|
-| **`VR`** (directory `VR/`, root `VR.lean`) | VR proper: `VR/Arithmetic.lean` (the formal system), the witnessed numbers ℤ→ℚ→ℝ on their own pairs (`Numbers/*Op`), the ZTL and operational set universes (`ZTL/`, `SetsOp/`), the forms (`Forms/`), the topology tower (`Topology/` up to Tychonoff), the Brouwer continuum (`Continuum/`), the apparatus (`Apparatus/`), the instruments (`Meta/`) | **`[]` for every declaration** — enforced at build time by `VR/Guard.lean` (`#assert_axiom_free_library VR`); `lake build VR` fails otherwise. 2026-12-22: 6079 constants checked (private, auxiliary and meta ones included); 73 tool-code constants exempt (the tactic/elaborator metaprograms of `Meta/` and the `⌜·⌝` macro), named in the guard's output. |
+| **`VR`** (directory `VR/`, root `VR.lean`) | VR proper: `VR/Arithmetic.lean` (the formal system), the witnessed numbers ℤ→ℚ→ℝ on their own pairs (`Numbers/*Op`), the ZTL and operational set universes (`ZTL/`, `SetsOp/`), the forms (`Forms/`), the topology tower (`Topology/` up to Tychonoff), the Brouwer continuum (`Continuum/`), the apparatus (`Apparatus/`), the instruments (`Meta/`) | **`[]` for every declaration** — enforced at build time by `VR/Guard.lean` (`#assert_axiom_free_library VR`); `lake build VR` fails otherwise. 2027-01-01: 7214 constants checked (private, auxiliary and meta ones included); 73 tool-code constants exempt (the tactic/elaborator metaprograms of `Meta/` and the `⌜·⌝` macro), named in the guard's output. |
 | **`VRClassical`** | the classical register and the bridges: the old ℤ/ℚ/ℝ/ℂ over Mathlib and their isomorphisms, ZFC/ZFA (`Sets/`, `SetsZFA/`), Brouwer's fixed point over Mathlib's ℝ, the Hilbert/Hahn–Banach audit, algebra instances, transit examples, the quotient bridges of the continuum (`Qop`, `GaussQ`, `Real`) and of the apparatus, the Mathlib Frame bridge of the topology, the ZFC reading of the forms, apparatus instances over ℝ/`PSet` | the standard Lean/Mathlib axioms, declared per object |
 
 `VRClassical` depends on `VR`; nothing in `VR` depends on it. **`VR` imports nothing but Lean itself** (no Mathlib: since 2026-09-13 the few borrowed pieces — `Set`, `Nat.find`, `∃!` — are supplied by `VR/Prelude/`, on `[]`). The package (repository) keeps its name `VRCycle`; the per-module
@@ -81,7 +81,7 @@ cd VRCycle
 lake build
 ```
 
-First build downloads the mathlib4 cache (~1 GB; needed by `VRClassical` only — `lake build VR` builds the core without touching Mathlib). Expected output: `Build completed successfully (8472 jobs).` The core's axiom guard prints `axiom guard VR: 6079 constants checked, all on [] (…); 73 exempt as tool code …`, followed by the names of the exempt tool definitions.
+First build downloads the mathlib4 cache (~1 GB; needed by `VRClassical` only — `lake build VR` builds the core without touching Mathlib). Expected output: `Build completed successfully (8480 jobs).` The core's axiom guard prints `axiom guard VR: 7214 constants checked, all on [] (…); 73 exempt as tool code …`, followed by the names of the exempt tool definitions.
 
 ### Tutorial examples (Lean developers)
 
@@ -282,14 +282,19 @@ The Stage 10 objects are the only **axiom-free theorems** in the VR-Sets formali
 
 #### Conjectures (`Sets/Conjectures.lean`, Stage 11)
 
-Open questions formalised as `def : Prop` — a third Lean status distinct from `theorem` and `axiom`.
+Two questions formalised as `def : Prop`. **As formalised, both are false** (`Sets/ConjecturesAsStated.lean`, found
+2027-01-01): the statements ask for more than the questions of the preprint, which this does not refute.
 
 - `Conjecture_IV_1_Statement` — ZFC-mode is mutually interpretable with a countable model of ZFC.
   Nine conjuncts (Extensionality, Empty, Foundation, Pairing, Union, Power, Infinity,
-  Replacement, Choice) over a countable type `M` embedded in OSet.
+  Replacement, Choice) over a countable type `M` embedded in OSet. False as written: Replacement ranges over every Lean function
+  `M → M`, not over the definable ones, and then `M` is not countable (`not_Conjecture_IV_1_Statement`). The question with
+  definable replacement is not formalised.
   Axioms: `[propext, Quot.sound]` (through OSet reference).
 - `Conjecture_IV_2_Statement` — existence of a universe satisfying classical AFA (Aczel 1988).
-  Quine atom + Extensionality + full graph-decoration AFA over abstract `(U, mem)`.
+  Quine atom + Extensionality + full graph-decoration AFA over abstract `(U, mem)`. False as written: `U` is asked to decorate
+  graphs of its own size (`not_Conjecture_IV_2_Statement`, no axioms). With `U` one universe above the graphs it is a theorem
+  (`conjecture_IV_2_sized`, `SetsZFA/ConjectureSized.lean`).
   Axioms: `[]` empty (abstract Type/Prop, no mathlib quotient infrastructure).
 
 #### VR numbers bridge (`Sets/VRNumbers.lean`, Stage 12)
@@ -347,7 +352,7 @@ which is formalised (see "Conservativity" below).
 
 #### Examples (`Forms/Examples.lean`, Stage 5)
 
-- `not_isRealisable_Russell`, `not_isRealisable_Vitali`, `not_isRealisable_classical_R`, `not_isRealisable_classical_powerset_N` — these formal terms have no operational correlate
+- `not_isRealisable_Russell`, `not_isRealisable_Vitali`, `not_isRealisable_classical_R`, `not_isRealisable_classical_powerset_N` — the closed list of `isRealisable` does not name these terms; nothing is proved here about the objects themselves
 - `mixed_omega_two_register : (OpSet.vn 0).Mem OpSet.omega ∧ isRealisable ⌜"omega"⌝` — operational fact + formal-register fact in one statement (§VII.2)
 - Axioms: `[]` (until 2026-09-12: `[propext, Quot.sound]`)
 
@@ -355,7 +360,7 @@ which is formalised (see "Conservativity" below).
 
 - `isRealisableZFC` and `isRealisableZFC_empty/omega/osetPair` — the original predicate over Mathlib's `ZFSet`
 - `bridge_AFA : ¬isRealisableZFC ⌜"AFA_Statement"⌝` — via `AFA_Refuted` (VR-Sets)
-- `bridge_Conjecture_IV_1`, `bridge_Conjecture_IV_2` — iff with the open VR-Sets conjectures
+- `bridge_Conjecture_IV_1`, `bridge_Conjecture_IV_2` — iff with the two VR-Sets statements (both false as formalised)
 - `afa_two_registers : isRealisable ⌜"AFA"⌝ ∧ ¬isRealisableZFC ⌜"AFA_Statement"⌝` — AFA realised in `OpSet`, refuted in the well-founded universe; `mixed_AFA_two_registers` restates it (it replaces the former `mixed_AFA_boundary`)
 - Axioms: `[propext, Quot.sound]` (Mathlib's `ZFSet`/`PSet`)
 
@@ -367,9 +372,10 @@ which is formalised (see "Conservativity" below).
 |---|---|---|
 | `Forms/Conservativity.lean` | propositional, abstract relative interpretation | `[]` (2026-06: `[propext]`) |
 | `Forms/ConservativityFOL.lean` | quantifiers, terms, functions; concrete VR instance | `[]` (2026-06: `[propext]`, `[propext, Quot.sound]`) |
-| `Forms/ConservativityComprehension.lean` | set-builder terms `{x : φ}` — full fidelity to the preprint's π | `[]` (2026-06: `[propext, Quot.sound]`) |
+| `Forms/ConservativityComprehension.lean` | set-builder terms `{x : φ}` to the right of ∈, following the preprint's π | `[]` (2026-06: `[propext, Quot.sound]`) |
 
-The comprehension storey is the substantive one: `conservativity_comprehension_concrete` rests on `T1c_haxioms`, in which the conservativity hypothesis is **proved rather than assumed**, so the instance is non-vacuous.
+The comprehension storey is the substantive one: `conservativity_comprehension_concrete` rests on `T1c_haxioms`, in which the conservativity hypothesis is **proved rather than assumed**, so the instance is non-vacuous. It is a small one: one comprehension axiom, in one direction, over an empty T₀. In general the
+theorem assumes that π sends every axiom of T₁ to a theorem of T₀; the instance for the whole of VR-Sets is not formalised.
 
 ---
 
@@ -401,7 +407,8 @@ VR-Forms two-register apparatus in Lean:
 
 - **Formal register** = mathlib's full classical types (unrestricted).
 - **Operational register** = the sub-collection satisfying computability predicates,
-  with explicit constructive witnesses in proof terms.
+  with witnesses in proof terms. In Lean the predicate does not cut anything out: `IsComputableReal` holds of every real
+  (`isComputableReal_of_any`), because its witnesses are any Lean functions. Computability here is a reading outside Lean.
 
 The **transit pattern**: given operational input (witnesses), apply a classical mathlib
 theorem, prove that output also satisfies operationality (witness derived from inputs).
@@ -412,20 +419,19 @@ theorem, prove that output also satisfies operationality (witness derived from i
 theorem HahnBanachOperational_Hilbert
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
     [OperationalHilbertSpace E]
-    (M : OperationalLocatedSubspace E)
-    (f : OperationalNormableFunctional M.toSubmodule) :
-    ∃ (x₀ : E),
-      (∀ m : ℕ, IsComputableReal
-        (inner (OperationalHilbertSpace.denseSeq (E := E) m) x₀))  ∧
-      (∀ y ∈ (M.toSubmodule : Set E),
-        f.toFun y = inner y x₀)  ∧
-      ‖x₀‖ = f.fnNorm
+    {M : OperationalLocatedSubspace E}
+    (f : OperationalNormableFunctional E M) :
+    ∃ g : E →L[ℝ] ℝ,
+      (∀ n : ℕ, IsComputableReal (g (OperationalHilbertSpace.denseSeq (E := E) n))) ∧
+      IsComputableReal g.opNorm ∧
+      (∀ x : M.toSubmodule, g (x : E) = f.toFun x) ∧
+      g.opNorm = f.toFun.opNorm
 ```
 
 For any operational Hilbert space and any operational normable functional on an
-operational located subspace, the Riesz representation vector is operationally
-accessible. Classical Hahn-Banach follows; the transit via Riesz avoids the
-Specker obstruction.
+operational located subspace, there is an extension to the whole space with the same norm. Since `IsComputableReal` holds
+of every real, the two computability conclusions add nothing in Lean; that the construction through Riesz avoids the
+Specker obstruction is an argument about the proof, not a theorem here.
 
 #### File structure (`VRClassical/Audit/`)
 
@@ -498,7 +504,7 @@ with predecessor VR Lean cycles.
 The sixth work in the VR Cycle. VR-Sets-ZFA is a **foundational extension** of VR-Sets
 that provides operational reference semantics for non-well-founded sets, with Aczel's
 Anti-Foundation Axiom (AFA) proved as a theorem, not postulated. This answers
-`Conjecture_IV_2_Statement` from VR-Sets `Conjectures.lean` constructively.
+Conjecture IV.2 of VR-Sets with the sizes put right (`conjecture_IV_2_sized`): a universe in `Type 1` for graphs in `Type`.
 
 #### Position in the VR Cycle
 
@@ -625,7 +631,8 @@ No additional axioms anywhere in the cycle.
    structural induction on the `Acc` inductive type — no classical choice needed.
 
 6. **Formal answer to Conjecture_IV_2**: VR-Sets posed the question of whether
-   a type satisfying AFA can be constructed; VR-Sets-ZFA answers constructively.
+   a type satisfying AFA can be constructed; VR-Sets-ZFA constructs one, a universe above the graphs it decorates
+   (`conjecture_IV_2_sized`; the statement as first formalised, without that step, is false).
    The answer lives in `OSetZFA`, not as a new axiom but as a theorem.
 
 #### Acknowledgement
@@ -1004,7 +1011,7 @@ Developed using **Claude Opus 4.8** in both architectural and implementation rol
 
 ### VR. A Formal System
 
-**Theorem 11 is constructively stronger.** The preprint states VR–PA equivalence as a metatheoretic claim about theorem sets. The Lean formalisation produces an explicit constructive witness: a structure `VR_PA_iso` with nine fields (bijection + five operation-preservation proofs), checked by the kernel. The metatheoretic equivalence follows trivially from this.
+**Theorem 11 is constructively stronger.** The preprint states VR–PA equivalence as a metatheoretic claim about theorem sets. The Lean formalisation produces an explicit constructive witness: a structure `VR_PA_iso` with nine fields (bijection + five operation-preservation proofs), checked by the kernel. It gives the same true statements on both sides; that the two formal systems prove the same theorems is the preprint's claim and is not formalised.
 
 **T1–T4 are not needed for Theorem 11.** The bridge lemmas `O_add`, `O_mul`, `O_pow` are proved by direct induction on the right Nat argument. The proofs close without referencing T1–T4, because Nat's and VRObj's recursion schemes are symmetric in the same way. T1–T4 stand as independent results about VR arithmetic — they are not steps toward the equivalence theorem.
 
@@ -1414,7 +1421,7 @@ lake build
 
 The first build downloads mathlib cache (~1 GB). Subsequent builds are fast.
 
-**Expected output:** `Build completed successfully (8472 jobs).` Zero sorry (2026-09-13 layout).
+**Expected output:** `Build completed successfully (8480 jobs).` Zero sorry (2026-09-13 layout).
 
 ## Toolchain
 

@@ -153,8 +153,8 @@ built. The whole cycle is **`sorry`-free** except (a) one intentional teaching s
   induction on the inductive type — **no measure / no finiteness theorem** needed.
 - **VR ≡ PA, as a constructive isomorphism.** `Theorem_11_VR_PA : VR_PA_iso` — an explicit
   `Nat ≃ VRObj` (`O`/`O_inv`) preserving 0, succ, +, ×, ^. The metatheoretic equivalence of
-  Part II is realised as a concrete object; consistency of VR relative to ZF follows (via
-  PA). Note: T1–T4 (commutativity etc.) are **not** premises of the isomorphism — it rests
+  Part II is realised as a concrete object: the same arithmetical statements are true of both. (Corrected 2027-01-01: relative
+  consistency does not follow from an isomorphism of two Lean types, and is not claimed.) Note: T1–T4 (commutativity etc.) are **not** premises of the isomorphism — it rests
   on the shape of the recursions, not the algebraic identities.
 - **Axiom cost.** The entire formal system is **axiom-free `[]`** (no `propext`,
   `Classical.choice`, or `Quot.sound`).
@@ -191,12 +191,13 @@ built. The whole cycle is **`sorry`-free** except (a) one intentional teaching s
   for the syntactic π-transport that conservativity is); the VR instance covers ∅ (richer ω etc.
   marginal). `[]` for the shallow predicates (2026-10-30 note; was `[propext, Quot.sound]`
   over `ZFSet`, before they moved to `OpSet` on 2026-09-12).
-  **Extraction asymmetry, machine-checked.** `translate_implies_realisable : ∀ t, translate_pi
+  **Extraction: one direction by theorem.** `translate_implies_realisable : ∀ t, translate_pi
   t → isRealisable t` holds — from a specific operational fact (witness in hand) one obtains
-  the formal term's realisability (**O→T**: operational ⟶ formal). The **converse fails**:
-  from `isRealisable t` (`∃ s, …`) one cannot recover the specific operational object — *no
-  Skolemisation across the existential*. So **one can pass from operational to formal, but
-  cannot extract the operational from the formal** (**T→O** has no mechanism). This is the
+  the formal term's realisability (**O→T**: operational ⟶ formal). (**Corrected 2027-01-01.** This
+  entry said that the converse fails and called the asymmetry machine-checked. It is not: over the closed list of
+  `isRealisable` the converse holds as well, `realisable_iff_translate`, `[]`, since the four named sets are already in hand.)
+  That an existential as such yields no witness, *no Skolemisation across the existential*, is a remark about extraction in
+  general (**T→O** has no mechanism); no theorem here states it. This is the
   logical core of register inheritance: an existential asserts a correlate exists but yields
   no witness. **Scope of the asymmetry (2026-09-12, corrected):** it is not absolute. Proof
   mining (Kohlenbach) extracts moduli from classical proofs of Π₂ statements — uniqueness
@@ -216,8 +217,8 @@ built. The whole cycle is **`sorry`-free** except (a) one intentional teaching s
   exercised. Confirms apparatus transfers (Finding A3: zero modification).
 - **VR-Topology** — point-free binary Tychonoff (`tychonoff_binary`) reached
   **`[propext, Quot.sound]` — choice-free** at v1.0.0, and stands on **`[]`** since the 2026-09-12
-  sweep (2026-10-30 note), even though classical Tychonoff ⇔ AC; the
-  point-free formulation is what makes the choice-free profile attainable.
+  sweep (2026-10-30 note). This is the product of TWO spaces, with decidability hypotheses; the equivalence of Tychonoff's
+  theorem with AC concerns arbitrary products, and the binary case needs no choice in ZF either.
 - **VR-Transit** — transit conservativity exhibited + a bounded-witness library
   (`finiteGen_provides_factorisable` axiom-free; `finiteSpan_provides_factorisable`
   `[propext, Quot.sound]`).
@@ -248,11 +249,9 @@ the guard enforces it; the quotient bridges `Qop`/`GaussQ`/`Real` and `not_conti
   *done countable* (`operational_register_countable`, witness `decodeNode`) ∧ *becoming
   non-enumerable* ∧ *done cannot exhaust becoming* — the three registers of the diagonal in one
   statement. **Bridge to ℘(ℕ):** `powerset_diagonal` (`Continuum/Cantor.lean`, `[]` — 2026-06: `[propext]`,
-  choice-free) — the full ℘(ℕ) (characteristic functions `ℕ→Bool`) is non-enumerable AND every
-  enumerable (describable) family of subsets misses its own diagonal. So the uncountability of
-  ℘(ℕ) requires the **non-describable** diagonal subset — it lives in the completed totality,
-  not in the operational (enumerable) layer. The operational ABSENCE of that completed totality
-  is essay-level (§3), not asserted in code.
+  choice-free) — the DECIDABLE subsets of ℕ (characteristic functions `ℕ→Bool`; if these were all subsets, excluded middle would follow) are non-enumerable AND every
+  enumerable (describable) family of subsets misses its own diagonal. The diagonal itself is given by an explicit rule,
+  `!(e n n)`, describable from `e`: what is missing is a list of them all, not a description of the one that escapes.
 - **Three registers, machine-checked.** operational (performed node `List Bool`, countable) /
   becoming (lawless branch `ℕ → Bool`, non-enumerable) / formal (actual infinity as a label).
   Brouwerian continuity (WC-N) and the fan theorem are carried **only as `Prop`-hypotheses,
@@ -261,8 +260,8 @@ the guard enforces it; the quotient bridges `Qop`/`GaussQ`/`Real` and `not_conti
   for finite-information functionals (`continuity_of_nbhd`, Stage C). So the two-register
   thesis is machine-checked on a genuinely Brouwerian principle: FALSE formally, TRUE
   operationally.
-- **Choice, read operationally (`Continuum/Choice.lean`).** **DC is operationally available,
-  choice-free:** `operational_dependent_choice` (`[]`; 2026-06: `[propext]`) — a history-dependent rule
+- **Choice, read operationally (`Continuum/Choice.lean`).** **A given rule determines a branch,
+  choice-free (this is recursion, not the textbook DC):** `operational_dependent_choice` (`[]`; 2026-06: `[propext]`) — a history-dependent rule
   `f : List Bool → Bool` determines a branch `α n = f (α.take n)` by recursion (choice is
   available because there is a *rule*). Bundled with operational continuity as
   `operational_choice_available` (`[]`; 2026-06: `[propext, Quot.sound]`). The picture: **DC**
@@ -279,8 +278,8 @@ the guard enforces it; the quotient bridges `Qop`/`GaussQ`/`Real` and `not_conti
   located-only sup).
 - **Construction-relativity of the floor (the real deliverable).** Two rationals, by
   necessity: `ℚ_VR` (Numbers, proved ≅ mathlib ℚ → Tier-3) vs `Qop` (choice-free, makes **no**
-  isomorphism claim — choice-freeness forbids it). A single ℚ both choice-free *and* proved
-  isomorphic to mathlib ℚ is impossible (the iso is a `ratCast`, which pulls choice). The
+  isomorphism claim in the core). An isomorphism with mathlib's ℚ costs the axioms of mathlib's ℚ (its `Rat.add` already uses
+  choice), so it belongs to a separate bridge, as was done for ℤ; no theorem here says such a bridge cannot exist. The
   floor is a property of **construction, not of the object** — exhibited concretely, build-time.
 - **"Doing, not being", machine-checked (`Meta/DoingNotBeing.lean`).** Operationality is
   **total on being** (`being_total_int`; cycle-wide `Forms.operational_total` — the element
@@ -456,22 +455,22 @@ These are genuine questions, stated to be settled by logic, not asserted.
   only exhibit, as we did, that no enumerable family is complete).
   - **CH — resolved as essay (decided 2026-06-06), machine-anchored by `powerset_diagonal`.**
     The machine core is already in hand: the ℵ₀ / non-enumerable gap is `powerset_diagonal`
-    (ℕ countable, ℘(ℕ) not). Beyond it CH adds **no new machine content** and gets **no own
-    code** (it would be packaging over `powerset_diagonal`). Two reasons it stays essay: (i)
+    (ℕ countable, ℘(ℕ) not). (Since 2026-12-22 there is more: `Continuum/Hypothesis.lean` and the three price files; see `CHANGELOG.md`. What
+    follows is the view of 2026-06.) Two reasons it stays essay: (i)
     "no intermediate cardinal" is the *non-existence* of an X with ℵ₀<|X|<c — not an
     operational theorem (classically it is an *independence* result); unformulability is not
     provable inside. (ii) "operational layer is countable" is not even universal here: `Real`
     (Bishop reals, **all** dyadic-Cauchy `ℕ→ℤ`) is **not a countable type** — only *describable*
     reals would be, and they are not isolated as a type. So CH is a formal-register label, read
     philosophically in the essay; the honest machine fact under it is `powerset_diagonal`.
-  - **AC — machine core DONE (2026-06-06), `Continuum/Choice.lean`.** **DC is operationally
-    available, choice-free:** `operational_dependent_choice` (`[]`; 2026-06: `[propext]`) — a rule
+  - **AC — machine core DONE (2026-06-06), `Continuum/Choice.lean`.** **A given rule determines a branch (recursion, not the
+    textbook DC):** `operational_dependent_choice` (`[]`; 2026-06: `[propext]`) — a rule
     `f : List Bool → Bool` determines a branch by recursion. Bundled with operational
     continuity: `operational_choice_available` (`[]`; 2026-06: `[propext, Quot.sound]`). Plus the Continuity
     two-register (`not_continuity` formal-FALSE / `continuity_of_nbhd` operational-TRUE) = WC-N.
     **Still essay (by design):** full AC (selection over an uncountable family with NO rule) has
     no operational correlate → formal-register label, not a machine object; and AC+AD→⊥ is a
-    T→T phenomenon (ADDENDUM, §2) — neither is coded. So DC/WC-N are machine; full AC and AC+AD
+    T→T phenomenon (ADDENDUM, §2) — neither is coded. So recursion along a rule and WC-N are machine; full AC and AC+AD
     are essay. This is the honest split, not an avoidance.
 - **Conservativity (VR-Forms Theorem III.1) — NOW FORMALISED (2026-06-06).** Previously the
   central open boundary (argued metalogically, not machine-checked); now a deep embedding proves
@@ -482,16 +481,16 @@ These are genuine questions, stated to be settled by logic, not asserted.
 - **Extracting the operational from the formal (T→O) — no mechanism yet.** O→T works
   (operational material yields a formal term, witness in hand; `translate_implies_realisable`).
   The reverse — given a formal term, produce its operational correlate — has **no general
-  mechanism**: the specific case is machine-checked *impossible* by extraction (no Skolemisation
-  across the existential; the converse of `translate_implies_realisable` fails), and the general
-  case is exactly the unformalised conservativity. Which formal terms admit a constructive
+  mechanism**: an existential as such yields no witness. (Corrected 2027-01-01: for the closed list of
+  `isRealisable` the converse holds, `realisable_iff_translate`; nothing here is machine-checked to be impossible.) Which formal terms admit a constructive
   T→O extraction is **partly answered from outside** (2026-09-12): proof mining does it for
   Π₂/uniqueness statements whose classical proofs use no rule-less selection; it fails exactly
   at weak-compactness/choice steps (TR-R1's boundary). So T→O is achieved either by mining a
   proof that never selected without a rule, or by building the operational object
   independently — never by reading it off an existential that was discharged by a selection.
-- **VR-Sets open conjectures.** `Conjecture_IV_1` (ZFC-mode mutually interpretable with a
-  countable ZFC model) is open mathematics, formalised as `Prop`, not proved.
+- **VR-Sets conjectures.** As formalised both are FALSE (`Sets/ConjecturesAsStated.lean`, 2027-01-01): IV.1 asked for replacement
+  by every Lean function, IV.2 for a universe decorating graphs of its own size. IV.2 with the sizes put right is a theorem
+  (`conjecture_IV_2_sized`). IV.1 with definable replacement, the question of the preprint, is not formalised.
 - **Operational ℝ — what is missing.** A `Real`-level inverse wrapper, an analytic
   nontriviality (a genuine limit), completeness / located-sup. Constructive caveats persist
   (no trichotomy). `Real` is Bishop's reals machine-checked choice-free — not the classical

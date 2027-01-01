@@ -13,7 +13,8 @@
 -- Connection to VR-Sets:
 --   - VRCycle.Sets.Conjectures.Conjecture_IV_2_Statement asks for a type U
 --     with extensional membership satisfying classical AFA (Aczel 1988).
---   - OSetZFA (cobisimulation quotient of CoPSet, Stage 3) is that type U.
+--   - OSetZFA (cobisimulation quotient of CoPSet, Stage 3) is such a U one universe higher (`ConjectureSized.lean`); with U
+--     in `Type`, as the statement has it, there is none.
 --   - AFA holds in OSetZFA as a theorem (Stage 5), not an axiom.
 --
 -- Source: Aczel 1988 §6; PFunctor.M (mathlib).
@@ -65,9 +66,9 @@ Both use the same branching structure `(α : Type u, A : α → ·)`.
 The difference is inductive vs coinductive generation.
 
 **AFA connection (Stages 3–5):**
-`OSetZFA` (cobisimulation quotient of CoPSet) answers
-`Conjecture_IV_2_Statement` (VRCycle.Sets.Conjectures): it is the
-type `U` with extensional membership satisfying classical AFA.
+`OSetZFA` (cobisimulation quotient of CoPSet) answers Conjecture IV.2
+with the sizes put right (`conjecture_IV_2_sized`): it is the type `U`, one
+universe above the graphs, with extensional membership satisfying classical AFA.
 AFA is a theorem in OSetZFA, not an axiom.
 
 **Axiom profile:** inherits `[propext, Classical.choice, Quot.sound]`

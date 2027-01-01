@@ -16,6 +16,10 @@ namespace VR.Forms
 
 open VRCycle.SetsOp
 
+/-! `isRealisable` is a closed list of four names, and `False` for everything else, so each refusal below says only that the
+name is not on the list: `¬ isRealisable ⌜"singleton_of_empty"⌝` has the same proof.  In particular the core does build a power
+set of ω with its full membership law (`OpSet.powerset`, `OpSet.mem_powerset`). -/
+
 theorem not_isRealisable_Russell : ¬isRealisable ⌜"Russell_class"⌝ := id
 /-- A LABEL, not a theorem about Vitali's set: the closed world refuses every description it does not name.  What is
 actually proved about Vitali's selection is in `VR/Continuum/Vitali.lean` (`no_selection`, `no_pair_selection`). -/

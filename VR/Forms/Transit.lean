@@ -8,8 +8,10 @@
 -- The shallow π is the total function `translate_pi : FormalTerm → Prop`, rule (ii): the SPECIFIC
 -- defining predicate naming the operational set (`OpSet.empty`, `OpSet.omega`, `OpSet.pair`,
 -- `OpSet.decorate`); `isRealisable` is the EXISTENTIAL one.  `translate_implies_realisable` is the
--- transit pattern (§IV.2) in this cycle: specific ⟹ existential; the converse fails (a witness
--- cannot be recovered from an existential — the T→O asymmetry, TR-R1).  Theorem III.1 itself is
+-- transit pattern (§IV.2) in this cycle: specific ⟹ existential.  Until 2027-01-01 this header said that the converse
+-- fails; it does not: over this closed list the two predicates are equivalent (`realisable_iff_translate`), since each of
+-- the four named sets is already in hand.  That an existential in general yields no witness (the T→O asymmetry, TR-R1)
+-- is a remark about extraction, and nothing in this file proves it.  Theorem III.1 itself is
 -- formalised in the three storeys `Conservativity{,FOL,Comprehension}.lean`, all on `[]`.
 -- Integrity programme, step 3 (2026-09-12): operational register = `OpSet`; every theorem on `[]`.
 import VR.Forms.Realisability
@@ -49,11 +51,24 @@ theorem translateN_implies_realisableN : ∀ n : Named, translateN n → isReali
 theorem translate_implies_realisable (t : FormalTerm) (h : translate_pi t) : isRealisable t :=
   translateN_implies_realisableN (named t) h
 
+/-- **On this closed list the converse holds as well**: the four named terms are true on both sides, every other one is
+`False` on both.  So `isRealisable` and `translate_pi` do not separate anything here. -/
+theorem realisable_iff_translate (t : FormalTerm) : isRealisable t ↔ translate_pi t := by
+  refine ⟨?_, translate_implies_realisable t⟩
+  have key : ∀ n : Named, isRealisableN n → translateN n := fun n => match n with
+    | .empty => fun _ => translate_pi_empty
+    | .omega => fun _ => translate_pi_omega
+    | .pair => fun _ => translate_pi_pair
+    | .afa => fun _ => translate_pi_AFA
+    | .other => id
+  exact key (named t)
+
 #print axioms translate_pi
 #print axioms translate_pi_empty
 #print axioms translate_pi_omega
 #print axioms translate_pi_pair
 #print axioms translate_pi_AFA
 #print axioms translate_implies_realisable
+#print axioms realisable_iff_translate
 
 end VR.Forms

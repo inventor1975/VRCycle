@@ -511,8 +511,8 @@ theorem O_pow : ∀ m n : Nat, O (m ^ n) = vpow (O m) (O n) := by
 --
 -- Lean gives a strengthened form: a structural isomorphism Nat ≃ VRObj
 -- as a concrete constructive object preserving all operations.
--- The preprint's theorem-level equivalence follows trivially:
--- any theorem proved on one side transfers through forward/backward.
+-- So the same arithmetical statements are true of both.  That the two formal systems PROVE the same theorems is the
+-- preprint's metatheoretic claim; an isomorphism of two Lean types does not give it.
 --
 -- Nine fields cover:
 --   the bijection (forward + backward + left_inv + right_inv),
