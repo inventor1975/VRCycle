@@ -8,7 +8,7 @@
 -- ⌜R⌝ ∈ ⌜R⌝, the theory with comprehension for EVERY term on the left proves ⊥ (`unrestricted_is_inconsistent`), while the theory without
 -- axioms does not (`pure_logic_is_consistent`): so that extension is not conservative.  The theorem `conservativity` is not touched: its
 -- hypothesis, that π sends each axiom to a theorem of the base, fails here.  Only the first two logical axioms and modus ponens are used, no
--- excluded middle.  Two ways out, both ours: let only operational terms stand on the left, or read the formal register by ZTL.
+-- excluded middle.  Two ways out, both ours: let only operational terms stand on the left, or read the formal register by ZTL: done in `OnZTL.lean`, with Theorem III.1 proved there for descriptions without restriction.
 -- Found by an adversarial reader on 2027-01-01.  Everything on `[]`.
 import VR.Forms.ConservativityComprehension
 

@@ -26,3 +26,4 @@ import VR.Forms.Conservativity
 import VR.Forms.ConservativityFOL
 import VR.Forms.ConservativityComprehension
 import VR.Forms.UnrestrictedComprehension
+import VR.Forms.OnZTL

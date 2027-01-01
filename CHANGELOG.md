@@ -31,7 +31,9 @@ described. What did not hold is older, and every point was checked again in Lean
   that contain themselves are not in question. The Hahn–Banach audit is false for a predicate that selects
   (`Audit/Limits.lean`). The omega chain of VR-Sets-ZFA collapses to the Quine atom (`omegaChain_eq_quineAtom`). ω + ω is a set
   (`SetsOp/OmegaTower.lean`, `[]`).
-* Guard: 7285 constants on `[]`.
+* **VR-Forms stands on ZTL** (`Forms/OnZTL.lean`, `[]`; the curator's decision). The formal register is read by what is earned, over VR's own sets, with descriptions
+  unrestricted: comprehension in every cell, consistency, Russell open for good, Theorem III.1 without a hypothesis, and "no set realises Russell's description" as a theorem.
+* Guard: 7566 constants on `[]`.
 
 ## The price of the continuum hypothesis, by how the part is given; the hydra — 2026-12-22
 
