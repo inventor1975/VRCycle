@@ -26,7 +26,11 @@ described. What did not hold is older, and every point was checked again in Lean
   apart, so a refuted equality carries a refutation, not a separation at a stage. `factorisable_iff` (`[]`): what `Factorisable` says.
 * **Repaired**: `OperationalModule` did not say that the ring and the group of its predicates are those of the module; now it does, and the operational
   elements are closed under the module's own addition. `inv_isModeAOp_field` and the bridge to units no longer use choice (Finding A16 withdrawn).
-* Guard: 7257 constants on `[]`.
+* Read after that, the rest of the papers: VR-Forms allows comprehension for any term on the left, and then the theory is inconsistent
+  (`Forms/UnrestrictedComprehension.lean`, `[]`); it must be for operational terms only. The Hahn–Banach audit is false for a predicate that selects
+  (`Audit/Limits.lean`). The omega chain of VR-Sets-ZFA collapses to the Quine atom (`omegaChain_eq_quineAtom`). ω + ω is a set
+  (`SetsOp/OmegaTower.lean`, `[]`).
+* Guard: 7285 constants on `[]`.
 
 ## The price of the continuum hypothesis, by how the part is given; the hydra — 2026-12-22
 

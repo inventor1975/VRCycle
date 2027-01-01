@@ -276,9 +276,11 @@ Decoration equation at `n`:
 This gives an infinite ∈-descending chain:
   `omegaChain 0 ∋ omegaChain 1 ∋ omegaChain 2 ∋ ⋯`
 
-Unlike the Quine atom (self-membership), the omega chain has no cycles:
-no element contains itself. It witnesses a second, distinct mode of
-non-well-foundedness — infinite descent without self-membership. -/
+**Corrected 2027-01-01.** This text said that no element of the chain contains
+itself and that it is a second, distinct mode of non-well-foundedness. The
+GRAPH has no cycle; the SETS do: every one of them is the Quine atom
+(`omegaChain_eq_quineAtom`), since the constant decoration fits the same graph
+and a decoration is unique. -/
 noncomputable def omegaChain : ℕ → OSetZFA.{0} :=
   graphDecoration (fun n m => m = n + 1)
 
@@ -307,5 +309,18 @@ The chain is strictly descending under ∈.
 Corollary of `omegaChain_mem_iff` at `z := omegaChain (n + 1)`. -/
 theorem omegaChain_descent (n : ℕ) : omegaChain (n + 1) ∈ omegaChain n :=
   (omegaChain_mem_iff n _).mpr rfl
+
+/-- **The chain collapses**: each of its sets is the Quine atom. -/
+theorem omegaChain_eq_quineAtom (n : ℕ) : omegaChain n = quineAtom := by
+  have h : isDecoration (fun a b : ℕ => b = a + 1) (fun _ => quineAtom) := by
+    intro v x
+    constructor
+    · intro hx; exact ⟨v + 1, rfl, (quineAtom_mem_iff x).1 hx⟩
+    · rintro ⟨_, _, hx⟩; exact (quineAtom_mem_iff x).2 hx
+  exact (congrFun (graphDecoration_unique _ _ h) n).symm
+
+/-- so each of them contains itself -/
+theorem omegaChain_self_mem (n : ℕ) : omegaChain n ∈ omegaChain n := by
+  rw [omegaChain_eq_quineAtom]; exact quineAtom_self_mem
 
 end VR.SetsZFA

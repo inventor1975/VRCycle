@@ -54,7 +54,7 @@ formalised.  Selection \emph{acts}, meanwhile, form a continuum
 cardinals: a comparison is an act whose witness is data --- an explicit
 injection $\N \hookrightarrow 2^{\N}$ is performed; the Cantor--Lawvere
 diagonal is proved uniformly for every floor of the power-set ladder, on
-the empty axiom list; the resulting order is \emph{partial by design},
+the empty axiom list; the resulting preorder is \emph{not total, by design},
 since cardinal trichotomy is equivalent to full AC and is cited as a
 formal-register label rather than claimed.  For uncountability: the sign
 is flipped from prohibition to \emph{productivity} --- the fugitive from
@@ -102,7 +102,7 @@ classical themes then factor as follows.
   (Section~\ref{sec:socks}).
 \item \textbf{Cardinals.}  A comparison of infinite types is an act:
   its witness (an injection) is data.  Performed comparisons yield a
-  \emph{partial} order; the missing totality is not an oversight but a
+  \emph{preorder}; the missing totality is not an oversight but a
   price tag, since trichotomy of cardinals is equivalent to full AC
   (Hartogs).  The ladder of power floors never closes from below, by a
   uniform diagonal (Section~\ref{sec:cardinals}).
@@ -254,8 +254,9 @@ $\N$ is operationally strictly below its power floor: the injection up
 is performed, and no surjection comes back.
 \end{cor}
 
-\paragraph{The order is partial by design.}  Performed comparisons
-compose, but no totality is claimed: trichotomy of cardinals is
+\paragraph{The preorder is not total, by design.}  Performed comparisons
+compose, but that two carriers comparable both ways have a bijection (Cantor--Bernstein) is not claimed either; for carriers with an identity
+relation of their own it gives the excluded middle (\texttt{bernstein\_gives\_em}). And no totality is claimed: trichotomy of cardinals is
 equivalent to the full axiom of choice (Hartogs), i.e.\ to the completed
 object this note declines.  Two becomings are comparable where a
 comparison has been performed --- and nowhere else for free.  The
@@ -322,7 +323,7 @@ in the same file.
 \end{finding}
 
 \begin{finding}
-\textbf{Comparison is an act; the order is partial by design.}
+\textbf{Comparison is an act; the preorder is not total, by design.}
 Trichotomy is not lost --- it is priced: it costs exactly full AC, and
 the operational register declines the purchase.
 \end{finding}

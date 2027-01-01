@@ -35,10 +35,29 @@ wording goes: it must not stand beside the sentence that corrects it.
 | Remark 6.5, §7 | `[propext, …]` for `describable_countable` and others | All on `[]` now. |
 | §4.1 | cites Conjecture IV.2 as open | A theorem, with the sizes put right. |
 
+## 04 VR-Sets-ZFA (issued: v1.0.1; the draft v1.0.2 has more)
+
+| where | says | should say |
+|---|---|---|
+| abstract, §V.3 | the omega chain has no self-membered element and is a second, distinct mode of non-well-foundedness | **False.** Every set of the chain is the Quine atom (`omegaChain_eq_quineAtom`): the graph has no cycle, the sets collapse. A second mode needs another graph, such as xₙ = {n, xₙ₊₁} (to be checked). |
+| §II.4 | the two presentations of {∅} "are strongly bisimilar" | are not. |
+| §IV.3, Obs. 5 | "bisimulation-free" | free of induction; the proof is a bisimulation. |
+| §V.2 | shapes Bool and Unit; strong bisimulation tells them apart | One-element subtypes; that it tells them apart is not proved. |
+| Obs. 1, 3, 4, 7; §II.5 | uniqueness by `corec_unique`; equality as cobisimulation by definition; `dest_corec` by `rfl` | AFA.lean explains why `corec_unique` is not used; `OSetZFA.eq_iff` is a theorem; Mathlib proves `dest_corec` by rewriting. |
+| Obs. 2 | multisets of children match | sets: {∅, ∅} = {∅}. |
+| §VII.1 | Paulson's work described as Isabelle/HOL | The cited title says ZF set theory; look it up. |
+
 ## 05 VR-Forms (issued: v1.0.3)
 
 | where | says | should say |
 |---|---|---|
+| §II.5, §III.2–III.3, §V.4 | ⌜R⌝ ∈ ⌜R⌝ ↔ ⌜R⌝ ∉ ⌜R⌝ is derivable, and "no global contradiction follows" | **False in classical logic.** With comprehension for every term on the left the theory proves ⊥ and is not conservative (`unrestricted_is_inconsistent`). The axiom is for operational x only, and ⌜R⌝ ∈ ⌜R⌝ is then not provable either way by it. Corollary III.3 and §V.4 are to be rewritten. |
+| §V.5 | ⋃ₙ tⁿ(ω) is not an operational set | **False.** It is one (`OpSet.mem_omegaTwice`, `[]`). |
+| §I.3 | infinity and power set are Things; power set has profile `[propext]` | By the paper's own test both are Acts now: `OpSet.omega`, `OpSet.powerset`, `mem_powerset` are on `[]`. |
+| §II.7 | lists ⌜℘_VR(ω)⌝ and ⌜ℝ_VR⌝ as realisable | The Lean predicate knows four names and says `False` of these. |
+| §II.6, §V.1 | exactly one formal term for each set; Liouville's theorem needs uncountability | Several descriptions can name one set; Liouville's numbers are explicit. |
+| §IX, Obs. 2, 6, 9 | AFA is not realisable | It is, in the core (`isRealisable_AFA`); what is refuted is its reading in Mathlib's well-founded sets. |
+| §IX.4 | eighteen objects | The table sums to twenty-one. |
 | Part IX, Observation 2 and 7(b) | "the open Conjecture cases"; the content "is mathematically open" | As first formalised both statements are false; as the preprint means them both are theorems: `conjecture_IV_1_definable` (a countable model of ZFC), `conjecture_IV_2_sized`. |
 | Observation 3 | conservativity "is not formalised in the Lean cycle" | Since 2026-06 it is, in three storeys (`Forms/Conservativity*.lean`), under the hypothesis that the translation sends every axiom of T₁ to a theorem of T₀. The worked instances are small; the one for the whole of VR-Sets is not formalised. |
 | Observation 5 | "The converse (existential → specific) is not provable from the existential alone" | On the closed list of the Lean predicate the converse holds too (`realisable_iff_translate`): the four named sets are in hand. That an existential in general yields no witness is a remark about extraction, not a theorem there. |
@@ -50,7 +69,9 @@ wording goes: it must not stand beside the sentence that corrects it.
 |---|---|---|
 | II.1, II.2 | predicates "select operational sub-collections"; "A classical real is computable if there exists …" | In Lean the predicate selects nothing: `IsComputableReal` holds of every real (`isComputableReal_of_any`), because its witnesses are any functions. That it means computability is a reading outside Lean. `IsRecursiveReal` does select; the audit has not been redone with it. |
 | III.1 | "g is operational: its values … are computable, and its operator norm is computable" | What the theorem proves is an extension with the same norm; the two other conclusions hold of any functional. That the construction is computable, given computable data, is argued, not checked. |
-| III.5 | the Specker obstruction is avoided | By the construction, as an argument; no Lean statement expresses it. |
+| III.1, III.3 | with computable data the extension is computable | **False once "computable" selects.** With `IsRecursiveReal` all the hypotheses can hold and the only extension not be computable (`audit_fails_recursively`, `Audit/Limits.lean`): nothing links the dense sequence of the subspace to that of the space. The statement needs uniformly computable data and computable inner products between the two sequences; that this is enough is not proved. |
+| III.5, Obs. 4 | the Specker obstruction is avoided; the projection is not a limit | Not shown. Mathlib gets the projection as the limit of a minimising sequence. |
+| III.6–7 | 1427 lines against a total of about 600 | Count again. |
 
 ## 07 VR-Apparatus (issued: v1.0.0)
 
@@ -76,6 +97,13 @@ wording goes: it must not stand beside the sentence that corrects it.
 | IV.6, I.3 | thirteen theorems at `[]`; fifteen in all | Eleven; count again before printing. |
 | II.1, II.2 | details of the classes | `sub_isOperational` is not a field; additive closure is part of `OperationalRing`; the ZMod instances need n ≠ 0; `instOperationalRingRat` does not exist; `IsOperationalSubgroup` is `IsOperationalAddSubgroup`; nine files, not eight. |
 
+## 12 Choice as an Act (issued: v1.0; the draft v1.0.1 has more)
+
+| where | says | should say |
+|---|---|---|
+| §1, §3, Finding 6.2 | performed comparisons yield a partial order | A preorder. Antisymmetry up to a bijection is Cantor–Bernstein, which for carriers with an identity relation of their own gives the excluded middle (`bernstein_gives_em`). |
+| Table 1, Finding 6.5 | dependent choice carries `[propext]` | `[]` now; the files have moved to `VR/Continuum`. |
+
 ## 11 VR on Zero-Trust Logic (issued: v2.0.1)
 
 | where | says | should say |
@@ -87,4 +115,4 @@ wording goes: it must not stand beside the sentence that corrects it.
 
 ## Read in full and compared
 
-01, 02, 03, 07, 08 and 11, by two readers on 2027-01-01; 04, 05, 06 and 12 were searched for the sentences above and read in those parts only.
+All ten, by three readers, on 2027-01-01. Not checked: the claims about the literature, the counts of lines, the old tags.

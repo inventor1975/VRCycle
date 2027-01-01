@@ -361,8 +361,9 @@ end
 -- the bound variable; on operational membership it recurses; on ⊥/→/∀ it is a homomorphism.
 -- Set-builders are unfolded only as the RHS of ∈ (the left member is operational), so π is a
 -- terminating STRUCTURAL recursion — it never re-expands a substituted result, which is exactly
--- why self-membered formal terms (Russell ⌜{x:x∉x}⌝, would-be `R ∈ R`) cannot diverge: the
--- grammar keeps the left member operational, so such a formula is not in the language at all.
+-- why self-membered formal terms (Russell ⌜{x:x∉x}⌝, would-be `R ∈ R`) cannot diverge.  (Corrected 2027-01-01: the grammar
+-- below does admit R ∈ R, `Fml.mem : Tm → Tm → Fml`; what keeps the theory sound is that comprehension is given for operational
+-- terms on the left only.  With any term there the theory proves ⊥: `UnrestrictedComprehension.lean`.)
 mutual
 def piTm : Tm → Tm
   | .var n   => .var n
