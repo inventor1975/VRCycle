@@ -109,6 +109,7 @@ wording goes: it must not stand beside the sentence that corrects it.
 
 | where | says | should say |
 |---|---|---|
+| §6 (new) | VR-Forms is named among the wings that moved | Its proofs moved; the calculus it describes did not, until `VR/Forms/OnZTL.lean` (2027-01-01, `[]`). Add a section: the formal register on ZTL, unrestricted descriptions, Russell open for good, Theorem III.1 without a hypothesis. |
 | abstract, §2 | F carries a separation, at a finite stage | F carries a refutation. There are two different sets that no finite stage tells apart (`refuted_at_no_finite_stage`, `VR/SetsOp/NoFiniteStage.lean`, `[]`). |
 | abstract, §5, §8 | the stage court "coincides with ZTL's global supervaluation", a theorem | The theorem (`stage_eq_super`) equates all branches through a stage with all words of a fixed length that extend it, for any property of words. That this is ZTL's supervaluation is a reading. |
 | §7 | "in every dimension a point moved by less than any given tolerance … every such map" | Name the map: uniformly continuous with its modulus, sending the rational points of the cube into the cube (`brouwerN`). |

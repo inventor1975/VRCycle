@@ -54,7 +54,7 @@ own documented audits (`FINAL_AXIOM_AUDIT.md` for Topology, generated
 | wing | clean / choice-tainted | note |
 |---|---|---|
 | VR formal system (`VR.lean`) | flagship `Theorem_11_VR_PA` **axiom-free `[]`** | the VR↔PA equivalence itself survives with room to spare |
-| VR-Forms | 45 / 0 | the transit apparatus moves verbatim |
+| VR-Forms | 45 / 0 | the PROOFS about the transit move as they are; the calculus they speak of was still the ordinary one. Since 2027-01-01 the formal register itself is on ZTL: `VR/Forms/OnZTL.lean`, `[]` (see the caveats) |
 | VR-SetsOp | 39 / 2 | the operational set universe; the 2 = `Describable` (see below) |
 | VR-SetsZTL | 38 / 0 | Part II itself — built clean by design |
 | Continuum | 88 / 4 | the operational continuum; the 4 = `Qop.ofRat` (mathlib-ℚ bridge) and hypothesis-side `not_continuity` (the *classical* boundary exhibit — its being classical is the content) |
@@ -103,6 +103,11 @@ constructors over ZTL atoms, all `[]`:
 4. **Continuum apartness**: already in `Stages.lean` (`apart_earned`).
 
 ## Honest caveats
+
+* **The criterion looks at our proofs, not at a logic we describe.** VR-Forms is the one wing with a calculus INSIDE it, and that calculus had
+  Peirce's law: 45 clean proofs about a classical system. The curator noticed (2027-01-01) that it must stand on ZTL as well. Now it does:
+  the formal register is read by what is earned over VR's own sets, with descriptions unrestricted (`comprehension`, `consistent`,
+  `russell_permanent`), and Theorem III.1 needs no hypothesis (`conservative`).
 
 * The criterion audits proofs, not theorems (auditor, not separator).
 * Wings without inline `#print` are anchored by flagship probes and
