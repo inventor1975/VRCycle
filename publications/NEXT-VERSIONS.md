@@ -51,7 +51,7 @@ wording goes: it must not stand beside the sentence that corrects it.
 
 | where | says | should say |
 |---|---|---|
-| §II.5, §III.2–III.3, §V.4 | ⌜R⌝ ∈ ⌜R⌝ ↔ ⌜R⌝ ∉ ⌜R⌝ is derivable, and "no global contradiction follows" | **False in classical logic.** With comprehension for every term on the left the theory proves ⊥ and is not conservative (`unrestricted_is_inconsistent`). The axiom is for operational x only, and ⌜R⌝ ∈ ⌜R⌝ is then not provable either way by it. Corollary III.3 and §V.4 are to be rewritten. |
+| §II.5, §III.2–III.3, §V.4 | ⌜R⌝ ∈ ⌜R⌝ ↔ ⌜R⌝ ∉ ⌜R⌝ is derivable, and "no global contradiction follows" | True or false according to the logic, and the paper must say which. With the ordinary rules of derivation, which T₁ has, ⊥ follows (`unrestricted_is_inconsistent`; no excluded middle is used), and T₁ is not conservative. Read ZTL's way, by what grounds a membership, it does not: naive sets with Russell's among them are consistent, and R ∈ R stays in quarantine (`consistent`, `russell_quarantine`, `VR/SetsNaive/Ground.lean`). Nothing is wrong with the sets: nesting and self-membership are native (`OpSet.quine_self_mem`). So either comprehension is given for operational terms on the left only, or the formal register is read by ZTL. Corollary III.3 and §V.4 to be rewritten; the second way is the nearer to what the paper means. |
 | §V.5 | ⋃ₙ tⁿ(ω) is not an operational set | **False.** It is one (`OpSet.mem_omegaTwice`, `[]`). |
 | §I.3 | infinity and power set are Things; power set has profile `[propext]` | By the paper's own test both are Acts now: `OpSet.omega`, `OpSet.powerset`, `mem_powerset` are on `[]`. |
 | §II.7 | lists ⌜℘_VR(ω)⌝ and ⌜ℝ_VR⌝ as realisable | The Lean predicate knows four names and says `False` of these. |

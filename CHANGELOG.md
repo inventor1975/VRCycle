@@ -26,8 +26,9 @@ described. What did not hold is older, and every point was checked again in Lean
   apart, so a refuted equality carries a refutation, not a separation at a stage. `factorisable_iff` (`[]`): what `Factorisable` says.
 * **Repaired**: `OperationalModule` did not say that the ring and the group of its predicates are those of the module; now it does, and the operational
   elements are closed under the module's own addition. `inv_isModeAOp_field` and the bridge to units no longer use choice (Finding A16 withdrawn).
-* Read after that, the rest of the papers: VR-Forms allows comprehension for any term on the left, and then the theory is inconsistent
-  (`Forms/UnrestrictedComprehension.lean`, `[]`); it must be for operational terms only. The Hahn–Banach audit is false for a predicate that selects
+* Read after that, the rest of the papers: VR-Forms says that Russell's class is harmless; that is so when memberships are read ZTL's way
+  (`SetsNaive/Ground.lean`), and not with the ordinary rules of derivation that its T₁ has (`Forms/UnrestrictedComprehension.lean`, `[]`). Sets inside sets and sets
+  that contain themselves are not in question. The Hahn–Banach audit is false for a predicate that selects
   (`Audit/Limits.lean`). The omega chain of VR-Sets-ZFA collapses to the Quine atom (`omegaChain_eq_quineAtom`). ω + ω is a set
   (`SetsOp/OmegaTower.lean`, `[]`).
 * Guard: 7285 constants on `[]`.

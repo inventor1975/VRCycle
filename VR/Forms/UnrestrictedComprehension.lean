@@ -1,10 +1,14 @@
--- VR-Forms: why comprehension must be kept to operational terms on the left.
+-- VR-Forms: Russell's class and the logic one reasons about it with.
 --
 -- The paper (§II.5, §V.4) gives x ∈ ⌜{y : ψ}⌝ ↔ ψ(x), and says of Russell's class that ⌜R⌝ ∈ ⌜R⌝ ↔ ⌜R⌝ ∉ ⌜R⌝ is derivable while "no global
--- contradiction follows".  In classical logic it does follow.  On the syntax of `ConservativityComprehension.lean`, which admits
+-- contradiction follows".  Whether it follows depends on the LOGIC, not on the sets.  Sets inside sets, and sets that are members of
+-- themselves, are native here (Aczel's graphs: `OpSet.quine_self_mem`, `OpSet.afa`).  And naive sets, Russell's among them, are consistent in
+-- this library when they are read ZTL's way, by what grounds a membership (`VR/SetsNaive/Ground.lean`: `consistent`, `russell_quarantine`):
+-- R ∈ R is then neither earned nor refuted, and nothing else is harmed.  What does not survive is the ordinary DERIVATION: on the syntax of `ConservativityComprehension.lean`, which admits
 -- ⌜R⌝ ∈ ⌜R⌝, the theory with comprehension for EVERY term on the left proves ⊥ (`unrestricted_is_inconsistent`), while the theory without
 -- axioms does not (`pure_logic_is_consistent`): so that extension is not conservative.  The theorem `conservativity` is not touched: its
--- hypothesis, that π sends each axiom to a theorem of the base, fails here.  The repair is to let only operational terms stand on the left.
+-- hypothesis, that π sends each axiom to a theorem of the base, fails here.  Only the first two logical axioms and modus ponens are used, no
+-- excluded middle.  Two ways out, both ours: let only operational terms stand on the left, or read the formal register by ZTL.
 -- Found by an adversarial reader on 2027-01-01.  Everything on `[]`.
 import VR.Forms.ConservativityComprehension
 
