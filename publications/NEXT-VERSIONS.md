@@ -1,0 +1,90 @@
+# What the next editions must correct
+
+On 2027-01-01 adversarial readers compared every paper of the cycle with its Lean (see `CHANGELOG.md`). No Lean theorem was found false; what did not hold is in the prose, in a few definitions,
+and in the two "open conjectures". The papers already issued stay as they are; a new edition of each goes out when enough has gathered. Two corrections are already written into drafts:
+`04-sets-zfa/…v1_0_2_no_published.tex`, section (D), and `12-choice/…v1_0_1_no_published.tex`, the demarcation section. The others are listed here. Where a passage is replaced, the old
+wording goes: it must not stand beside the sentence that corrects it.
+
+## 01 VR. A Formal System (issued: v1.1.1)
+
+| where | says | should say |
+|---|---|---|
+| §11, §15 | "The Lean companion realises this"; "The metatheoretic equivalence is realised as an explicit type isomorphism" | The isomorphism of two Lean types gives the same true arithmetical statements on both sides. That the two systems prove the same theorems is the metatheoretic claim and is not formalised. Induction in Lean ranges over every property, so the formalised object is not first-order PA. |
+
+## 02 VR-Numbers (issued: v1.1.1)
+
+| where | says | should say |
+|---|---|---|
+| VI.3, Summary | every arithmetical theorem provable with actual infinity is provable here, and conversely | **False.** VR proves the arithmetical theorems of first-order PA; set theory proves more: the consistency of PA (Gödel), Goodstein's theorem (Kirby and Paris). |
+| IV.2, VIII.6 | Lean has no type-level predicate separating computable functions from the others | It has one, Mathlib's `Computable`; we did not use it. `IsRecursiveReal` (`Audit/RecursiveReal.lean`) does: the computable reals are countable and some real is not among them. The isomorphism of ℝ_VR with the computable reals is not formalised; the Lean ℝ_VR is isomorphic to all of ℝ. |
+| IV.1, Remark 1 | the computable reals are operationally countable; uncountability has no counterpart here | Countable classically, and no rule lists them: from a list with its moduli the diagonal computes one that is missing. Lean has this for its own reals (`reals_not_enumerable`). |
+| Theorems 1–3 with VIII | the isomorphisms are of ordered structures, and "Parts II–V are formalised" | The order was missing from Lean. It is there now, defined by each system's own operations, and kept both ways (`leZ_iff`, `leQ_iff`, `leR_iff`, `Numbers/Order.lean`). That ℝ_VR is real closed is argued, apart from square roots (`sqrt_exists`). Division in the Lean ℝ_VR is carried over from Mathlib, not built by apartness as in IV.5. |
+| abstract, VIII.7 | `[propext, Quot.sound]` above ℕ, choice only through the bridges; `omega` is free of choice | For ℝ_VR and ℂ_VR the type itself carries choice. `omega` may bring it. Since 2026-09 ℤ, ℚ and ℝ exist without quotients on `[]` (`VR/Numbers/*Op`). |
+
+## 03 VR-Sets (issued: v1.1.0)
+
+| where | says | should say |
+|---|---|---|
+| abstract, §3.3, §7 | every axiom of ZF without Foundation | …with Replacement for a given rule, over intuitionistic logic. For a functional relation the image exists exactly when some set bounds it (`image_iff_bound`). |
+| §4.1, §7 | holds ZFC and ZFA natively | Holds well-founded and non-well-founded sets on one carrier. Closure of the well-founded part under pairs, power set and ω is not proved. AC is not a theorem here (§6.3). |
+| §2.2, §4.1 | to form the quotient one must Skolemise; the price of turning a bisimulation into an equality is choice | **False.** The quotient of `OpSet` is extensional and has Anti-Foundation with equality on `[propext, Quot.sound]` (`SetsZFA/QuotientNoChoice.lean`). Choice came with the M-types of VR-Sets-ZFA. |
+| abstract, §6.3, §6.4 | dependent choice yes, full choice no; hence Solovay's territory | What is proved is recursion along a given rule (`operational_dependent_choice`), less than DC. The comparison with Solovay's model loses its premise. Banach–Tarski needs less than full choice. |
+| §6.3 | free choice and an uncountable continuum are two settings of one switch; AC is therefore not a theorem | ZFC has both. Say: AC is not derived here. |
+| §6.3 | WC-N holds for finite-information functionals and is classically false | Two statements. Every finite-information functional is continuous, classically too; that every functional is, is false (`not_continuity`). |
+| §7 | every operation carries a congruence lemma | For union, power set, separation and replacement there is none by name; they follow from the membership laws. |
+| Remark 6.5, §7 | `[propext, …]` for `describable_countable` and others | All on `[]` now. |
+| §4.1 | cites Conjecture IV.2 as open | A theorem, with the sizes put right. |
+
+## 05 VR-Forms (issued: v1.0.3)
+
+| where | says | should say |
+|---|---|---|
+| Part IX, Observation 2 and 7(b) | "the open Conjecture cases"; the content "is mathematically open" | As first formalised both statements are false; as the preprint means them both are theorems: `conjecture_IV_1_definable` (a countable model of ZFC), `conjecture_IV_2_sized`. |
+| Observation 3 | conservativity "is not formalised in the Lean cycle" | Since 2026-06 it is, in three storeys (`Forms/Conservativity*.lean`), under the hypothesis that the translation sends every axiom of T₁ to a theorem of T₀. The worked instances are small; the one for the whole of VR-Sets is not formalised. |
+| Observation 5 | "The converse (existential → specific) is not provable from the existential alone" | On the closed list of the Lean predicate the converse holds too (`realisable_iff_translate`): the four named sets are in hand. That an existential in general yields no witness is a remark about extraction, not a theorem there. |
+| Observation 6, Level 1 | "non-realisability is by absence from the realisability list" | Right, and so it says nothing of the objects: the core itself builds a power set of ω with its full membership law (`OpSet.powerset`). |
+
+## 06 VR-Audit (issued: v1.0.1)
+
+| where | says | should say |
+|---|---|---|
+| II.1, II.2 | predicates "select operational sub-collections"; "A classical real is computable if there exists …" | In Lean the predicate selects nothing: `IsComputableReal` holds of every real (`isComputableReal_of_any`), because its witnesses are any functions. That it means computability is a reading outside Lean. `IsRecursiveReal` does select; the audit has not been redone with it. |
+| III.1 | "g is operational: its values … are computable, and its operator norm is computable" | What the theorem proves is an extension with the same norm; the two other conclusions hold of any functional. That the construction is computable, given computable data, is argued, not checked. |
+| III.5 | the Specker obstruction is avoided | By the construction, as an argument; no Lean statement expresses it. |
+
+## 07 VR-Apparatus (issued: v1.0.0)
+
+| where | says | should say |
+|---|---|---|
+| II | "`IsComputableReal x : Prop` selects those reals carrying an explicit computable approximation" | It selects every real. As an example of a predicate that cuts something out it does not serve. |
+| IV.2–IV.4 | `Factorisable` asserts a computable g and records the computational content | On an operational operand it says exactly that the result is operational (`factorisable_iff`): g may be constant. The witness in IV.4 is `riesz_extension_map` itself. |
+| III.1 | `IsModeAOp (f : Q → Q)` for the reference apparatus | In Lean f : Q → Quotient s; the lift is on `[]`. |
+| III.5, VI.5 | neither apparatus subsumes the other | The reference form of Mode A is, by definition, a morphism into the quotient with equality. |
+| V.2 | the asymmetry of axioms between ZFC and ZFA is structural and irreducible | Overtaken: Anti-Foundation is on `[]` in the core (`OpSet.afa`) and on `[propext, Quot.sound]` with equality. |
+| V.5 | membership `fun _ _ => False` as an instance | It cannot be one: extensionality would collapse the quotient. Equality can. |
+| VII.2 | twenty-one inherit the standard ceiling | Seventeen; four are `[propext, Quot.sound]`. |
+
+## 08 VR-Algebra (issued: v1.0.0)
+
+| where | says | should say |
+|---|---|---|
+| I.3, I.4, V.4 | the Hahn–Banach audit gets its witness from Zorn's lemma, for a normed space; Hahn–Banach is equivalent to the Boolean Prime Ideal theorem | The audit is for Hilbert spaces and goes by the Riesz representation (07, IV.7 describes it rightly). Hahn–Banach is weaker than the Boolean Prime Ideal theorem (Pincus; to be looked up before it is printed). |
+| VII.3, findings A15, A16 | the choice in two objects is structural and cannot be removed | **False**; removed (`unit_inv_eq`). |
+| II.5 | an operational module combines an operational ring and an operational group | The Lean class did not say that they are the module's own ring and group, and admitted a module whose operational elements are not closed under its addition. Repaired (`ring_agrees`, `group_agrees`, `OperationalModule.add_isOperational`). |
+| III, I.3 | reuse without change is the strongest confirmation of generality | The marker has no fields and applies to any type and predicate; the content is in the closure laws. There is no "IsOperational field" in it. |
+| VII.2, A10 | depth does not raise the axioms | `Ring` is on `[]`, `Field` on `[propext, Quot.sound]`. |
+| IV.6, I.3 | thirteen theorems at `[]`; fifteen in all | Eleven; count again before printing. |
+| II.1, II.2 | details of the classes | `sub_isOperational` is not a field; additive closure is part of `OperationalRing`; the ZMod instances need n ≠ 0; `instOperationalRingRat` does not exist; `IsOperationalSubgroup` is `IsOperationalAddSubgroup`; nine files, not eight. |
+
+## 11 VR on Zero-Trust Logic (issued: v2.0.1)
+
+| where | says | should say |
+|---|---|---|
+| abstract, §2 | F carries a separation, at a finite stage | F carries a refutation. There are two different sets that no finite stage tells apart (`refuted_at_no_finite_stage`, `VR/SetsOp/NoFiniteStage.lean`, `[]`). |
+| abstract, §5, §8 | the stage court "coincides with ZTL's global supervaluation", a theorem | The theorem (`stage_eq_super`) equates all branches through a stage with all words of a fixed length that extend it, for any property of words. That this is ZTL's supervaluation is a reading. |
+| §7 | "in every dimension a point moved by less than any given tolerance … every such map" | Name the map: uniformly continuous with its modulus, sending the rational points of the cube into the cube (`brouwerN`). |
+| §6 | no entry of the crosswalk for `VR` is "not ported" | Four are, by design (`tower…`, `SetsOp/PowerLimits`). |
+
+## Read in full and compared
+
+01, 02, 03, 07, 08 and 11, by two readers on 2027-01-01; 04, 05, 06 and 12 were searched for the sentences above and read in those parts only.

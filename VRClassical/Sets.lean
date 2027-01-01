@@ -6,4 +6,5 @@ import VRClassical.Sets.ZF
 import VRClassical.Sets.Modes
 import VRClassical.Sets.Conjectures
 import VRClassical.Sets.ConjecturesAsStated
+import VRClassical.Sets.CountableModel
 import VRClassical.Sets.VRNumbers

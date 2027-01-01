@@ -8,7 +8,11 @@ described. What did not hold is older, and every point was checked again in Lean
 * **Both "open conjectures" of VR-Sets are false as formalised** (`VRClassical/Sets/ConjecturesAsStated.lean`). IV.1 asked for replacement by every Lean
   function, which no countable model has. IV.2 asked a universe to decorate graphs of its own size: Russell's graph, no axioms needed.
   The README also called IV.2 answered by `OSetZFA`; with the universe one step above the graphs that is a theorem
-  (`conjecture_IV_2_sized`), and now it is stated so. The questions of the preprint are not refuted; IV.1's is not formalised.
+  (`conjecture_IV_2_sized`), and now it is stated so. Stated as the preprint means them, both are theorems
+  now. **IV.1**: there is a countable M inside OSet over which every axiom of ZFC holds, replacement for every formula with parameters
+  (`conjecture_IV_1_definable`, `Sets/CountableModel.lean`). **IV.2** needs no choice either: the quotient of the core's `OpSet`
+  is extensional, a bisimulation in it is an equality, and every graph has exactly one decoration, on `[propext, Quot.sound]`
+  (`SetsZFA/QuotientNoChoice.lean`). So "the price of the quotient is choice" was true of one construction, not of quotients.
 * **`IsComputableReal` holds of every real** (`isComputableReal_of_any`): its witnesses are any Lean functions. So the computability
   conclusions of the Hahn–Banach audit carry no information in Lean. The theorem is now printed in the README as it is in the source.
 * **"Machine-checked impossible" was the opposite of what holds**: the converse of `translate_implies_realisable` is provable on the closed list
@@ -16,7 +20,13 @@ described. What did not hold is older, and every point was checked again in Lean
 * Scoped in the README, `VR-LOGIC.md` and the blueprint: the closed list of `isRealisable` (a label for what it does not name), conservativity (its hypothesis, and how
   small the concrete instance is), ℘(ℕ) against `ℕ → Bool`, Tychonoff (two spaces), dependent choice (recursion along a given rule), PA (an
   isomorphism of two Lean types, not of two sets of theorems), ℚ (nobody proved that the isomorphism is impossible).
-* Guard: 7214 constants on `[]`.
+* New theorems where the papers only said so, or said too much. `Numbers/Order.lean`: ℤ_VR, ℚ_VR and ℝ_VR have orders of their own and the
+  isomorphisms keep them (the Lean records had the operations only). `Audit/RecursiveReal.lean`: a predicate that does separate the computable
+  reals; they are countable and some real is not among them. `VR/SetsOp/NoFiniteStage.lean` (`[]`): two different sets that no finite stage tells
+  apart, so a refuted equality carries a refutation, not a separation at a stage. `factorisable_iff` (`[]`): what `Factorisable` says.
+* **Repaired**: `OperationalModule` did not say that the ring and the group of its predicates are those of the module; now it does, and the operational
+  elements are closed under the module's own addition. `inv_isModeAOp_field` and the bridge to units no longer use choice (Finding A16 withdrawn).
+* Guard: 7257 constants on `[]`.
 
 ## The price of the continuum hypothesis, by how the part is given; the hydra — 2026-12-22
 

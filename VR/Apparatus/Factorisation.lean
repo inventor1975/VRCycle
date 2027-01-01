@@ -87,6 +87,14 @@ def Factorisable {A B : Type _} (PA : A → Prop) (PB : B → Prop)
     (f : A → B) (a : A) : Prop :=
   ∃ g : A → B, (∀ x : A, PA x → PB (g x)) ∧ f a = g a
 
+/-- **What the predicate says**: on an operational operand it says exactly that the result is operational.  The function g it asks for
+may be constant; nothing in it speaks of computability. -/
+theorem factorisable_iff {A B : Type _} {PA : A → Prop} {PB : B → Prop} (f : A → B) (a : A) (ha : PA a) :
+    Factorisable PA PB f a ↔ PB (f a) :=
+  ⟨fun ⟨_, hg, e⟩ => e ▸ hg a ha, fun h => ⟨fun _ => f a, fun _ _ => h, rfl⟩⟩
+
+#print axioms factorisable_iff
+
 -- ============================================================
 -- §2. operand_determines_operational — the core theorem
 -- ============================================================

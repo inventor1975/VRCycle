@@ -23,7 +23,7 @@ Since 2026-09-12 the package builds **two Lake libraries**:
 
 | library | what it is | axiom profile |
 |---|---|---|
-| **`VR`** (directory `VR/`, root `VR.lean`) | VR proper: `VR/Arithmetic.lean` (the formal system), the witnessed numbers ℤ→ℚ→ℝ on their own pairs (`Numbers/*Op`), the ZTL and operational set universes (`ZTL/`, `SetsOp/`), the forms (`Forms/`), the topology tower (`Topology/` up to Tychonoff), the Brouwer continuum (`Continuum/`), the apparatus (`Apparatus/`), the instruments (`Meta/`) | **`[]` for every declaration** — enforced at build time by `VR/Guard.lean` (`#assert_axiom_free_library VR`); `lake build VR` fails otherwise. 2027-01-01: 7214 constants checked (private, auxiliary and meta ones included); 73 tool-code constants exempt (the tactic/elaborator metaprograms of `Meta/` and the `⌜·⌝` macro), named in the guard's output. |
+| **`VR`** (directory `VR/`, root `VR.lean`) | VR proper: `VR/Arithmetic.lean` (the formal system), the witnessed numbers ℤ→ℚ→ℝ on their own pairs (`Numbers/*Op`), the ZTL and operational set universes (`ZTL/`, `SetsOp/`), the forms (`Forms/`), the topology tower (`Topology/` up to Tychonoff), the Brouwer continuum (`Continuum/`), the apparatus (`Apparatus/`), the instruments (`Meta/`) | **`[]` for every declaration** — enforced at build time by `VR/Guard.lean` (`#assert_axiom_free_library VR`); `lake build VR` fails otherwise. 2027-01-01: 7257 constants checked (private, auxiliary and meta ones included); 73 tool-code constants exempt (the tactic/elaborator metaprograms of `Meta/` and the `⌜·⌝` macro), named in the guard's output. |
 | **`VRClassical`** | the classical register and the bridges: the old ℤ/ℚ/ℝ/ℂ over Mathlib and their isomorphisms, ZFC/ZFA (`Sets/`, `SetsZFA/`), Brouwer's fixed point over Mathlib's ℝ, the Hilbert/Hahn–Banach audit, algebra instances, transit examples, the quotient bridges of the continuum (`Qop`, `GaussQ`, `Real`) and of the apparatus, the Mathlib Frame bridge of the topology, the ZFC reading of the forms, apparatus instances over ℝ/`PSet` | the standard Lean/Mathlib axioms, declared per object |
 
 `VRClassical` depends on `VR`; nothing in `VR` depends on it. **`VR` imports nothing but Lean itself** (no Mathlib: since 2026-09-13 the few borrowed pieces — `Set`, `Nat.find`, `∃!` — are supplied by `VR/Prelude/`, on `[]`). The package (repository) keeps its name `VRCycle`; the per-module
@@ -81,7 +81,7 @@ cd VRCycle
 lake build
 ```
 
-First build downloads the mathlib4 cache (~1 GB; needed by `VRClassical` only — `lake build VR` builds the core without touching Mathlib). Expected output: `Build completed successfully (8480 jobs).` The core's axiom guard prints `axiom guard VR: 7214 constants checked, all on [] (…); 73 exempt as tool code …`, followed by the names of the exempt tool definitions.
+First build downloads the mathlib4 cache (~1 GB; needed by `VRClassical` only — `lake build VR` builds the core without touching Mathlib). Expected output: `Build completed successfully (8485 jobs).` The core's axiom guard prints `axiom guard VR: 7257 constants checked, all on [] (…); 73 exempt as tool code …`, followed by the names of the exempt tool definitions.
 
 ### Tutorial examples (Lean developers)
 
@@ -288,13 +288,14 @@ Two questions formalised as `def : Prop`. **As formalised, both are false** (`Se
 - `Conjecture_IV_1_Statement` — ZFC-mode is mutually interpretable with a countable model of ZFC.
   Nine conjuncts (Extensionality, Empty, Foundation, Pairing, Union, Power, Infinity,
   Replacement, Choice) over a countable type `M` embedded in OSet. False as written: Replacement ranges over every Lean function
-  `M → M`, not over the definable ones, and then `M` is not countable (`not_Conjecture_IV_1_Statement`). The question with
-  definable replacement is not formalised.
+  `M → M`, not over the definable ones, and then `M` is not countable (`not_Conjecture_IV_1_Statement`). With
+  replacement for every formula, as ZFC has it, the answer is yes: `conjecture_IV_1_definable` (`Sets/CountableModel.lean`), a countable `M` over
+  which every axiom of ZFC holds, by the downward Löwenheim–Skolem theorem.
   Axioms: `[propext, Quot.sound]` (through OSet reference).
 - `Conjecture_IV_2_Statement` — existence of a universe satisfying classical AFA (Aczel 1988).
   Quine atom + Extensionality + full graph-decoration AFA over abstract `(U, mem)`. False as written: `U` is asked to decorate
   graphs of its own size (`not_Conjecture_IV_2_Statement`, no axioms). With `U` one universe above the graphs it is a theorem
-  (`conjecture_IV_2_sized`, `SetsZFA/ConjectureSized.lean`).
+  (`conjecture_IV_2_sized`, `SetsZFA/ConjectureSized.lean`), and it needs no choice (`conjecture_IV_2_no_choice`, `SetsZFA/QuotientNoChoice.lean`).
   Axioms: `[]` empty (abstract Type/Prop, no mathlib quotient infrastructure).
 
 #### VR numbers bridge (`Sets/VRNumbers.lean`, Stage 12)
@@ -408,7 +409,9 @@ VR-Forms two-register apparatus in Lean:
 - **Formal register** = mathlib's full classical types (unrestricted).
 - **Operational register** = the sub-collection satisfying computability predicates,
   with witnesses in proof terms. In Lean the predicate does not cut anything out: `IsComputableReal` holds of every real
-  (`isComputableReal_of_any`), because its witnesses are any Lean functions. Computability here is a reading outside Lean.
+  (`isComputableReal_of_any`), because its witnesses are any Lean functions. Computability here is a reading outside Lean. A predicate that does cut is
+  `IsRecursiveReal` (`Audit/RecursiveReal.lean`, Mathlib's `Computable`): countably many reals, every rational among them, and some real not; the audit has not
+  been redone with it.
 
 The **transit pattern**: given operational input (witnesses), apply a classical mathlib
 theorem, prove that output also satisfies operationality (witness derived from inputs).
@@ -748,7 +751,7 @@ the v0.1.0 intentional sorry in `image_isOperationalAddSubgroup_isModeBOp` is **
 
 **v0.4.0** — Closes three content gaps and extends to **modules**.
 - **`zsmul_isOperational`**: additive ℤ-scalar analogue of `zpow_isOperational`. Completes the additive/multiplicative symmetry table: `nsmul`/`npow` (v0.1.0/v0.3.0) and now `zsmul`/`zpow` (v0.4.0/v0.3.0). Finding A18.
-- **Finding A16** (A15 structural investigation): systematic isolation confirms `Classical.choice` in `inv_isModeAOp_field` and `toOperationalGroupUnits` is structurally embedded — one source is the apparatus import chain pulling `Mathlib.Data.Real.Basic`; the other is proof-structural (field-inverse reasoning via `Units.val_inv_eq_inv_val`). Neither is removable by file isolation. The programme remains honest: these two objects are the only non-eliminable `Classical.choice` sources in the algebraic hierarchy.
+- **Finding A16**, WITHDRAWN 2027-01-01: it said that the `Classical.choice` in `inv_isModeAOp_field` and `toOperationalGroupUnits` was structural and not removable. It was the instance path and a Mathlib lemma; with the field's own inverse named, and the equation for units proved from the field axioms (`unit_inv_eq`), both stand on `[propext, Quot.sound]`.
 - **`OperationalModule`**: bridge-based typeclass over `[OperationalRing R] [OperationalAddGroup M] [Module R M]`. Adds one axiom: `smul_isOperational`. Introduces **no new predicate** on M — M's predicate is sourced entirely from `[OperationalAddGroup M]`. Instances: ℤ as ℤ-module, ℚ as ℚ-module.
 - **`smul_isModeAOp`**: Mode A theorem for scalar action. First **heterogeneous binary operation** in VR Cycle — `smul : R → M → M` requires `IsModeAOp (r • · : M → M)` (unary, for fixed operational `r`), not `IsModeAOp₂`. Finding A19. Fourth confirmation of apparatus generality (Finding A17).
 
@@ -760,18 +763,8 @@ v0.3.0 introduced two objects with `Classical.choice` in their elaborated proof 
 - `inv_isModeAOp_field` (`ModeA.lean`)
 - `OperationalField.toOperationalGroupUnits` (`Field.lean`)
 
-v0.4.0 Stage 2 (Finding A16) systematically investigated whether isolation could remove them.
-**Conclusion: both sources are structurally embedded and not removable**:
-
-- `inv_isModeAOp_field`: root is the apparatus import chain — `VR.Apparatus.ModeA`
-  transitively imports `Mathlib.Data.Real.Basic`, injecting instances that affect `Inv K`
-  elaboration in `IsModeAOp` types. `IsModeAOp` cannot be used without the apparatus import;
-  file separation is impossible. Confirmed: minimal-import test file still shows `Classical.choice`.
-- `OperationalField.toOperationalGroupUnits`: root is proof-structural — any valid proof must
-  use `Units.val_inv_eq_inv_val` to connect `(u⁻¹ : Kˣ).val` to `(u.val)⁻¹ (K)`; after this
-  rewrite, the goal contains field-level `(·)⁻¹`, which carries `Classical.choice`.
-  The type alone (sorry-proof) elaborates `[propext, Quot.sound]` — so it is the proof
-  necessity, not the type, that requires classical reasoning.
+v0.4.0 Stage 2 (Finding A16) concluded that neither could be removed. That was wrong: since 2027-01-01 both are `[propext, Quot.sound]`
+(see above). No object of the algebraic hierarchy needs choice beyond what its carrier brings.
 
 **Programme position**: the cycle is **logically constructive with two structural
 `Classical.choice` exceptions** in field-inverse reasoning. These exceptions reflect genuine
@@ -1421,7 +1414,7 @@ lake build
 
 The first build downloads mathlib cache (~1 GB). Subsequent builds are fast.
 
-**Expected output:** `Build completed successfully (8480 jobs).` Zero sorry (2026-09-13 layout).
+**Expected output:** `Build completed successfully (8485 jobs).` Zero sorry (2026-09-13 layout).
 
 ## Toolchain
 

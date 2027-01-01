@@ -235,7 +235,8 @@ there, the classical ℝ existed and computability was metatheoretic. Here,
 the ZFA-mode universe simply does not exist in the mathlib type hierarchy.
 
 ### Contrast with Conjectures IV.1 and IV.2 (Stage 11)
-- Conjectures IV.1/IV.2: open questions — cannot prove or disprove in Lean.
+- Conjectures IV.1/IV.2: taken for open until 2027-01-01; false as first formalised, theorems as the preprint means them
+  (`ConjecturesAsStated.lean`, `CountableModel.lean`, `SetsZFA/ConjectureSized.lean`).
 - `AFA_Statement` (Stage 10): **can prove the negation** in Lean
   (`AFA_Refuted`). Not an open question but a provable boundary.
 

@@ -28,10 +28,11 @@ relation to VR-Sets (Brouwer Edition)}
 \maketitle
 
 \noindent\textbf{Scope.} This is the revision delta for VR-Sets-ZFA v1.0.2; Parts~I--VII of v1.0.1
-are unchanged except as stated below. Three changes: (A) the relation to VR-Sets (Brouwer Edition) is
+are unchanged except as stated below. Four changes: (A) the relation to VR-Sets (Brouwer Edition) is
 made explicit, recasting VR-Sets-ZFA's role as the \emph{quotiented twin} that measures the cost of
 the quotient; (B) the strict inclusion of \S IV.4 is now \emph{earned} rather than asserted, because
-(C) the ZF$^-$ axioms are now machine-verified on \OSetZFA{} itself. All Lean objects named below are
+(C) the ZF$^-$ axioms are now machine-verified on \OSetZFA{} itself; (D) the sentence that this work
+``formally resolves Conjecture~IV.2'' is corrected. All Lean objects named below are
 in module \texttt{VRCycle.SetsZFA}; the build is green and sorry-free.
 
 %======================================================================
@@ -130,6 +131,21 @@ properly inside the one admitting cycles --- the earned form of ``ZFC $\subsetne
 
 \noindent The boundary of the previous remark applies: this is an inclusion of machine-checked models,
 not a metatheoretic theorem-set inclusion (which stays, as throughout the cycle, in the metatheory).
+
+%======================================================================
+\section{(D) Correction to the abstract and \S I.2 --- which Conjecture~IV.2 is resolved}
+
+v1.0.1 says that the work ``formally resolves Conjecture IV.2 from VR-Sets''. The Lean statement of that conjecture
+(\texttt{Conjecture\_IV\_2\_Statement}) asks for a universe $U$ in \texttt{Type} that decorates every graph on a type in
+\texttt{Type}, hence every graph on $U$ itself. That is \emph{false}, with no axioms used
+(\texttt{not\_Conjecture\_IV\_2\_Statement}): add to the membership graph of $U$ one vertex that points at whatever is not a member of
+itself, and its decoration is Russell's set. What \OSetZFA{} gives is the statement with the sizes put right.
+
+\begin{thm}[Conjecture IV.2, sized; \texttt{conjecture\_IV\_2\_sized}]
+There is a universe in \texttt{Type 1}, with extensional membership and a self-member, in which every graph on a type in \texttt{Type} has exactly one decoration.
+\end{thm}
+
+\noindent The question of the preprint is answered as it was meant. Found by an adversarial review on 2027-01-01.
 
 %======================================================================
 \section*{Acknowledgement of AI assistance}

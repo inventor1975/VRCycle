@@ -489,8 +489,8 @@ These are genuine questions, stated to be settled by logic, not asserted.
   proof that never selected without a rule, or by building the operational object
   independently — never by reading it off an existential that was discharged by a selection.
 - **VR-Sets conjectures.** As formalised both are FALSE (`Sets/ConjecturesAsStated.lean`, 2027-01-01): IV.1 asked for replacement
-  by every Lean function, IV.2 for a universe decorating graphs of its own size. IV.2 with the sizes put right is a theorem
-  (`conjecture_IV_2_sized`). IV.1 with definable replacement, the question of the preprint, is not formalised.
+  by every Lean function, IV.2 for a universe decorating graphs of its own size. As the preprint means them both are theorems: `conjecture_IV_1_definable` (a countable model of ZFC inside
+  OSet, replacement for formulas; classical) and `conjecture_IV_2_sized` (without choice: `conjecture_IV_2_no_choice`).
 - **Operational ℝ — what is missing.** A `Real`-level inverse wrapper, an analytic
   nontriviality (a genuine limit), completeness / located-sup. Constructive caveats persist
   (no trichotomy). `Real` is Bishop's reals machine-checked choice-free — not the classical

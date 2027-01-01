@@ -11,6 +11,7 @@
 --   Stages 6-7: TBD
 
 import VRClassical.Audit.Computable
+import VRClassical.Audit.RecursiveReal
 import VRClassical.Audit.Hilbert
 import VRClassical.Audit.Subspace
 import VRClassical.Audit.Functional

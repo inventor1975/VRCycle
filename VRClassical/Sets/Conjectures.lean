@@ -9,7 +9,8 @@
 -- STATUS, corrected 2027-01-01: AS FORMALISED BOTH ARE FALSE (`ConjecturesAsStated.lean`).
 -- The statements below ask for more than the preprint's questions do: IV.1 for replacement by every Lean function, IV.2
 -- for a universe that decorates graphs of its own size.  The questions of the preprint are not refuted by this; that of IV.1
--- is not formalised here, and IV.2 with the sizes put right is a theorem (`SetsZFA/ConjectureSized.lean`).  The notes below are
+-- and IV.2 are both theorems once stated as the preprint means them: `conjecture_IV_1_definable` (`CountableModel.lean`, replacement
+-- for every formula) and `conjecture_IV_2_sized` (`SetsZFA/ConjectureSized.lean`; without choice, `SetsZFA/QuotientNoChoice.lean`).  The notes below are
 -- as they were written, when the two were taken to be open.
 
 import VRClassical.Sets.Modes
@@ -29,7 +30,7 @@ a classical (non-operational) countable model of ZFC? Specifically: does
 there exist a countable set M, closed under all ZFC operations, such that
 the ZFC axioms hold when quantified over M?»
 
-## Status: AS FORMALISED, FALSE (`not_Conjecture_IV_1_Statement`); the preprint's question is not formalised
+## Status: AS FORMALISED, FALSE (`not_Conjecture_IV_1_Statement`); with replacement for formulas, A THEOREM (`conjecture_IV_1_definable`)
 This is an open question of the author (§IX.1 Question 1). Lean records
 the statement faithfully but cannot resolve it. Neither a proof nor a
 disproof is provided or attempted here.

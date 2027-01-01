@@ -5,3 +5,4 @@ import VRClassical.Numbers.IntegersBridge
 import VRClassical.Numbers.Rationals
 import VRClassical.Numbers.Reals
 import VRClassical.Numbers.Complex
+import VRClassical.Numbers.Order

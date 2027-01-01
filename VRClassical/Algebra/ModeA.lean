@@ -655,11 +655,12 @@ Contrast with `instPredOpField` (same `OperationalField` ceiling, `⟨⟩` proof
 no `(·⁻¹)` in the type): `[propext, Quot.sound]` — no `Classical.choice`.
 The `Classical.choice` enters only when `(·⁻¹)` is elaborated in the ModeA context.
 
-## Axiom profile: [propext, Classical.choice, Quot.sound]
-## (import-context effect — Finding A15; logical ceiling is [propext, Quot.sound]) -/
+## Axiom profile: [propext, Quot.sound]
+Until 2027-01-01 it carried Classical.choice, and Finding A15/A16 called that structural and not removable.  It was the instance path
+Lean chose for `⁻¹`; with the field's own inverse named, the same proof has no choice. -/
 theorem inv_isModeAOp_field {K : Type*} [OperationalField K] :
     PredicateOperationality.IsModeAOp
-      (P := OperationalField.IsOperational (K := K)) (·⁻¹) :=
+      (P := OperationalField.IsOperational (K := K)) (@Inv.inv K Field.toInv) :=
   fun _ ha => OperationalField.inv_isOperational ha
 
 -- ============================================================
@@ -866,7 +867,7 @@ example : OperationalAddGroup.IsOperational ((1/2 : ℚ) • (1/3 : ℚ)) :=
 --     MulGroup.npow_isOperational  []         — ℕ induction (confirmed)
 --     MulGroup.zpow_isOperational  []         — Int case split (confirmed)
 --     instPredOpField              [propext, Quot.sound]  — Field ceiling (confirmed)
---     inv_isModeAOp_field          [propext, Classical.choice, Quot.sound]
+--     inv_isModeAOp_field          [propext, Quot.sound] since 2027-01-01; before: [propext, Classical.choice, Quot.sound]
 --                                  — import-context effect, Finding A15 (confirmed)
 --                                    Logical ceiling is [propext, Quot.sound];
 --                                    Classical.choice enters via Mathlib.Data.Real.Basic

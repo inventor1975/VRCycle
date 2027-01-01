@@ -361,6 +361,20 @@ instance OperationalField.toOperationalRing {K : Type*} [OperationalField K] :
 -- §3. Bridge: OperationalField → OperationalGroup Kˣ (Stage 5)
 -- ============================================================
 
+/-- the inverse of a unit is the field's inverse of its value: from the field axioms alone, [propext, Quot.sound] -/
+theorem unit_inv_eq {K : Type*} [F : OperationalField K] (u : Kˣ) : ((u⁻¹ : Kˣ) : K) = @Inv.inv K Field.toInv (u : K) := by
+  have h0 : (u : K) ≠ 0 := fun h => by
+    have h1 := u.val_inv
+    have h2 : (u : K) * u.inv = 0 * u.inv := congrArg (· * u.inv) h
+    exact F.toField.toNontrivial.exists_pair_ne.elim fun x hx => hx.elim fun y hxy => hxy <| by
+      have e : (1 : K) = 0 := h1.symm.trans (h2.trans (F.toField.zero_mul _))
+      have g : ∀ z : K, z = 0 := fun z =>
+        (F.toField.one_mul z).symm.trans ((congrArg (· * z) e).trans (F.toField.zero_mul z))
+      exact (g x).trans (g y).symm
+  have c := F.toField.mul_inv_cancel (u : K) h0
+  exact (F.toField.mul_one u.inv).symm.trans ((congrArg (u.inv * ·) c.symm).trans
+    ((F.toField.mul_assoc _ _ _).symm.trans ((congrArg (· * _) u.inv_val).trans (F.toField.one_mul _))))
+
 /-- Every operational field gives an operational multiplicative group on its units.
 
 **Bridge**: if `K` carries an `OperationalField K` instance, then `Kˣ` (the units
@@ -408,20 +422,18 @@ effect from `Mathlib.Algebra.GroupWithZero.Units.Basic` (see Stage 5 reconnaissa
 above). Logical ceiling is `[propext, Quot.sound]` (field ceiling). This is the
 same import-context escalation as Finding A15 (`inv_isModeAOp_field` in ModeA.lean).
 
-## Axiom profile: [propext, Classical.choice, Quot.sound] (import-context, Finding A15) -/
+## Axiom profile: [propext, Quot.sound]
+Until 2027-01-01 it carried Classical.choice, which came with the Mathlib lemma used for the inverse of a unit; `unit_inv_eq` proves
+that equation from the field axioms. -/
 instance OperationalField.toOperationalGroupUnits {K : Type*} [OperationalField K] :
     OperationalGroup Kˣ where
-  toGroup := inferInstance
+  toGroup := Units.instGroup
   IsOperational := fun u => OperationalField.IsOperational (u : K)
   one_isOperational := by
-    simp only [Units.val_one]
     exact OperationalField.one_isOperational
   mul_isOperational := fun {u v} hu hv => by
-    simp only [Units.val_mul]
     exact OperationalField.mul_isOperational hu hv
-  inv_isOperational := fun {u} hu => by
-    simp only [Units.val_inv_eq_inv_val]
-    exact OperationalField.inv_isOperational hu
+  inv_isOperational := fun {u} hu => unit_inv_eq u ▸ OperationalField.inv_isOperational hu
 
 -- ============================================================
 -- Axiom audit — Stages 2 and 5, Field.lean

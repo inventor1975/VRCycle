@@ -216,6 +216,13 @@ Decision: KEEP `OperationalModule`. The typeclass provides the natural binding f
   (b) Stage 4 concrete instances (ℤ-module, ℚ-module).
   (c) Structural completeness of the algebraic hierarchy.
 
+## The structures must be the same ones (2027-01-01)
+
+`[OperationalRing R]` and `[OperationalAddGroup M]` carry a ring and a group of their own.  Until this date nothing said that they are
+those the module is over, and the class admitted an (Z/2)³ whose operational elements are closed under another addition than the
+module's.  `ring_agrees` and `group_agrees` say it; then the operational elements are closed under the module's own addition
+(`OperationalModule.add_isOperational`).
+
 ## Axiom profile: [] -/
 class OperationalModule (R : Type*) (M : Type*) [Ring R] [AddCommGroup M] [Module R M]
     [OperationalRing R] [OperationalAddGroup M] where
@@ -229,6 +236,20 @@ class OperationalModule (R : Type*) (M : Type*) [Ring R] [AddCommGroup M] [Modul
     OperationalRing.IsOperational r →
     OperationalAddGroup.IsOperational m →
     OperationalAddGroup.IsOperational (r • m)
+  /-- the ring of the predicate is the ring the module is over -/
+  ring_agrees : (OperationalRing.toRing : Ring R) = ‹Ring R› := by rfl
+  /-- the group of the predicate is the group of the module -/
+  group_agrees : (OperationalAddGroup.toAddGroup : AddGroup M) = AddCommGroup.toAddGroup := by rfl
+
+/-- **the operational elements are closed under the module's own addition** -/
+theorem OperationalModule.add_isOperational {R M : Type*} [Ring R] [G : AddCommGroup M] [Module R M]
+    [OperationalRing R] [A : OperationalAddGroup M] [OperationalModule R M] {m n : M}
+    (hm : OperationalAddGroup.IsOperational m) (hn : OperationalAddGroup.IsOperational n) :
+    OperationalAddGroup.IsOperational (m + n) := by
+  have h := A.add_isOperational hm hn
+  have e : A.toAddGroup = G.toAddGroup := OperationalModule.group_agrees (R := R)
+  have same : ∀ H : AddGroup M, H = G.toAddGroup → @HAdd.hAdd M M M (@instHAdd M H.toAdd) m n = m + n := fun H q => by subst q; rfl
+  exact (same _ e) ▸ h
 
 -- ============================================================
 -- Axiom audit — Stage 3, Module.lean
@@ -249,5 +270,6 @@ class OperationalModule (R : Type*) (M : Type*) [Ring R] [AddCommGroup M] [Modul
 -- CHECKS: no sorry, no admit.
 
 #print axioms OperationalModule
+#print axioms OperationalModule.add_isOperational
 
 end VR.Algebra

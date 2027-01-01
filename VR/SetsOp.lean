@@ -21,3 +21,4 @@ import VR.SetsOp.OrdinalSet
 import VR.SetsOp.PowerLimits
 import VR.SetsOp.Boxes
 import VR.SetsOp.Hydra
+import VR.SetsOp.NoFiniteStage
