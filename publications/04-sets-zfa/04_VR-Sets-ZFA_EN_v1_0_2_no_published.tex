@@ -50,12 +50,11 @@ Anti-Foundation is a theorem with axiom profile \texttt{[]} (fully axiom-free,
 
 VR-Sets-ZFA's actual, current role is the \textbf{quotiented twin} of that construction, and the pair
 is itself a result: the \emph{same} content (Anti-Foundation) costs \texttt{[]} in the relational
-form (\OpSet) and the full ceiling \texttt{[propext, Classical.choice, Quot.sound]} in the quotiented
-form (\OSetZFA). Forming the quotient Skolemises the bisimulation's existential witnesses --- VR's
-transit asymmetry --- and uniqueness must select representatives by \texttt{Classical.choice} and run
-\texttt{PFunctor.M.bisim} through the choice-pulling destructor \texttt{dest}. This is the sharpest
-quantitative illustration of the transit asymmetry in the cycle: not ``the quotient pulls choice
-somewhere'', but one theorem, its profile before and after the quotient.
+form (\OpSet), and \texttt{[propext, Quot.sound]} with equality in place of identity, on the quotient of \OpSet{} taken
+directly (\texttt{quotient\_afa}, \texttt{SetsZFA/QuotientNoChoice.lean}). The full ceiling
+\texttt{[propext, Classical.choice, Quot.sound]} of \OSetZFA{} is the price of its road, Mathlib's M-types: uniqueness there runs
+\texttt{PFunctor.M.bisim} through the choice-pulling destructor \texttt{dest}. Earlier versions of this note said that forming the
+quotient must Skolemise the bisimulation's witnesses; it need not.
 
 \begin{rem}[The two universes, read together]
 We read the two works together as the equivalence $\OSetZFA \simeq \OpSet/\!\eq$, with VR-Sets-ZFA the
@@ -142,7 +141,7 @@ v1.0.1 says that the work ``formally resolves Conjecture IV.2 from VR-Sets''. Th
 itself, and its decoration is Russell's set. What \OSetZFA{} gives is the statement with the sizes put right.
 
 \begin{thm}[Conjecture IV.2, sized; \texttt{conjecture\_IV\_2\_sized}]
-There is a universe in \texttt{Type 1}, with extensional membership and a self-member, in which every graph on a type in \texttt{Type} has exactly one decoration.
+Without choice (\texttt{conjecture\_IV\_2\_no\_choice}): there is a universe in \texttt{Type 1}, with extensional membership and a self-member, in which every graph on a type in \texttt{Type} has exactly one decoration.
 \end{thm}
 
 \noindent The question of the preprint is answered as it was meant. Found by an adversarial review on 2027-01-01.
